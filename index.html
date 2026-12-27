@@ -2563,6 +2563,22 @@ details.box[open] .embedded-personal {
   .relay-row-lead { display: none; }
   .region-table, .summary-table { font-size: 0.76rem; }
   .region-table th, .region-table td { padding: 0.42rem 0.32rem; }
+  .basic-data-table { font-size: 0.76rem; }
+  .basic-data-table th, .basic-data-table td { padding: 0.42rem 0.36rem; }
+  .basic-data-table th:nth-child(1), .basic-data-table td:nth-child(1) { width: 19%; }
+  .basic-data-table th:nth-child(2), .basic-data-table td:nth-child(2) { width: 27%; }
+  .basic-data-table th:nth-child(3), .basic-data-table td:nth-child(3) { width: 54%; }
+  .compat-list-table { font-size: 0.74rem; }
+  .compat-list-table th, .compat-list-table td { padding: 0.4rem 0.3rem; }
+  .compat-list-table th:nth-child(1), .compat-list-table td:nth-child(1) { width: 14%; }
+  .compat-list-table th:nth-child(2), .compat-list-table td:nth-child(2) { width: 26%; }
+  .compat-list-table th:nth-child(3), .compat-list-table td:nth-child(3) { width: 26%; }
+  .compat-list-table th:nth-child(4), .compat-list-table td:nth-child(4) { width: 34%; }
+  .balance-tips-table { font-size: 0.76rem; }
+  .balance-tips-table th, .balance-tips-table td { padding: 0.42rem 0.36rem; }
+  .balance-tips-table th:nth-child(1), .balance-tips-table td:nth-child(1) { width: 22%; }
+  .balance-tips-table th:nth-child(2), .balance-tips-table td:nth-child(2) { width: 39%; }
+  .balance-tips-table th:nth-child(3), .balance-tips-table td:nth-child(3) { width: 39%; }
   .modal-backdrop { align-items: flex-end; padding: 0; }
   .modal-card {
     border-radius: 18px 18px 0 0;
@@ -2728,12 +2744,16 @@ details.box[open] .embedded-personal {
   padding: 0.5rem 0.55rem;
   border-bottom: 1.5px solid var(--gold-line);
   border-right: 1px solid var(--border);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .compat-compare-table td {
   padding: 0.5rem 0.55rem;
   border-bottom: 1px solid var(--border);
   border-right: 1px solid var(--border);
   vertical-align: top;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .compat-compare-table tr:last-child td {
   border-bottom: none;
@@ -2746,12 +2766,30 @@ details.box[open] .embedded-personal {
   font-weight: 700;
   color: var(--text);
   background: var(--bg);
-  white-space: nowrap;
 }
 .compat-compare-table td.cmp-res {
   color: var(--accent-deep);
   background: #fbf8f1;
 }
+.basic-data-table {
+  table-layout: fixed;
+}
+.basic-data-table th:nth-child(1), .basic-data-table td:nth-child(1) { width: 18%; }
+.basic-data-table th:nth-child(2), .basic-data-table td:nth-child(2) { width: 26%; }
+.basic-data-table th:nth-child(3), .basic-data-table td:nth-child(3) { width: 56%; }
+.compat-list-table {
+  table-layout: fixed;
+}
+.compat-list-table th:nth-child(1), .compat-list-table td:nth-child(1) { width: 13%; }
+.compat-list-table th:nth-child(2), .compat-list-table td:nth-child(2) { width: 26%; }
+.compat-list-table th:nth-child(3), .compat-list-table td:nth-child(3) { width: 26%; }
+.compat-list-table th:nth-child(4), .compat-list-table td:nth-child(4) { width: 35%; }
+.balance-tips-table {
+  table-layout: fixed;
+}
+.balance-tips-table th:nth-child(1), .balance-tips-table td:nth-child(1) { width: 20%; }
+.balance-tips-table th:nth-child(2), .balance-tips-table td:nth-child(2) { width: 40%; }
+.balance-tips-table th:nth-child(3), .balance-tips-table td:nth-child(3) { width: 40%; }
 
 .resonance-box {
   background: var(--purple-soft);
@@ -3063,8 +3101,8 @@ const IMAGES_B64 = {"hero_five_gods": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ
 // 一霊六魂 × ルビウス占星術 マスタデータ
 // ================================================================
 
-const APP_VERSION_SHORT = "v01.20";
-const APP_VERSION = "v01.20（2026年12月27日更新・単一HTMLオフライン版・重なりスコア＆六魂バランスバー復活・月ごとの魂明記）";
+const APP_VERSION_SHORT = "v01.22";
+const APP_VERSION = "v01.22（2026年12月28日更新・単一HTMLオフライン版・STEP4表幅最適化）";
 
 const SOULS = {
   naohi: {
@@ -5541,9 +5579,10 @@ class PdfDocBuilder {
     const bh = 86;
     pos.forEach(p => {
       const isMain = p.id === activeRegionId;
-      const isMonth = p.id === monthRegionId && !isMain;
+      const isMonth = p.id === monthRegionId;
+      const isBoth = isMain && isMonth;
       const fill = isMain ? "#b98a1e" : isMonth ? "#efe9f7" : "#fffdf8";
-      const stroke = isMain ? "#8f6a12" : isMonth ? "#4a3a6b" : "#cfc4d8";
+      const stroke = isBoth ? "#4a3a6b" : isMain ? "#8f6a12" : isMonth ? "#4a3a6b" : "#cfc4d8";
       const txt = isMain ? "#fffaf0" : "#2c2740";
       const subTxt = isMain ? "#fffaf0" : "#6f6a7d";
 
@@ -5551,17 +5590,27 @@ class PdfDocBuilder {
       ctx.fillStyle = fill;
       ctx.fill();
       ctx.strokeStyle = stroke;
-      ctx.lineWidth = isMain ? 3.5 : isMonth ? 3 : 2;
+      ctx.lineWidth = isBoth ? 4.4 : isMain ? 3.5 : isMonth ? 3 : 2;
       ctx.stroke();
 
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
-      ctx.font = `900 22px ${PDF_FONT_MINCHO}`;
-      ctx.fillStyle = txt;
-      ctx.fillText(p.label, p.x, p.y - 12);
-      ctx.font = `700 17px ${PDF_FONT_GOTHIC}`;
-      ctx.fillStyle = subTxt;
-      ctx.fillText(isMain ? "★ 生まれ宿" : isMonth ? "● 月の領域" : p.sub, p.x, p.y + 18);
+      if (isBoth) {
+        ctx.font = `900 20px ${PDF_FONT_MINCHO}`;
+        ctx.fillStyle = txt;
+        ctx.fillText(p.label, p.x, p.y - 22);
+        ctx.font = `700 15.5px ${PDF_FONT_GOTHIC}`;
+        ctx.fillStyle = subTxt;
+        ctx.fillText("★ 生まれ宿", p.x, p.y + 4);
+        ctx.fillText("● 生まれ月", p.x, p.y + 25);
+      } else {
+        ctx.font = `900 22px ${PDF_FONT_MINCHO}`;
+        ctx.fillStyle = txt;
+        ctx.fillText(p.label, p.x, p.y - 12);
+        ctx.font = `700 17px ${PDF_FONT_GOTHIC}`;
+        ctx.fillStyle = subTxt;
+        ctx.fillText(isMain ? "★ 生まれ宿" : isMonth ? "● 生まれ月" : p.sub, p.x, p.y + 18);
+      }
     });
 
     // 凡例
@@ -7092,7 +7141,7 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
 
   const basicRows = d.basicDataRows.map(r => [r.label, r.val, r.nature]);
   pdf.addBarHeading("基本データ一覧", 360);
-  pdf.addTable(["項目", "算出結果", "対応するエネルギー・性質"], basicRows, [200, 300, 568]);
+  pdf.addTable(["項目", "算出結果", "対応するエネルギー・性質"], basicRows, [168, 290, 610]);
   pdf.addParagraph(
     `グレゴリオ暦${d.cal.greg.year}年${d.cal.greg.month}月${d.cal.greg.day}日＝ユリウス暦${d.cal.julian.year}年${d.cal.julian.month}月${d.cal.julian.day}日（ユリウス通日 ${d.cal.jdn}）。ルビウス歴の元日はユリウス暦11月11日です。`,
     { size: 17, lh: 28, color: "#6f6a7d", after: 18 }
@@ -7194,7 +7243,7 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
 
   pdf.addBarHeading("強みとバランスを保つコツ", 260);
   const balRows = d.balanceTableRows.map(r => [r.aspect, r.tendency, r.tip]);
-  pdf.addTable(["側面", "現れやすい傾向", "整えるコツ（調律）"], balRows, [190, 440, 438]);
+  pdf.addTable(["側面", "現れやすい傾向", "整えるコツ（調律）"], balRows, [200, 434, 434]);
 
   pdf.addBarHeading("日常での整え方", 240);
   pdf.addParagraph("配置を日常へ落とし込むための、具体的な整え方をご紹介いたします。すべてを一度に行う必要はございませんので、取り入れやすいものからお試しください。", { size: 20, lh: 33, after: 12 });
@@ -7321,7 +7370,7 @@ async function generateCompatPdfBlob(c) {
   pdf.addBarHeading("比較・連動一覧", 300);
   pdf.addParagraph("お二人の曜日・ルビウス歴の月・対応宿（生まれ宿）・28日循環・出生時刻と、その響き合いを並べてご覧ください。", { size: 21, lh: 35, after: 12 });
   const cmpRows = c.comparisonRows.map(r => [r.label, r.p1Val, r.p2Val, r.resonance]);
-  pdf.addTable(["項目", c.p1Short, c.p2Short, "響き合い・補完関係"], cmpRows, [185, 255, 255, 373], -1);
+  pdf.addTable(["項目", c.p1Short, c.p2Short, "響き合い・補完関係"], cmpRows, [135, 280, 280, 373], -1);
   pdf.addCompatPersonCards(c);
   pdf.endStepFrame();
 
@@ -7916,17 +7965,24 @@ function buildCompassSvg(activeRegionId, monthRegionId) {
   let items = "";
   pos.forEach(p => {
     const isMain = p.id === activeRegionId;
-    const isMonth = p.id === monthRegionId && !isMain;
+    const isMonth = p.id === monthRegionId;
+    const isBoth = isMain && isMonth;
     const fill = isMain ? "var(--accent)" : isMonth ? "var(--purple-soft)" : "var(--surface)";
-    const stroke = isMain ? "var(--accent-deep)" : isMonth ? "var(--purple)" : "var(--border)";
+    const stroke = isBoth ? "var(--purple)" : isMain ? "var(--accent-deep)" : isMonth ? "var(--purple)" : "var(--border)";
+    const strokeWidth = isBoth ? 2.8 : isMain ? 2.5 : isMonth ? 2 : 1.4;
     const txt = isMain ? "var(--on-accent)" : "var(--text)";
     const subTxt = isMain ? "var(--on-accent)" : "var(--dim)";
     const w = 90;
     const h = 48;
+    const labelHtml = isBoth
+      ? `<text x="${p.x}" y="${p.y - 10}" text-anchor="middle" font-size="11.5" font-weight="700" font-family="var(--font-mincho)" fill="${txt}">${p.label}</text>
+      <text x="${p.x}" y="${p.y + 3.5}" text-anchor="middle" font-size="8.4" font-weight="700" fill="${subTxt}">★ 生まれ宿</text>
+      <text x="${p.x}" y="${p.y + 15}" text-anchor="middle" font-size="8.4" font-weight="700" fill="${subTxt}">● 生まれ月</text>`
+      : `<text x="${p.x}" y="${p.y - 4}" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-mincho)" fill="${txt}">${p.label}</text>
+      <text x="${p.x}" y="${p.y + 13}" text-anchor="middle" font-size="9.5" fill="${subTxt}">${isMain ? "★ 生まれ宿" : isMonth ? "● 生まれ月" : p.sub}</text>`;
     items += `<g>
-      <rect x="${p.x - w / 2}" y="${p.y - h / 2}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="${isMain ? 2.5 : isMonth ? 2 : 1.4}"/>
-      <text x="${p.x}" y="${p.y - 4}" text-anchor="middle" font-size="12.5" font-weight="700" font-family="var(--font-mincho)" fill="${txt}">${p.label}</text>
-      <text x="${p.x}" y="${p.y + 13}" text-anchor="middle" font-size="9.5" fill="${subTxt}">${isMain ? "★ 生まれ宿" : isMonth ? "● 月の領域" : p.sub}</text>
+      <rect x="${p.x - w / 2}" y="${p.y - h / 2}" width="${w}" height="${h}" rx="12" fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}"/>
+      ${labelHtml}
     </g>`;
   });
 
@@ -8267,7 +8323,7 @@ function buildPersonalHtml(d, embedded) {
 
         <h3 class="section-bar-head">基本データ一覧</h3>
         <div class="compat-compare-wrap">
-          <table class="compat-compare-table">
+          <table class="compat-compare-table basic-data-table">
             <thead>
               <tr><th>項目</th><th>算出結果</th><th>対応するエネルギー・性質</th></tr>
             </thead>
@@ -8408,7 +8464,7 @@ function buildPersonalHtml(d, embedded) {
 
         <h3 class="section-bar-head">強みとバランスを保つコツ</h3>
         <div class="compat-compare-wrap">
-          <table class="compat-compare-table">
+          <table class="compat-compare-table balance-tips-table">
             <thead>
               <tr><th>側面</th><th>現れやすい傾向</th><th>整えるコツ（調律）</th></tr>
             </thead>
@@ -8560,7 +8616,7 @@ function buildCompatHtml(c) {
         <h3 class="section-bar-head" style="margin-top:0.4rem">比較・連動一覧</h3>
         <p class="small">お二人の曜日・ルビウス歴の月・対応宿（生まれ宿）・28日循環・出生時刻と、その響き合いを並べてご覧ください。</p>
         <div class="compat-compare-wrap">
-          <table class="compat-compare-table">
+          <table class="compat-compare-table compat-list-table">
             <thead>
               <tr>
                 <th>項目</th>
