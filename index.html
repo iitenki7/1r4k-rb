@@ -10,7 +10,7 @@
 <meta property="og:title" content="一霊六魂 × ルビウス占星術 診断｜魂の設計図">
 <meta property="og:description" content="生年月日と出生時刻（任意）から、あなたの対応宿と一霊六魂の配置を4つの視点から読み解く個人診断・相性診断アプリ。">
 <meta name="description" content="生年月日と出生時刻（任意）から、あなたの対応宿と一霊六魂の配置を4つの視点から読み解く個人診断・相性診断アプリ。">
-<title>一霊六魂 × ルビウス占星術 診断</title>
+<title>魂の設計図｜合言葉の入力</title>
 <style>
 :root {
   --bg: #f6f1e7;
@@ -412,6 +412,135 @@ button, a, input, select, summary {
   border-radius: 10px;
 }
 
+/* Passphrase Gate (simple client-side lock) */
+body.is-locked .app {
+  display: none !important;
+}
+
+body:not(.is-locked) #pass-gate {
+  display: none !important;
+}
+
+.pass-gate {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  background: var(--bg);
+}
+
+.pass-gate-card {
+  width: 100%;
+  max-width: 24.5rem;
+  background: var(--surface);
+  border: 1.5px solid var(--gold-line);
+  border-radius: 20px;
+  padding: 2rem 1.45rem 1.65rem;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.pass-gate-kicker {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent-deep);
+  margin: 0 0 0.4rem;
+}
+
+.pass-gate-title {
+  font-family: var(--font-mincho);
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: var(--purple);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.pass-gate-rule {
+  width: 4.5rem;
+  height: 1px;
+  border: 0;
+  margin: 0.85rem auto 0.9rem;
+  background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+}
+
+.pass-gate-desc {
+  font-size: 0.84rem;
+  color: var(--dim);
+  line-height: 1.68;
+  margin: 0 0 1.25rem;
+}
+
+.pass-input-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 0.45rem;
+  margin-bottom: 0.75rem;
+}
+
+.pass-input-wrap input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pass-vis-btn {
+  flex: 0 0 auto;
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--purple);
+  border-radius: 10px;
+  padding: 0 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.pass-vis-btn:hover {
+  background: var(--purple-soft);
+  border-color: var(--purple);
+}
+
+.pass-remember {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--dim);
+  margin: 0 0 0.95rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.pass-remember input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--purple);
+  margin: 0;
+}
+
+.pass-gate-card .error-banner {
+  text-align: left;
+  margin-bottom: 0.8rem;
+}
+
+.pass-gate-ver {
+  margin: 1.15rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+  opacity: 0.75;
+}
+
+@media print {
+  #pass-gate { display: none !important; }
+}
+
 .field-label {
   display: flex;
   align-items: baseline;
@@ -765,6 +894,15 @@ body.is-result-view .result-wrap {
   grid-template-columns: 1fr 1fr;
   gap: 0.6rem;
   margin: 0.85rem 0 1.25rem;
+}
+
+.step-grid-hint {
+  font-size: 0.76rem;
+  line-height: 1.58;
+  color: var(--dim);
+  text-align: center;
+  margin: -0.75rem 0 1.25rem;
+  padding: 0 0.25rem;
 }
 
 .step-mini-card {
@@ -3596,7 +3734,27 @@ details.box[open] .embedded-personal {
 
 </style>
 </head>
-<body>
+<body class="is-locked">
+<div id="pass-gate" class="pass-gate" role="dialog" aria-modal="true" aria-labelledby="pass-gate-title">
+  <div class="pass-gate-card">
+    <p class="pass-gate-kicker">限定公開ページ</p>
+    <h1 class="pass-gate-title" id="pass-gate-title">合言葉を入力してください</h1>
+    <hr class="pass-gate-rule">
+    <p class="pass-gate-desc">このアプリは合言葉をご存じの方のみご利用いただけます。合言葉を入力して診断画面へお進みください。</p>
+    <form id="pass-gate-form" novalidate>
+      <div class="pass-input-wrap">
+        <input type="text" id="pass-input" autocomplete="off" spellcheck="false" placeholder="合言葉を入力" aria-label="合言葉">
+      </div>
+      <label class="pass-remember">
+        <input type="checkbox" id="pass-remember">
+        <span>次回からこのブラウザでは入力を省略する</span>
+      </label>
+      <div id="pass-error" class="error-banner hidden" role="alert"></div>
+      <button type="submit" class="btn-primary">診断画面へ進む</button>
+    </form>
+    <p class="pass-gate-ver" id="pass-gate-ver"></p>
+  </div>
+</div>
 <div class="app">
 
   <!-- タイトル・五神ヒーロー -->
@@ -4375,8 +4533,8 @@ const IMAGES_B64 = {"hero_five_gods": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ
 // 一霊六魂 × ルビウス占星術 マスタデータ
 // ================================================================
 
-const APP_VERSION_SHORT = "v01.28";
-const APP_VERSION = "v01.28（2026年12月28日更新・単一HTMLオフライン版・確定宿折りたたみ・体系整理＆用語集充実化）";
+const APP_VERSION_SHORT = "v01.30";
+const APP_VERSION = "v01.30（2026年12月28日更新・単一HTMLオフライン版・合言葉入力の日本語IME対応）";
 
 const SOULS = {
   naohi: {
@@ -9688,7 +9846,8 @@ function buildPersonalHtml(d, embedded) {
           <span class="step-mini-title">今の流れとこれからの方向性</span>
           <span class="step-mini-sub">今の波と日常での整え方</span>
         </a>
-      </nav>`}
+      </nav>
+      <p class="step-grid-hint no-print">※各STEPの枠をクリック（タップ）すると該当のSTEPへ移動します。点線の下線が付いた用語は、クリック（タップ）で用語集の説明が開きます。</p>`}
 
       <!-- STEP 1 -->
       <section class="result-section" id="${uid}-step1">
@@ -10011,6 +10170,7 @@ function buildCompatHtml(c) {
           <span class="step-mini-sub">すれ違いと鍵</span>
         </a>
       </nav>
+      <p class="step-grid-hint no-print">※各STEPの枠をクリック（タップ）すると該当のSTEPへ移動します。点線の下線が付いた用語は、クリック（タップ）で用語集の説明が開きます。</p>
 
       <section class="result-section" id="compat-s1">
         <span class="step-badge">STEP 1｜お二人の器</span>
@@ -10510,10 +10670,163 @@ function renderHistoryList() {
 }
 
 // ================================================================
+// 合言葉ゲート（簡易ロック・SHA-256照合）
+// ================================================================
+
+const PASS_HASH = "3992a10816733106a1574a57f9b99b51a5d33b62b7ec841217ea2aebfe1dffe9";
+const PASS_SESSION_KEY = "ichirei_rokkon_gate_session_v1";
+const PASS_LOCAL_KEY = "ichirei_rokkon_gate_local_v1";
+
+function utf8Bytes(str) {
+  if (typeof TextEncoder !== "undefined") {
+    return new TextEncoder().encode(str);
+  }
+  const encoded = unescape(encodeURIComponent(str));
+  const out = new Uint8Array(encoded.length);
+  for (let i = 0; i < encoded.length; i++) out[i] = encoded.charCodeAt(i);
+  return out;
+}
+
+function sha256FallbackHex(str) {
+  const K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  const rotr = (n, x) => (x >>> n) | (x << (32 - n));
+  const msg = utf8Bytes(str);
+  const bitLen = msg.length * 8;
+  const totalLen = Math.ceil((msg.length + 9) / 64) * 64;
+  const buf = new Uint8Array(totalLen);
+  buf.set(msg);
+  buf[msg.length] = 0x80;
+  const view = new DataView(buf.buffer);
+  view.setUint32(totalLen - 8, Math.floor(bitLen / 0x100000000), false);
+  view.setUint32(totalLen - 4, bitLen >>> 0, false);
+
+  let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+  let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+  const w = new Uint32Array(64);
+
+  for (let offset = 0; offset < totalLen; offset += 64) {
+    for (let i = 0; i < 16; i++) w[i] = view.getUint32(offset + i * 4, false);
+    for (let i = 16; i < 64; i++) {
+      const s0 = rotr(7, w[i - 15]) ^ rotr(18, w[i - 15]) ^ (w[i - 15] >>> 3);
+      const s1 = rotr(17, w[i - 2]) ^ rotr(19, w[i - 2]) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+    let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+    for (let i = 0; i < 64; i++) {
+      const S1 = rotr(6, e) ^ rotr(11, e) ^ rotr(25, e);
+      const ch = (e & f) ^ ((~e) & g);
+      const temp1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+      const S0 = rotr(2, a) ^ rotr(13, a) ^ rotr(22, a);
+      const maj = (a & b) ^ (a & c) ^ (b & c);
+      const temp2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e; e = (d + temp1) >>> 0;
+      d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+    }
+    h0 = (h0 + a) >>> 0; h1 = (h1 + b) >>> 0; h2 = (h2 + c) >>> 0; h3 = (h3 + d) >>> 0;
+    h4 = (h4 + e) >>> 0; h5 = (h5 + f) >>> 0; h6 = (h6 + g) >>> 0; h7 = (h7 + h) >>> 0;
+  }
+  return [h0, h1, h2, h3, h4, h5, h6, h7].map(x => x.toString(16).padStart(8, "0")).join("");
+}
+
+async function sha256Hex(str) {
+  try {
+    if (window.crypto && window.crypto.subtle && window.crypto.subtle.digest) {
+      const data = utf8Bytes(str);
+      const digest = await window.crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+  } catch (e) { /* file:// 等ではフォールバックを使用 */ }
+  return sha256FallbackHex(str);
+}
+
+function initPassGate() {
+  const gate = document.getElementById("pass-gate");
+  if (!gate) return;
+  const verEl = document.getElementById("pass-gate-ver");
+  if (verEl) verEl.textContent = APP_VERSION_SHORT;
+
+  const form = document.getElementById("pass-gate-form");
+  const input = document.getElementById("pass-input");
+  const rememberEl = document.getElementById("pass-remember");
+  const errEl = document.getElementById("pass-error");
+
+  function unlockApp(remember) {
+    document.body.classList.remove("is-locked");
+    document.title = "一霊六魂 × ルビウス占星術 診断";
+    try { sessionStorage.setItem(PASS_SESSION_KEY, "1"); } catch (e) { /* 無視 */ }
+    if (remember) {
+      try { localStorage.setItem(PASS_LOCAL_KEY, "1"); } catch (e) { /* 無視 */ }
+    }
+    try { window.scrollTo(0, 0); } catch (e) { /* 無視 */ }
+  }
+
+  let alreadyUnlocked = false;
+  try {
+    if (sessionStorage.getItem(PASS_SESSION_KEY) === "1") alreadyUnlocked = true;
+  } catch (e) { /* 無視 */ }
+  try {
+    if (localStorage.getItem(PASS_LOCAL_KEY) === "1") alreadyUnlocked = true;
+  } catch (e) { /* 無視 */ }
+
+  if (alreadyUnlocked) {
+    unlockApp(false);
+    return;
+  }
+
+  if (form && input) {
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (errEl) {
+        errEl.textContent = "";
+        errEl.classList.add("hidden");
+      }
+      const val = String(input.value || "").replace(/^[\s\u3000]+|[\s\u3000]+$/g, "");
+      if (!val) {
+        if (errEl) {
+          errEl.textContent = "合言葉を入力してください。";
+          errEl.classList.remove("hidden");
+        }
+        try { input.focus(); } catch (err) { /* 無視 */ }
+        return;
+      }
+      const hex = await sha256Hex(val);
+      if (hex === PASS_HASH) {
+        input.value = "";
+        unlockApp(Boolean(rememberEl && rememberEl.checked));
+      } else {
+        if (errEl) {
+          errEl.textContent = "合言葉が正しくありません。もう一度ご確認ください。";
+          errEl.classList.remove("hidden");
+        }
+        try {
+          input.focus();
+          if (input.select) input.select();
+        } catch (err) { /* 無視 */ }
+      }
+    });
+  }
+
+  setTimeout(() => {
+    try { if (input && document.body.classList.contains("is-locked")) input.focus(); } catch (e) { /* 無視 */ }
+  }, 50);
+}
+
+// ================================================================
 // 初期化
 // ================================================================
 
 function initApp() {
+  initPassGate();
+
   // Hero illustration
   const heroImg = document.getElementById("hero-img");
   if (heroImg && IMAGES_B64.hero_five_gods) heroImg.src = IMAGES_B64.hero_five_gods;
