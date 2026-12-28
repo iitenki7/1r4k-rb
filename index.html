@@ -3423,6 +3423,152 @@ details.box[open] .embedded-personal {
   background: transparent;
 }
 
+/* History Backup / Restore */
+.history-backup-box {
+  background: var(--surface);
+  border: 1px solid var(--gold-line);
+  border-radius: var(--radius);
+  margin: 1rem 0 0.75rem;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.history-backup-box > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-mincho);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--purple);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.history-backup-box > summary::-webkit-details-marker {
+  display: none;
+}
+
+.history-backup-box > summary::after {
+  content: "▾";
+  font-size: 0.9rem;
+  color: var(--accent-deep);
+  transition: transform 0.15s;
+}
+
+.history-backup-box[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+
+.history-backup-box[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.history-backup-body {
+  padding: 0.9rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.backup-intro {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.backup-section {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.backup-subhead {
+  font-family: var(--font-mincho);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--purple);
+  margin: 0;
+}
+
+.backup-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.backup-btn {
+  padding: 0.48rem 0.9rem;
+  font-size: 0.84rem;
+  flex: 1 1 11rem;
+}
+
+.backup-btn-primary {
+  width: auto;
+  padding: 0.55rem 1.05rem;
+  font-size: 0.86rem;
+  flex: 1 1 13rem;
+}
+
+.backup-mode-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.backup-mode-label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.backup-mode-label input[type="radio"] {
+  accent-color: var(--purple);
+}
+
+.backup-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  background: var(--surface);
+  color: var(--text);
+  resize: vertical;
+}
+
+.backup-status {
+  border-radius: 8px;
+  padding: 0.6rem 0.78rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  border: 1px solid var(--border);
+}
+
+.backup-status.ok {
+  background: #ecf6f0;
+  border-color: #9dc8ad;
+  color: #1f5c3a;
+}
+
+.backup-status.err {
+  background: var(--shu-soft);
+  border-color: #dfb0a8;
+  color: var(--shu);
+}
+
 /* Footer */
 .app-footer {
   margin-top: 2rem;
@@ -4058,7 +4204,46 @@ details.box[open] .embedded-personal {
       <button type="button" class="filter-pill" data-hfilter="compatibility">相性診断</button>
     </div>
     <div id="history-list"></div>
+    <details class="history-backup-box" id="history-backup-details">
+      <summary>履歴のバックアップ・移行（エクスポート／インポート）</summary>
+      <div class="history-backup-body">
+        <p class="xs muted backup-intro">別のブラウザ・端末への移行やバージョンアップ前の控えとして、保存済みの診断履歴をテキスト形式で書き出し・読み込みできます。</p>
+        <div class="backup-section">
+          <p class="backup-subhead">書き出し（バックアップ）</p>
+          <div class="backup-btn-row">
+            <button type="button" class="btn-secondary backup-btn" id="btn-history-export-file">テキストファイルで保存</button>
+            <button type="button" class="btn-secondary backup-btn" id="btn-history-export-copy">テキストをコピー</button>
+          </div>
+        </div>
+        <div class="backup-section">
+          <p class="backup-subhead">読み込み（復元・移行）</p>
+          <div class="backup-mode-row" role="radiogroup" aria-label="読み込み方法">
+            <label class="backup-mode-label">
+              <input type="radio" name="history-import-mode" value="merge" checked>
+              <span>いまある履歴に追加（重複は自動除外）</span>
+            </label>
+            <label class="backup-mode-label">
+              <input type="radio" name="history-import-mode" value="replace">
+              <span>いまある履歴をすべて置き換える</span>
+            </label>
+          </div>
+          <div class="backup-btn-row">
+            <input type="file" id="history-import-file" accept=".txt,.json,text/plain,application/json" class="hidden">
+            <button type="button" class="btn-secondary backup-btn" id="btn-history-import-file">ファイルから読み込む</button>
+          </div>
+          <textarea id="history-backup-text" class="backup-textarea" rows="4" placeholder='{"format":"ichirei-rokkon-history-v1", ...}' spellcheck="false" aria-label="履歴バックアップテキスト"></textarea>
+          <div class="backup-btn-row">
+            <button type="button" class="btn-primary backup-btn-primary" id="btn-history-import-text">貼り付けたテキストを読み込む</button>
+            <button type="button" class="btn-xs" id="btn-history-clear-text">入力欄をクリア</button>
+          </div>
+        </div>
+        <div id="history-backup-status" class="backup-status hidden" role="status" aria-live="polite"></div>
+      </div>
+    </details>
     <p class="xs muted mt-2">※履歴はこのブラウザ（localStorage）にのみ保存されます。保存した時点の入力情報から再計算するため、再表示時の「今の波」は本日の日付へ自動的に更新されます。</p>
+    <div style="margin-top:1.1rem;text-align:center">
+      <button type="button" class="btn-secondary" id="history-back-bottom">← タイトルに戻る</button>
+    </div>
   </section>
 
   <!-- この体系についてサブページ -->
@@ -4603,8 +4788,8 @@ const IMAGES_B64 = {"hero_five_gods": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ
 // 一霊六魂 × ルビウス占星術 マスタデータ
 // ================================================================
 
-const APP_VERSION_SHORT = "v01.32";
-const APP_VERSION = "v01.32 (2026年12月28日 12:32更新)";
+const APP_VERSION_SHORT = "v01.33";
+const APP_VERSION = "v01.33 (2026年12月28日 13:23更新)";
 
 const SOULS = {
   naohi: {
@@ -10780,6 +10965,280 @@ function renderHistoryList() {
 }
 
 // ================================================================
+// 履歴バックアップ・移行（テキスト形式 エクスポート／インポート）
+// ================================================================
+
+const HISTORY_EXPORT_FORMAT = "ichirei-rokkon-history-v1";
+
+function buildHistoryExportPayload() {
+  const items = loadHistory();
+  return {
+    format: HISTORY_EXPORT_FORMAT,
+    appVersion: APP_VERSION_SHORT,
+    exportedAt: new Date().toISOString(),
+    count: items.length,
+    items
+  };
+}
+
+function buildHistoryExportText() {
+  return JSON.stringify(buildHistoryExportPayload(), null, 2);
+}
+
+function historyExportFilename() {
+  const dt = new Date();
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, "0");
+  const d = String(dt.getDate()).padStart(2, "0");
+  const hh = String(dt.getHours()).padStart(2, "0");
+  const mi = String(dt.getMinutes()).padStart(2, "0");
+  const ss = String(dt.getSeconds()).padStart(2, "0");
+  return `一霊六魂_履歴バックアップ_${y}-${m}-${d}_${hh}${mi}${ss}.txt`;
+}
+
+function showBackupStatus(msg, isError) {
+  const el = document.getElementById("history-backup-status");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove("hidden", "ok", "err");
+  el.classList.add(isError ? "err" : "ok");
+}
+
+function exportHistoryToFile() {
+  const items = loadHistory();
+  if (!items.length) {
+    showBackupStatus("書き出せる履歴がまだありません。先に診断結果を保存してください。", true);
+    return;
+  }
+  const text = buildHistoryExportText();
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = historyExportFilename();
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showBackupStatus(`${items.length}件の履歴をテキストファイル（${a.download}）として保存しました。`, false);
+}
+
+function copyHistoryText() {
+  const items = loadHistory();
+  if (!items.length) {
+    showBackupStatus("コピーできる履歴がまだありません。先に診断結果を保存してください。", true);
+    return;
+  }
+  const text = buildHistoryExportText();
+  const ta = document.getElementById("history-backup-text");
+  if (ta) {
+    ta.value = text;
+  }
+  const fallbackCopy = () => {
+    try {
+      if (!ta) return false;
+      ta.focus();
+      ta.select();
+      return document.execCommand("copy");
+    } catch (e) {
+      return false;
+    }
+  };
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    navigator.clipboard.writeText(text).then(() => {
+      showBackupStatus(`${items.length}件の履歴テキストをコピーしました（下の入力欄にも表示しています）。`, false);
+    }).catch(() => {
+      if (fallbackCopy()) {
+        showBackupStatus(`${items.length}件の履歴テキストをコピーしました（下の入力欄にも表示しています）。`, false);
+      } else {
+        showBackupStatus("自動コピーができなかったため、下の入力欄に表示されたテキストを手動で全選択してコピーしてください。", true);
+      }
+    });
+  } else if (fallbackCopy()) {
+    showBackupStatus(`${items.length}件の履歴テキストをコピーしました（下の入力欄にも表示しています）。`, false);
+  } else {
+    showBackupStatus("自動コピーができなかったため、下の入力欄に表示されたテキストを手動で全選択してコピーしてください。", true);
+  }
+}
+
+function sanitizePersonInput(inp) {
+  if (!inp || typeof inp !== "object") return null;
+  const check = validateGregorianDate(inp.year, inp.month, inp.day);
+  if (!check.ok) return null;
+  const name = String(inp.name ?? "").trim();
+  const rawTime = String(inp.time ?? "").trim();
+  const parsedTime = rawTime ? parseBirthTime(rawTime) : null;
+  const customShuku = inp.customShuku != null && inp.customShuku !== ""
+    ? parseCustomShuku(inp.customShuku)
+    : null;
+  return {
+    name,
+    year: check.year,
+    month: check.month,
+    day: check.day,
+    time: parsedTime ? parsedTime.raw : "",
+    customShuku
+  };
+}
+
+function normalizeSavedAt(rawSavedAt) {
+  if (typeof rawSavedAt === "string" && rawSavedAt.trim()) {
+    const dt = new Date(rawSavedAt);
+    if (!Number.isNaN(dt.getTime())) return dt.toISOString();
+  }
+  return new Date().toISOString();
+}
+
+function sanitizeImportedHistoryItem(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const type = raw.type;
+  if (type !== "personal" && type !== "compatibility") return null;
+  const savedAt = normalizeSavedAt(raw.savedAt);
+  const id = (typeof raw.id === "string" && raw.id.trim())
+    ? raw.id.trim()
+    : ("h_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7));
+  if (type === "personal") {
+    const p = sanitizePersonInput(raw.input);
+    if (!p) return null;
+    let title = typeof raw.title === "string" ? raw.title.trim() : "";
+    let summary = typeof raw.summary === "string" ? raw.summary.trim() : "";
+    if (!title || !summary) {
+      const d = diagnosePersonal(p);
+      if (!title) title = d.title;
+      if (!summary) summary = d.oneLineSummary;
+    }
+    return { id, type, savedAt, title, summary, input: p };
+  }
+  if (!raw.input || typeof raw.input !== "object") return null;
+  const p1 = sanitizePersonInput(raw.input.p1);
+  const p2 = sanitizePersonInput(raw.input.p2);
+  if (!p1 || !p2) return null;
+  let title = typeof raw.title === "string" ? raw.title.trim() : "";
+  let summary = typeof raw.summary === "string" ? raw.summary.trim() : "";
+  if (!title || !summary) {
+    const c = diagnoseCompatibility(p1, p2);
+    if (!title) title = c.title;
+    if (!summary) summary = c.oneLineSummary;
+  }
+  return { id, type, savedAt, title, summary, input: { p1, p2 } };
+}
+
+function parseHistoryImportText(rawText) {
+  const cleaned = String(rawText ?? "").replace(/^\uFEFF/, "").trim();
+  if (!cleaned) {
+    return { ok: false, error: "読み込むテキストが空です。ファイルを選択するか、バックアップテキストを貼り付けてください。" };
+  }
+  let parsed;
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch (e) {
+    return { ok: false, error: "テキストの形式を解釈できませんでした。書き出したバックアップファイル（またはJSONテキスト）をそのまま指定してください。" };
+  }
+  let rawItems = null;
+  if (Array.isArray(parsed)) {
+    rawItems = parsed;
+  } else if (parsed && typeof parsed === "object" && Array.isArray(parsed.items)) {
+    rawItems = parsed.items;
+  }
+  if (!rawItems) {
+    return { ok: false, error: "履歴データの一覧（items）が見つかりませんでした。正しいバックアップテキストか確認してください。" };
+  }
+  const items = [];
+  let invalidCount = 0;
+  for (const r of rawItems) {
+    const s = sanitizeImportedHistoryItem(r);
+    if (s) items.push(s);
+    else invalidCount++;
+  }
+  if (!items.length) {
+    return { ok: false, error: "有効な履歴データが見つかりませんでした（破損・日付不正の可能性があります）。既存の履歴は変更していません。" };
+  }
+  return { ok: true, items, invalidCount };
+}
+
+function personFingerprint(p) {
+  return [p.name || "", p.year, p.month, p.day, p.time || "", p.customShuku || ""].join("|");
+}
+
+function historyItemFingerprint(item) {
+  if (item.type === "personal") {
+    return `personal::${personFingerprint(item.input)}::${item.savedAt}`;
+  }
+  return `compatibility::${personFingerprint(item.input.p1)}::${personFingerprint(item.input.p2)}::${item.savedAt}`;
+}
+
+function runHistoryImport(rawText) {
+  const parsed = parseHistoryImportText(rawText);
+  if (!parsed.ok) {
+    showBackupStatus(parsed.error, true);
+    return;
+  }
+  const modeInput = document.querySelector('input[name="history-import-mode"]:checked');
+  const mode = modeInput ? modeInput.value : "merge";
+
+  let nextList = [];
+  let added = 0;
+  let skipped = 0;
+
+  if (mode === "replace") {
+    const seenIds = new Set();
+    const seenFps = new Set();
+    for (const item of parsed.items) {
+      const fp = historyItemFingerprint(item);
+      if (seenIds.has(item.id) || seenFps.has(fp)) {
+        skipped++;
+        continue;
+      }
+      seenIds.add(item.id);
+      seenFps.add(fp);
+      nextList.push(item);
+      added++;
+    }
+  } else {
+    const existing = loadHistory();
+    const seenIds = new Set(existing.map(i => i.id));
+    const seenFps = new Set(existing.map(historyItemFingerprint));
+    nextList = existing.slice();
+    for (const item of parsed.items) {
+      const fp = historyItemFingerprint(item);
+      if (seenIds.has(item.id) || seenFps.has(fp)) {
+        skipped++;
+        continue;
+      }
+      seenIds.add(item.id);
+      seenFps.add(fp);
+      nextList.push(item);
+      added++;
+    }
+  }
+
+  nextList.sort((a, b) => {
+    const ta = new Date(a.savedAt).getTime() || 0;
+    const tb = new Date(b.savedAt).getTime() || 0;
+    return tb - ta;
+  });
+  const truncated = nextList.length > 100 ? nextList.length - 100 : 0;
+  nextList = nextList.slice(0, 100);
+
+  const persisted = saveHistoryList(nextList);
+  updateHistoryCounts();
+  populateCompatSelectors();
+  renderHistoryList();
+
+  const extras = [];
+  if (parsed.invalidCount > 0) extras.push(`無効除外：${parsed.invalidCount}件`);
+  if (truncated > 0) extras.push(`上限100件超過分：${truncated}件除外`);
+  if (!persisted) extras.push("永続保存不可環境のためセッション内のみ保持");
+  const extraStr = extras.length ? `（※${extras.join("／")}）` : "";
+
+  if (mode === "replace") {
+    showBackupStatus(`既存の履歴を置き換えて、${nextList.length}件の履歴を読み込みました${skipped ? `（重複スキップ：${skipped}件）` : ""}。${extraStr}`, false);
+  } else {
+    showBackupStatus(`${added}件の履歴を追加しました（重複スキップ：${skipped}件／合計：${nextList.length}件）。${extraStr}`, false);
+  }
+}
+
+// ================================================================
 // 合言葉ゲート（簡易ロック・SHA-256照合）
 // ================================================================
 
@@ -10976,6 +11435,37 @@ function initApp() {
   document.getElementById("glossary-back").addEventListener("click", closeSubpage);
   document.getElementById("glossary-back-bottom").addEventListener("click", closeSubpage);
   document.getElementById("history-back").addEventListener("click", closeSubpage);
+  document.getElementById("history-back-bottom").addEventListener("click", closeSubpage);
+  document.getElementById("btn-history-export-file").addEventListener("click", exportHistoryToFile);
+  document.getElementById("btn-history-export-copy").addEventListener("click", copyHistoryText);
+  const importFileInput = document.getElementById("history-import-file");
+  document.getElementById("btn-history-import-file").addEventListener("click", () => importFileInput.click());
+  importFileInput.addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      const content = String(reader.result || "");
+      const ta = document.getElementById("history-backup-text");
+      if (ta) ta.value = content;
+      runHistoryImport(content);
+    };
+    reader.onerror = () => {
+      showBackupStatus("ファイルの読み込みに失敗しました。テキスト形式のファイルを選び直してください。", true);
+    };
+    reader.readAsText(file, "UTF-8");
+  });
+  document.getElementById("btn-history-import-text").addEventListener("click", () => {
+    const ta = document.getElementById("history-backup-text");
+    runHistoryImport(ta ? ta.value : "");
+  });
+  document.getElementById("btn-history-clear-text").addEventListener("click", () => {
+    const ta = document.getElementById("history-backup-text");
+    if (ta) ta.value = "";
+    const status = document.getElementById("history-backup-status");
+    if (status) status.classList.add("hidden");
+  });
   document.getElementById("about-back").addEventListener("click", closeSubpage);
   document.getElementById("about-back-bottom").addEventListener("click", closeSubpage);
 
