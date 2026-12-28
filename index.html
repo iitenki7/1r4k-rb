@@ -4282,7 +4282,7 @@ details.box[open] .embedded-personal {
         <div class="about-case-card">
           <span class="xs muted">実例｜陰の深夜（子の刻）生まれ・Aさん</span>
           <h4>Aさん（1975年6月2日 23時20分）</h4>
-          <p class="xs muted" style="margin:0 0 0.45rem">ルビウス暦7月23日（秋・西方白虎）／対応宿（算出例）：<button type="button" class="term-link" data-term-id="shuku-18">18・畢宿</button></p>
+          <p class="xs muted" style="margin:0 0 0.45rem">ルビウス暦7月23日（秋・西方白虎）／対応宿：<button type="button" class="term-link" data-term-id="shuku-18">18・畢宿</button></p>
           <div class="about-5layer">
             <div><strong>中心軸</strong><br>月・直霊</div><div><strong>表の器</strong><br>7月・幸魂</div><div><strong>知性切替</strong><br>4周2日・奇魂</div><div><strong>境界</strong><br>23:20・半魂</div><div><strong>深層</strong><br>深夜・隠魂</div>
           </div>
@@ -4533,8 +4533,8 @@ const IMAGES_B64 = {"hero_five_gods": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ
 // 一霊六魂 × ルビウス占星術 マスタデータ
 // ================================================================
 
-const APP_VERSION_SHORT = "v01.30";
-const APP_VERSION = "v01.30（2026年12月28日更新・単一HTMLオフライン版・合言葉入力の日本語IME対応）";
+const APP_VERSION_SHORT = "v01.31";
+const APP_VERSION = "v01.31（2026年12月28日更新・単一HTMLオフライン版・対応宿＆領域表記の統一）";
 
 const SOULS = {
   naohi: {
@@ -4764,7 +4764,7 @@ const REGIONS = {
     color: "#1f6f6b",
     catchAnimal: "始動の青龍",
     catchphrase: "春の夜明けを切り拓き、新風を運ぶ青龍",
-    regionTheme: "春の領域は、始動と発芽の領域であり、まだ形にならない可能性を見つけて前へ踏み出す力を表します。",
+    regionTheme: "青龍（東・春）の領域は、始動と発芽の領域であり、まだ形にならない可能性を見つけて前へ踏み出す力を表します。",
     desc: "春の朝、芽吹きと始まりの気配をまとう方位です。まだ形にならない可能性を見つけ、清らかな勢いで未来へ向かって動き出す力を象徴します。",
     shukuRange: "1〜7宿（角・亢・氐・房・心・尾・箕）",
     shukuRangeShort: "1〜7宿"
@@ -4782,7 +4782,7 @@ const REGIONS = {
     color: "#b83a2a",
     catchAnimal: "共鳴の朱雀",
     catchphrase: "夕暮れの炎を羽ばたかせ、情熱で照らす朱雀",
-    regionTheme: "夏の領域は、拡大と共鳴の領域であり、光と温もりを周囲へ広げて場を結ぶ力を表します。",
+    regionTheme: "朱雀（南・夏）の領域は、拡大と共鳴の領域であり、光と温もりを周囲へ広げて場を結ぶ力を表します。",
     desc: "夏の夕暮れと澄みわたる光の気配をまとう方位です。華やかな表現力と温かな情熱で周囲を照らし、停滞した空気を軽やかに焼き払って再生を促します。",
     shukuRange: "21〜27宿（井・鬼・柳・星・張・翼・軫）",
     shukuRangeShort: "21〜27宿"
@@ -4800,7 +4800,7 @@ const REGIONS = {
     color: "#7a6850",
     catchAnimal: "洗練の白虎",
     catchphrase: "実りの秋山に佇み、本質を見極める白虎",
-    regionTheme: "秋の領域は、結実と洗練の領域であり、実りを収めて形を整える力を表します。",
+    regionTheme: "白虎（西・秋）の領域は、結実と洗練の領域であり、実りを収めて形を整える力を表します。",
     desc: "秋の澄んだ山々と実りの気配をまとう方位です。必要なものとそうでないものを見極め、凛とした行動力と審美眼で結果を刈り取る力を象徴します。",
     shukuRange: "15〜20宿（婁・胃・昴・畢・觜・参）",
     shukuRangeShort: "15〜20宿"
@@ -4818,7 +4818,7 @@ const REGIONS = {
     color: "#2e5f8a",
     catchAnimal: "探求の玄武",
     catchphrase: "静寂の月夜に深層を見通し、真理を蓄える玄武",
-    regionTheme: "冬の領域は、探求と内省の領域であり、未知への接続と深層への沈潜を表します。",
+    regionTheme: "玄武（北・冬）の領域は、探求と内省の領域であり、未知への接続と深層への沈潜を表します。",
     desc: "冬の月明かりと静かな水辺をまとう方位です。表面の喧騒から一歩離れて本質を見つめ、深い知恵と耐久力を静かに蓄える力を象徴します。",
     shukuRange: "8〜14宿（斗・女・虚・危・室・壁・奎）",
     shukuRangeShort: "8〜14宿"
@@ -4836,7 +4836,7 @@ const REGIONS = {
     color: "#b98a1e",
     catchAnimal: "再生の鳳凰",
     catchphrase: "四方を静かに束ね、光で調律する鳳凰",
-    regionTheme: "調律の領域は、源泉へ還り、中心を定め、満ち、完成し、再び「ア」へ巡る円環を表します。",
+    regionTheme: "鳳凰（中央・調律）の領域は、源泉へ還り、中心を定め、満ち、完成し、再び「ア」へ巡る円環を表します。",
     desc: "四方の方位を内側から束ねる中心の方位です。対立しやすい流れを調和へと導き、還り・定まり・満ち・完結・円環という統合の巡りを象徴します。",
     shukuRange: "28〜32宿（還・定・満・完・円）",
     shukuRangeShort: "28〜32宿（還・定・満・完・円）"
@@ -4899,7 +4899,7 @@ const SHUKU_LIST = [
   { num: 32, name: "円宿", short: "円", reading: "えんしゅく",   regionId: "houou",  soulId: "naohi",       soulNote: "「ア」へ再び巡る円環",     trait: "対立を超えた圧倒的な包容力で調和をもたらし、循環そのものを体現する統合のタイプ。", rangeLabel: "13月25〜29日" }
 ];
 
-// 誕生月（四神・鳳凰領域＆巡る魂）から対応宿（算出例）を導くマッピング（元チャット準拠）
+// 誕生月（四神・鳳凰領域＆巡る魂）から対応宿を導くマッピング（元チャット準拠）
 const MONTH_SHUKU_CANDIDATES = {
   1:  [1, 2, 6],   // 青龍・荒魂
   2:  [4],         // 青龍・幸魂
@@ -5329,7 +5329,7 @@ function shukuFromMonth13Day(ld) {
   return 32;               // 円宿
 }
 
-// 誕生月の四神・鳳凰領域＆巡る魂に一致する対応宿（算出例）を返す（元チャット準拠）
+// 誕生月の四神・鳳凰領域＆巡る魂に一致する対応宿を返す（元チャット準拠）
 function shukuFromMonthAndDay(lm, ld) {
   if (lm === 13) return shukuFromMonth13Day(ld);
   const cands = MONTH_SHUKU_CANDIDATES[lm] || [1];
@@ -5341,7 +5341,7 @@ function shukuFromMonthAndDay(lm, ld) {
   return cands[2];
 }
 
-// グレゴリオ暦 -> ユリウス暦 -> ルビウス暦・日宿・対応宿（算出例）
+// グレゴリオ暦 -> ユリウス暦 -> ルビウス暦・日宿・対応宿
 function gregToLubius(gy, gm, gd) {
   const jdn = gregToJdn(gy, gm, gd);
   const jul = jdnToJulian(jdn);
@@ -5618,8 +5618,11 @@ function diagnosePersonal(input) {
     : "";
   const sameOriginMain = mainSoulIds.includes(originSoulId);
   const shukuTag = isCustomShuku ? "確定宿" : "算出例";
+  const shukuDisplayLabel = isCustomShuku ? "対応宿（確定宿）" : "対応宿";
+  const shukuInlineParen = isCustomShuku ? "（確定宿）" : "";
+  const shukuRegionParen = isCustomShuku ? `${shukuRegion.name}・確定宿` : shukuRegion.name;
   let personalSummary = `${plainName}は「${cal.weekday}曜（${originSoul.name}） × ルビウス暦${cal.lubius.month}月（${monthInfo.soullabel}・${monthRegion.name}）${timePart}」の配置です。`;
-  personalSummary += `対応宿（${shukuTag}）は${shuku.num}・${shuku.name}（${shukuRegion.name}・${shukuSoul.name}）。`;
+  personalSummary += `${shukuDisplayLabel}は${shuku.num}・${shuku.name}（${shukuRegion.name}・${shukuSoul.name}）。`;
   if (isMonthNaohi) {
     personalSummary += `1年間のすべてを統合する直霊（アン・真中方鳳凰）を中心軸に、主軸の${originSoul.displayName}（${originSoul.powerTitle}）を現実へ循環させる大きな器を備えています。`;
   } else if (sameOriginMain) {
@@ -5681,12 +5684,12 @@ function diagnosePersonal(input) {
     },
     {
       num: "3",
-      label: isCustomShuku ? "対応宿（確定宿の指定）" : (cal.isMonth13 ? "対応宿（13月の範囲方式）" : "対応宿（算出例）"),
+      label: isCustomShuku ? "対応宿（確定宿の指定）" : (cal.isMonth13 ? "対応宿（13月の範囲方式）" : "対応宿"),
       body: isCustomShuku
         ? `ご指定いただいた確定宿番号「${shuku.num}・${shuku.name}（${shukuRegion.name}・${shukuSoul.name}）」を対応宿として採用しています。`
         : cal.isMonth13
           ? `13月（調律月・29日間）生まれは真中方・鳳凰の範囲方式を適用します。13月${cal.lubius.day}日は「${shuku.rangeLabel}」に入るため、対応宿は「${shuku.num}・${shuku.name}（${shukuRegion.name}・${shukuSoul.displayName}）」です。`
-          : `誕生月（${cal.lubius.month}月・${monthRegion.name}／${monthInfo.soullabel}）の候補宿（${candText}）の中から、出生日に合わせて「${shuku.num}・${shuku.name}（${shukuRegion.name}・${shukuSoul.name}）」を算出例として選んでいます。確定宿がある場合は入力画面で指定できます。`
+          : `誕生月（${cal.lubius.month}月・${monthRegion.name}／${monthInfo.soullabel}）の候補宿（${candText}）の中から、出生日に合わせて「${shuku.num}・${shuku.name}（${shukuRegion.name}・${shukuSoul.name}）」を対応宿として算出しています。確定宿がある場合は入力画面で指定できます。`
     },
     {
       num: "4",
@@ -5700,7 +5703,7 @@ function diagnosePersonal(input) {
   let step2Intro = isMonthNaohi
     ? `${plainName}の配置は、13月（真中方・鳳凰）の直霊（アン）を中心軸に置き、生まれた曜日の${originSoul.displayName}を主軸として現実世界へ巡らせる形です。`
     : `${plainName}の配置は、${originSoul.displayName}を起点に、月の領域である${monthRegion.name}・${monthInfo.soullabel}を主軸の器として置く形です。`;
-  step2Intro += `生まれた日の28日循環（${cal.weekNum}周目・${cal.dayInWeek}日目）に巡る${subSoul.displayName}が副軸として働き、対応宿（${shukuTag}）の${shuku.num}・${shuku.name}（${shukuSoul.displayName}）がその個性の輪郭を具体化します。`;
+  step2Intro += `生まれた日の28日循環（${cal.weekNum}周目・${cal.dayInWeek}日目）に巡る${subSoul.displayName}が副軸として働き、${shukuDisplayLabel}の${shuku.num}・${shuku.name}（${shukuSoul.displayName}）がその個性の輪郭を具体化します。`;
   if (timeReading && timeReading.souls.length) {
     step2Intro += `さらに出生時刻（${timeReading.bandShort}）から${timeReading.soulLabel}の働きが重なります。`;
   }
@@ -5816,10 +5819,10 @@ function diagnosePersonal(input) {
     ? `ご指定いただいた確定宿番号（${shuku.num}・${shuku.name}／${shuku.reading}）です。${shukuRegion.name}の領域に属し、${shukuRegion.regionTheme}この宿に割り当てられている魂は${shukuSoul.displayName}（${shuku.soulNote}）です。`
     : cal.isMonth13
       ? `13月（調律月・29日間）生まれは真中方・鳳凰の範囲方式で求めます。13月${cal.lubius.day}日は「${shuku.rangeLabel}」に入るため、対応宿は${shuku.num}・${shuku.name}（${shuku.reading}）です。${shukuRegion.regionTheme}割り当て魂は${shukuSoul.displayName}（${shuku.soulNote}）です。`
-      : `誕生月（${cal.lubius.month}月・${monthRegion.name}）の領域と巡る魂から、候補宿（${candText}）の中で「${shuku.num}・${shuku.name}（${shuku.reading}）」を算出例として選んでいます。${shukuRegion.regionTheme}割り当て魂は${shukuSoul.displayName}（${shuku.soulNote}）です。確定している宿番号が別途ある場合は、入力画面から差し替えられます。`;
+      : `誕生月（${cal.lubius.month}月・${monthRegion.name}）の領域と巡る魂から、候補宿（${candText}）の中で「${shuku.num}・${shuku.name}（${shuku.reading}）」を対応宿として算出しています。${shukuRegion.regionTheme}割り当て魂は${shukuSoul.displayName}（${shuku.soulNote}）です。確定している宿番号が別途ある場合は、入力画面から差し替えられます。`;
   roleCards.push({
     kind: "shuku",
-    role: isCustomShuku ? "確定宿" : "対応宿（算出例）",
+    role: isCustomShuku ? "確定宿" : "対応宿",
     color: shukuRegion.color,
     soulLabel: shukuSoul.displayName,
     powerTitle: shukuSoul.powerTitle,
@@ -5939,7 +5942,7 @@ function diagnosePersonal(input) {
   const strongLabelMsg = strongSouls.map(e => e.soul.displayName).join("と") || monthInfo.soullabel;
   const thinLabelMsg = thinSouls.length ? thinSouls.map(e => e.soul.name).join("と") : null;
   const messageBody =
-    `${nameLabelMsg}の魂は、${originSoul.displayName}を起点に、月の領域の${monthInfo.soullabel}の器で物事を受け取り、対応宿（${shukuTag}）${shuku.num}・${shuku.name}（${shukuRegion.name}）の個性を活かして世へ返していく配置です。` +
+    `${nameLabelMsg}の魂は、${originSoul.displayName}を起点に、月の領域の${monthInfo.soullabel}の器で物事を受け取り、${shukuDisplayLabel}の${shuku.num}・${shuku.name}（${shukuRegion.name}）の個性を活かして世へ返していく配置です。` +
     `表れやすい${strongLabelMsg}の働きは、無理に作るものではなく、すでに内側にあるものです。` +
     (thinLabelMsg
       ? `薄い${thinLabelMsg}の領域は、足りない部分ではなく、これから育てていける伸びしろとして受け取ってください。`
@@ -5979,6 +5982,9 @@ function diagnosePersonal(input) {
     shukuRegion,
     shukuSoul,
     shukuTag,
+    shukuDisplayLabel,
+    shukuInlineParen,
+    shukuRegionParen,
     isCustomShuku,
     calcSteps,
     step2Intro,
@@ -7125,7 +7131,7 @@ class PdfDocBuilder {
 
     const buildRows = (p) => [
       ["中心軸", SOULS[p.originSoulId].displayName],
-      ["対応宿", `${p.shuku.num}・${p.shuku.name}（${p.shukuRegion.name}・${p.shukuTag}）`],
+      ["対応宿", `${p.shuku.num}・${p.shuku.name}（${p.shukuRegionParen}）`],
       ["月の領域", p.monthRegion.name],
       ["主軸", p.monthInfo.soullabel],
       ["ルビウス暦", `${p.cal.lubius.month}月${p.cal.lubius.day}日`]
@@ -8672,7 +8678,7 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
   pdf.beginStepFrame(500);
   pdf.addStepBanner(d.step1Badge, "魂の中心軸・人生のテーマ", 300);
   pdf.addParagraph(
-    `まずは、生まれた日がルビウス暦ではどの位置に当たるかをご覧ください。月の領域・28日循環・対応宿（${d.shukuTag}）を併せて確認します。`,
+    `まずは、生まれた日がルビウス暦ではどの位置に当たるかをご覧ください。月の領域・28日循環・${d.shukuDisplayLabel}を併せて確認します。`,
     { size: 22, lh: 37, after: 16 }
   );
   pdf.addConversionPair(
@@ -8683,7 +8689,7 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
     "ルビウス暦",
     `${formatLubiusYear(d.cal.lubius.year)}年`,
     `${d.cal.lubius.month}月${d.cal.lubius.day}日`,
-    `年内${d.cal.lubius.doy}日目・${d.shuku.num}・${d.shuku.name}（${d.shukuTag}）`
+    `年内${d.cal.lubius.doy}日目・${d.shuku.num}・${d.shuku.name}${d.shukuInlineParen}`
   );
   pdf.ensureSpace(480);
   pdf.addParagraph("算出の過程を4つの手順でご説明します。", { size: 20, lh: 32, after: 10 });
@@ -8701,7 +8707,7 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
   pdf.addParagraph(
     d.isCustomShuku
       ? `${d.plainName}の対応宿（確定宿）は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。${d.shukuRegion.regionTheme}`
-      : `月の領域から求められる${d.plainName}の対応宿（算出例）は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。${d.shukuRegion.regionTheme}`,
+      : `月の領域から求められる${d.plainName}の対応宿（月の領域から算出）は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。${d.shukuRegion.regionTheme}`,
     { size: 22, lh: 36, after: 12 }
   );
   pdf.addCompassDiagram(d.shukuRegion.id, d.monthRegion.id);
@@ -8720,7 +8726,7 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
   const activeIdx = ["seiryu", "suzaku", "byakko", "genbu", "houou"].indexOf(d.shukuRegion.id);
   pdf.addTable(["領域", "季節・月", "宿の範囲", "月ごとの魂"], regionRows, [204, 180, 162, 522], activeIdx);
   pdf.addParagraph(
-    "対応宿は、誕生月の四神・鳳凰の領域と巡る魂に合う候補から算出例として表示しています（13月生まれは範囲方式：1〜6日＝28・還宿〜25〜29日＝32・円宿）。確定している個人の宿番号（1〜32）がある場合は、入力フォームから直接ご指定いただけます。",
+    "対応宿は、誕生月の四神・鳳凰の領域と巡る魂に合う候補から算出しています（13月生まれは範囲方式：1〜6日＝28・還宿〜25〜29日＝32・円宿）。確定している個人の宿番号（1〜32）がある場合は、入力フォームから直接ご指定いただけます。",
     { size: 17, lh: 28, color: "#5d576b", after: 6 }
   );
   pdf.endStepFrame();
@@ -8798,7 +8804,7 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
   pdf.addRichBullets(d.dailyTuningItems, "#b83a2a");
 
   const summaryItems = [
-    { step: "STEP 1", cap: "中心軸", text: `${d.cal.greg.year}年${d.cal.greg.month}月${d.cal.greg.day}日生まれは、ルビウス暦${d.cal.lubius.month}月${d.cal.lubius.day}日（年内${d.cal.lubius.doy}日目）であり、対応宿（${d.shukuTag}）は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。` },
+    { step: "STEP 1", cap: "中心軸", text: `${d.cal.greg.year}年${d.cal.greg.month}月${d.cal.greg.day}日生まれは、ルビウス暦${d.cal.lubius.month}月${d.cal.lubius.day}日（年内${d.cal.lubius.doy}日目）であり、${d.shukuDisplayLabel}は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。` },
     { step: "STEP 2", cap: "才能", text: d.isMonthNaohi ? `13月（真中方・鳳凰）の直霊（アン）を中心軸に、主軸は生まれ曜日の${originSoul.displayName}、副軸は${subSoul.name}という立体構造です。` : `起点は${originSoul.displayName}、月の領域${d.monthRegion.name}の主軸の器は${mainLabelPlain}、副軸は${subSoul.name}という立体構造です。` },
     { step: "STEP 3", cap: "再生", text: `強く表れる魂は${strongNames}であり、${d.cal.weekNum}周目の気配${d.hasSachi ? "・土（幸魂）の二重サイクル" : ""}${d.timeReading ? `・「${d.timeReading.bandShort}（${d.timeReading.polarity}）」` : ""}が内側の奥行きを添えています。` },
     { step: "STEP 4", cap: "今の波", text: `今はルビウス暦${d.today.lubius.month}月${d.today.lubius.day}日（${d.todayMonthInfo.soullabel}の月・${d.today.weekNum}周目${d.today.dayInWeek}日目＝${d.today.cycleSlot.weekday}・${SOULS[d.today.cycleSlot.soulId].name}）を巡っています。巡ってきた波に合わせて、日常のリズムを調律していきましょう。` }
@@ -8811,7 +8817,7 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
 
   pdf.addBox(
     "算出ルール・注記",
-    "対応宿は、誕生月の四神・鳳凰の領域と巡る魂に一致する候補から算出例として表示しています（13月生まれは範囲方式：1〜6日＝28・還宿、7〜12日＝29・定宿、13〜18日＝30・満宿、19〜24日＝31・完宿、25〜29日＝32・円宿）。確定している個人の宿番号（1〜32）がある場合は、入力フォームから直接指定して再診断できます。\nルビウス暦は厳密にユリウス暦11月11日を元日とし、平年365日（13月のみ29日）・閏年366日（12月と13月が29日）で算出しています。28日周期の七曜循環は「1日目：日（和魂）→ 2：火（奇魂）→ 3：土（幸魂）→ 4：金（荒魂）→ 5：水（半魂）→ 6：木（隠魂）→ 7：月（直霊）」の順で巡ります。\n誕生時刻と六魂の対応は、七曜循環の巡りを太陽の一日に重ねた区分です（早朝5〜7時台＝和魂・半魂、午前8〜10時台＝奇魂、正午11〜13時台＝幸魂、午後14〜16時台＝荒魂、夕刻17〜19時台＝半魂・隠魂、夜20〜22時台＝隠魂、子の刻23〜0時台＝半魂・隠魂［23時台は翌日の曜日の気も重ねる］、深夜1〜4時台＝隠魂）。\n重なりスコアは複数の層に同じ魂が重なる度合いを視覚化するための本アプリ独自の目安です（生まれ曜日＋3点、誕生月＋3点［2魂の月＝各＋2点］、28日周期＋2点、出生時刻＋2点［境界2魂＝各＋1点］／対応宿の魂は含めず、3点以上＝強い・1〜2点＝現れる・0点＝薄い）。",
+    "対応宿は、誕生月の四神・鳳凰の領域と巡る魂に一致する候補から算出しています（13月生まれは範囲方式：1〜6日＝28・還宿、7〜12日＝29・定宿、13〜18日＝30・満宿、19〜24日＝31・完宿、25〜29日＝32・円宿）。確定している個人の宿番号（1〜32）がある場合は、入力フォームから直接指定して再診断できます。\nルビウス暦は厳密にユリウス暦11月11日を元日とし、平年365日（13月のみ29日）・閏年366日（12月と13月が29日）で算出しています。28日周期の七曜循環は「1日目：日（和魂）→ 2：火（奇魂）→ 3：土（幸魂）→ 4：金（荒魂）→ 5：水（半魂）→ 6：木（隠魂）→ 7：月（直霊）」の順で巡ります。\n誕生時刻と六魂の対応は、七曜循環の巡りを太陽の一日に重ねた区分です（早朝5〜7時台＝和魂・半魂、午前8〜10時台＝奇魂、正午11〜13時台＝幸魂、午後14〜16時台＝荒魂、夕刻17〜19時台＝半魂・隠魂、夜20〜22時台＝隠魂、子の刻23〜0時台＝半魂・隠魂［23時台は翌日の曜日の気も重ねる］、深夜1〜4時台＝隠魂）。\n重なりスコアは複数の層に同じ魂が重なる度合いを視覚化するための本アプリ独自の目安です（生まれ曜日＋3点、誕生月＋3点［2魂の月＝各＋2点］、28日周期＋2点、出生時刻＋2点［境界2魂＝各＋1点］／対応宿の魂は含めず、3点以上＝強い・1〜2点＝現れる・0点＝薄い）。",
     "#f6f1e7", "#c9b898", "#8f6a12", "#5d576b",
     { fontSize: 18, lineH: 29, titleSize: 21, titleH: 36, padTop: 24, padBot: 18, after: 8 }
   );
@@ -8841,7 +8847,7 @@ async function generatePersonalPdfBlob(d) {
 
   pdf.y = 870;
   pdf.addParagraph(d.title, { mincho: true, bold: true, size: 32, lh: 46, align: "center", after: 10 });
-  pdf.addParagraph(`対応宿（${d.shukuTag}） ${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）`, { mincho: true, bold: true, size: 34, lh: 46, align: "center", after: 8 });
+  pdf.addParagraph(`${d.shukuDisplayLabel} ${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）`, { mincho: true, bold: true, size: 34, lh: 46, align: "center", after: 8 });
   pdf.addParagraph(`月の領域：${d.monthRegion.name}・${d.monthInfo.soullabel}（主軸の器）`, { size: 20, color: "#6f6a7d", align: "center", after: 12 });
   pdf.addParagraph(d.catchphrase, { mincho: true, bold: true, size: 27, lh: 40, align: "center", color: "#2c2740", after: 16 });
 
@@ -8929,7 +8935,7 @@ async function generateCompatPdfBlob(c) {
   pdf.addParagraph("お二人の対応宿の歩数差から、関係の距離と性質をご覧ください。", { size: 22, lh: 36, after: 10 });
   pdf.addCompatShukuRingDiagram(c);
   pdf.addParagraph(`${c.p1Short} ${c.p1.shuku.num}・${c.p1.shuku.name}（${c.p1.shukuRegion.name}） ― ${c.relLabel}（${c.dist}歩差） ― ${c.p2Short} ${c.p2.shuku.num}・${c.p2.shuku.name}（${c.p2.shukuRegion.name}）`, { mincho: true, bold: true, size: 22, lh: 36, align: "center", after: 12 });
-  pdf.addParagraph(`${c.p1Short}の対応宿（${c.p1.shukuTag}）は${c.p1.shuku.num}・${c.p1.shuku.name}（${c.p1.shukuRegion.name}）、${c.p2Short}の対応宿（${c.p2.shukuTag}）は${c.p2.shuku.num}・${c.p2.shuku.name}（${c.p2.shukuRegion.name}）です。全32宿の円環で短い方を数えると、歩数差は${c.dist}歩になります。${c.rel.detail}${c.distBand && c.distBand.desc ? c.distBand.desc : ""}`, { size: 22, lh: 36, after: (c.p1.cal.isMonth13 || c.p2.cal.isMonth13) ? 8 : 16 });
+  pdf.addParagraph(`${c.p1Short}の${c.p1.shukuDisplayLabel}は${c.p1.shuku.num}・${c.p1.shuku.name}（${c.p1.shukuRegion.name}）、${c.p2Short}の${c.p2.shukuDisplayLabel}は${c.p2.shuku.num}・${c.p2.shuku.name}（${c.p2.shukuRegion.name}）です。全32宿の円環で短い方を数えると、歩数差は${c.dist}歩になります。${c.rel.detail}${c.distBand && c.distBand.desc ? c.distBand.desc : ""}`, { size: 22, lh: 36, after: (c.p1.cal.isMonth13 || c.p2.cal.isMonth13) ? 8 : 16 });
   if (c.p1.cal.isMonth13 || c.p2.cal.isMonth13) {
     pdf.addParagraph("※13月生まれの方の宿は「13月の範囲方式」で算出しています。", { size: 17, lh: 28, color: "#6f6a7d", after: 14 });
   }
@@ -8979,7 +8985,7 @@ async function generateCompatPdfBlob(c) {
   pdf.addMessageBox("二人の魂からのメッセージ", c.compatMessage, `「${c.p1.catchphrase.replace(/[「」]/g, "")} × ${c.p2.catchphrase.replace(/[「」]/g, "")}」`);
   pdf.addBox(
     "算出ルール・注記",
-    "対応宿は、誕生月の四神・鳳凰の領域と巡る魂から算出例を表示しています（13月生まれは範囲方式：1〜6日＝還宿、7〜12日＝定宿、13〜18日＝満宿、19〜24日＝完宿、25〜29日＝円宿）。確定している宿番号（1〜32）がある場合は、入力フォームから直接指定できます。\nルビウス暦はユリウス暦11月11日を元日とし、平年365日（13月のみ29日）・閏年366日（12月と13月が29日）で算出しています。28日周期の七曜循環は「日・火・土・金・水・木・月」の順です。全32宿および真中方・鳳凰の5宿は本体系独自の拡張です。",
+    "対応宿は、誕生月の四神・鳳凰の領域と巡る魂から算出しています（13月生まれは範囲方式：1〜6日＝還宿、7〜12日＝定宿、13〜18日＝満宿、19〜24日＝完宿、25〜29日＝円宿）。確定している宿番号（1〜32）がある場合は、入力フォームから直接指定できます。\nルビウス暦はユリウス暦11月11日を元日とし、平年365日（13月のみ29日）・閏年366日（12月と13月が29日）で算出しています。28日周期の七曜循環は「日・火・土・金・水・木・月」の順です。全32宿および真中方・鳳凰の5宿は本体系独自の拡張です。",
     "#f6f1e7", "#c9b898", "#8f6a12", "#5d576b",
     { fontSize: 18, lineH: 29, titleSize: 21, titleH: 36, padTop: 22, padBot: 16, after: 8 }
   );
@@ -9811,7 +9817,7 @@ function buildPersonalHtml(d, embedded) {
       <p class="result-kicker">${embedded ? "付録・個人診断" : "個人診断"}｜${d.cal.weekday}曜日生まれ${embedded ? "" : `　／　出力日時：${esc(d.outputDateStr)}`}</p>
       <h2 class="result-title" style="border:0;padding:0">${esc(d.title)}</h2>
       <p class="result-meta" style="margin-bottom:0.35rem">
-        ${linkTerms("対応宿")}（${esc(d.shukuTag)}） <strong>${linkTerms(`${d.shuku.num}・${d.shuku.name}`)}（${linkTerms(d.shukuRegion.name)}）</strong> ／ 月の領域は<strong>${d.monthRegion.name}・${d.monthInfo.soullabel}</strong>の器
+        ${linkTerms("対応宿")}${d.shukuInlineParen} <strong>${linkTerms(`${d.shuku.num}・${d.shuku.name}`)}（${linkTerms(d.shukuRegion.name)}）</strong> ／ 月の領域は<strong>${d.monthRegion.name}・${d.monthInfo.soullabel}</strong>の器
       </p>
       <p class="result-catch">${esc(d.catchphrase)}</p>
 
@@ -9853,7 +9859,7 @@ function buildPersonalHtml(d, embedded) {
       <section class="result-section" id="${uid}-step1">
         <span class="step-badge">${esc(d.step1Badge)}</span>
         <h2>魂の中心軸・人生のテーマ</h2>
-        <p class="small">まずは、生まれた日がルビウス暦ではどの位置に当たるかをご覧ください。月の領域・28日循環・対応宿（${esc(d.shukuTag)}）を併せて確認します。</p>
+        <p class="small">まずは、生まれた日がルビウス暦ではどの位置に当たるかをご覧ください。月の領域・28日循環・${d.shukuDisplayLabel}を併せて確認します。</p>
 
         <div class="convert" aria-label="暦の変換図">
           <div class="convert-node greg">
@@ -9871,7 +9877,7 @@ function buildPersonalHtml(d, embedded) {
               <span class="convert-year">${formatLubiusYear(d.cal.lubius.year)}年</span>
               <span class="convert-md">${d.cal.lubius.month}月${d.cal.lubius.day}日</span>
             </span>
-            <span class="convert-sub">年内${d.cal.lubius.doy}日目・${linkTerms(`${d.shuku.num}・${d.shuku.name}`)}（${esc(d.shukuTag)}）</span>
+            <span class="convert-sub">年内${d.cal.lubius.doy}日目・${linkTerms(`${d.shuku.num}・${d.shuku.name}`)}${d.shukuInlineParen}</span>
           </div>
         </div>
 
@@ -9893,7 +9899,7 @@ function buildPersonalHtml(d, embedded) {
         <h3 class="section-bar-head">対応宿</h3>
         <p class="small">${linkTerms(d.isCustomShuku
           ? `${d.plainName}の対応宿（確定宿）は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。${d.shukuRegion.regionTheme}`
-          : `月の領域から求められる${d.plainName}の対応宿（算出例）は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。${d.shukuRegion.regionTheme}`)}</p>
+          : `月の領域から求められる${d.plainName}の対応宿（月の領域から算出）は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。${d.shukuRegion.regionTheme}`)}</p>
 
         <div class="compass-wrap">${buildCompassSvg(d.shukuRegion.id, d.monthRegion.id)}</div>
 
@@ -9905,7 +9911,7 @@ function buildPersonalHtml(d, embedded) {
             <tbody>${regionRowsHtml}</tbody>
           </table>
         </div>
-        <p class="xs muted">${linkTerms("対応宿は、誕生月の四神・鳳凰の領域と巡る魂に合う候補から算出例として表示しています（13月生まれは範囲方式：1〜6日＝28・還宿〜25〜29日＝32・円宿）。確定している個人の宿番号（1〜32）がある場合は、入力フォームから直接ご指定いただけます。")}</p>
+        <p class="xs muted">${linkTerms("対応宿は、誕生月の四神・鳳凰の領域と巡る魂に合う候補から算出しています（13月生まれは範囲方式：1〜6日＝28・還宿〜25〜29日＝32・円宿）。確定している個人の宿番号（1〜32）がある場合は、入力フォームから直接ご指定いただけます。")}</p>
       </section>
 
       <!-- STEP 2 -->
@@ -10039,7 +10045,7 @@ function buildPersonalHtml(d, embedded) {
         <div class="summary-step-list">
           <div class="summary-step-card">
             <span class="summary-step-pill"><span class="step-num">STEP 1</span><span class="step-cap">中心軸</span></span>
-            <p class="summary-step-text">${linkTerms(`${d.cal.greg.year}年${d.cal.greg.month}月${d.cal.greg.day}日生まれは、ルビウス暦${d.cal.lubius.month}月${d.cal.lubius.day}日（年内${d.cal.lubius.doy}日目）であり、対応宿（${d.shukuTag}）は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。`)}</p>
+            <p class="summary-step-text">${linkTerms(`${d.cal.greg.year}年${d.cal.greg.month}月${d.cal.greg.day}日生まれは、ルビウス暦${d.cal.lubius.month}月${d.cal.lubius.day}日（年内${d.cal.lubius.doy}日目）であり、${d.shukuDisplayLabel}は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。`)}</p>
           </div>
           <div class="summary-step-card">
             <span class="summary-step-pill"><span class="step-num">STEP 2</span><span class="step-cap">才能</span></span>
@@ -10065,7 +10071,7 @@ function buildPersonalHtml(d, embedded) {
 
         <div class="notes-box">
           <p><strong>算出ルール・注記</strong></p>
-          <p>${linkTerms("対応宿は、誕生月の四神・鳳凰の領域と巡る魂に一致する候補から算出例として表示しています（13月生まれは範囲方式：1〜6日＝28・還宿、7〜12日＝29・定宿、13〜18日＝30・満宿、19〜24日＝31・完宿、25〜29日＝32・円宿）。確定している個人の宿番号（1〜32）がある場合は、入力フォームから直接指定して再診断できます。")}</p>
+          <p>${linkTerms("対応宿は、誕生月の四神・鳳凰の領域と巡る魂に一致する候補から算出しています（13月生まれは範囲方式：1〜6日＝28・還宿、7〜12日＝29・定宿、13〜18日＝30・満宿、19〜24日＝31・完宿、25〜29日＝32・円宿）。確定している個人の宿番号（1〜32）がある場合は、入力フォームから直接指定して再診断できます。")}</p>
           <p>${linkTerms("ルビウス暦は厳密にユリウス暦11月11日を元日とし、平年365日（13月のみ29日）・閏年366日（12月と13月が29日）で算出しています。また28日周期の七曜循環は「1日目：日（和魂）→ 2：火（奇魂）→ 3：土（幸魂）→ 4：金（荒魂）→ 5：水（半魂）→ 6：木（隠魂）→ 7：月（直霊）」の順で巡ります。宿の配分は東方青龍1〜7宿、北方玄武8〜14宿、西方白虎15〜20宿、南方朱雀21〜27宿、真中方・鳳凰28〜32宿です。")}</p>
           <p>${linkTerms("誕生時刻と六魂の対応は、七曜循環の巡りを太陽の一日に重ねた区分です（早朝5〜7時台＝和魂・半魂、午前8〜10時台＝奇魂、正午11〜13時台＝幸魂、午後14〜16時台＝荒魂、夕刻17〜19時台＝半魂・隠魂、夜20〜22時台＝隠魂、子の刻23〜0時台＝半魂・隠魂［23時台は翌日の曜日の気も重ねる］、深夜1〜4時台＝隠魂）。")}</p>
           <p>${linkTerms("重なりスコアは複数の層に同じ魂が重なる度合いを視覚化するための本アプリ独自の目安です（生まれ曜日＋3点、誕生月＋3点［2魂の月＝各＋2点］、28日周期＋2点、出生時刻＋2点［境界2魂＝各＋1点］／対応宿の魂は含めず、3点以上＝強い・1〜2点＝現れる・0点＝薄い）。")}</p>
@@ -10196,7 +10202,7 @@ function buildCompatHtml(c) {
             <p class="xs muted" style="margin:-0.25rem 0 0.45rem">${esc(formatBirthDateStr(c.p1.input.year, c.p1.input.month, c.p1.input.day, c.p1.timeObj))}生まれ</p>
             <dl>
               <dt>起点</dt><dd>${SOULS[c.p1.originSoulId].displayName}</dd>
-              <dt>対応宿</dt><dd>${linkTerms(`${c.p1.shuku.num}・${c.p1.shuku.name}（${c.p1.shukuRegion.name}・${c.p1.shukuTag}）`)}</dd>
+              <dt>対応宿</dt><dd>${linkTerms(`${c.p1.shuku.num}・${c.p1.shuku.name}（${c.p1.shukuRegionParen}）`)}</dd>
               <dt>月の領域</dt><dd>${c.p1.monthRegion.name}</dd>
               <dt>主軸</dt><dd>${c.p1.monthInfo.soullabel}</dd>
               <dt>ルビウス暦</dt><dd>${c.p1.cal.lubius.month}月${c.p1.cal.lubius.day}日</dd>
@@ -10207,7 +10213,7 @@ function buildCompatHtml(c) {
             <p class="xs muted" style="margin:-0.25rem 0 0.45rem">${esc(formatBirthDateStr(c.p2.input.year, c.p2.input.month, c.p2.input.day, c.p2.timeObj))}生まれ</p>
             <dl>
               <dt>起点</dt><dd>${SOULS[c.p2.originSoulId].displayName}</dd>
-              <dt>対応宿</dt><dd>${linkTerms(`${c.p2.shuku.num}・${c.p2.shuku.name}（${c.p2.shukuRegion.name}・${c.p2.shukuTag}）`)}</dd>
+              <dt>対応宿</dt><dd>${linkTerms(`${c.p2.shuku.num}・${c.p2.shuku.name}（${c.p2.shukuRegionParen}）`)}</dd>
               <dt>月の領域</dt><dd>${c.p2.monthRegion.name}</dd>
               <dt>主軸</dt><dd>${c.p2.monthInfo.soullabel}</dd>
               <dt>ルビウス暦</dt><dd>${c.p2.cal.lubius.month}月${c.p2.cal.lubius.day}日</dd>
@@ -10223,7 +10229,7 @@ function buildCompatHtml(c) {
         <p class="small">${linkTerms("お二人の対応宿の歩数差から、関係の距離と性質をご覧ください。")}</p>
         ${buildCompatShukuRingSvg(c)}
         <p class="small" style="font-family:var(--font-mincho);font-weight:700;text-align:center;margin-bottom:0.65rem">${esc(c.p1Short)} ${linkTerms(`${c.p1.shuku.num}・${c.p1.shuku.name}`)}（${linkTerms(c.p1.shukuRegion.name)}） ― ${linkTerms(c.relLabel)}（${c.dist}歩差） ― ${esc(c.p2Short)} ${linkTerms(`${c.p2.shuku.num}・${c.p2.shuku.name}`)}（${linkTerms(c.p2.shukuRegion.name)}）</p>
-        <p>${esc(c.p1Short)}の${linkTerms(`対応宿（${c.p1.shukuTag}）は${c.p1.shuku.num}・${c.p1.shuku.name}（${c.p1.shukuRegion.name}）`)}、${esc(c.p2Short)}の${linkTerms(`対応宿（${c.p2.shukuTag}）は${c.p2.shuku.num}・${c.p2.shuku.name}（${c.p2.shukuRegion.name}）`)}です。${linkTerms("全32宿の円環で短い方を数えると、歩数差は")}<strong>${c.dist}歩</strong>${linkTerms(`になります。${c.rel.detail}${c.distBand && c.distBand.desc ? c.distBand.desc : ""}`)}</p>
+        <p>${esc(c.p1Short)}の${linkTerms(`${c.p1.shukuDisplayLabel}は${c.p1.shuku.num}・${c.p1.shuku.name}（${c.p1.shukuRegion.name}）`)}、${esc(c.p2Short)}の${linkTerms(`${c.p2.shukuDisplayLabel}は${c.p2.shuku.num}・${c.p2.shuku.name}（${c.p2.shukuRegion.name}）`)}です。${linkTerms("全32宿の円環で短い方を数えると、歩数差は")}<strong>${c.dist}歩</strong>${linkTerms(`になります。${c.rel.detail}${c.distBand && c.distBand.desc ? c.distBand.desc : ""}`)}</p>
         ${(c.p1.cal.isMonth13 || c.p2.cal.isMonth13) ? `<p class="xs muted">※13月生まれの方の宿は「${linkTerms("13月の範囲方式")}」で算出しています。</p>` : ""}
 
         <h3 class="section-bar-head"><span>${linkTerms("対応宿の領域の関係")}</span><span class="head-metric">${linkTerms(c.regionRel.title)}</span></h3>
@@ -10283,7 +10289,7 @@ function buildCompatHtml(c) {
 
         <div class="notes-box">
           <p><strong>算出ルール・注記</strong></p>
-          <p>${linkTerms("対応宿は、誕生月の四神・鳳凰の領域と巡る魂から算出例を表示しています（13月生まれは範囲方式：1〜6日＝還宿、7〜12日＝定宿、13〜18日＝満宿、19〜24日＝完宿、25〜29日＝円宿）。確定している宿番号（1〜32）がある場合は、入力フォームから直接指定できます。")}</p>
+          <p>${linkTerms("対応宿は、誕生月の四神・鳳凰の領域と巡る魂から算出しています（13月生まれは範囲方式：1〜6日＝還宿、7〜12日＝定宿、13〜18日＝満宿、19〜24日＝完宿、25〜29日＝円宿）。確定している宿番号（1〜32）がある場合は、入力フォームから直接指定できます。")}</p>
           <p>${linkTerms("ルビウス暦はユリウス暦11月11日を元日とし、平年365日（13月のみ29日）・閏年366日（12月と13月が29日）で算出しています。28日周期の七曜循環は「日・火・土・金・水・木・月」の順です。全32宿および真中方・鳳凰の5宿は本体系独自の拡張です。")}</p>
         </div>
       </section>
