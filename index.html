@@ -4044,7 +4044,7 @@ details.box[open] .embedded-personal {
         <div class="field">
           <label class="field-label" for="p-time">出生時刻 <span class="opt-tag">任意</span></label>
           <input type="time" id="p-time" aria-label="出生時刻">
-          <p class="field-hint">入力すると、24時間の時間帯（早朝・午前・正午・午後・夕刻・夜・子の刻・深夜）に対応する六魂や陰陽・境界の働きを読み解きます。</p>
+          <p class="field-hint">入力すると、時間帯の陰陽・境界の傾向（夜間・境界は隠魂・半魂を重ね、特に23時台は隠魂が強く作用）を読み解きます。</p>
         </div>
 
         <details class="shuku-opt-details" id="p-shuku-details">
@@ -4149,7 +4149,7 @@ details.box[open] .embedded-personal {
           <div class="field">
             <label class="field-label" for="c2-time">出生時刻 <span class="opt-tag">任意</span></label>
             <input type="time" id="c2-time" aria-label="二人目の出生時刻">
-            <p class="field-hint">入力すると、24時間の時間帯（早朝・午前・正午・午後・夕刻・夜・子の刻・深夜）に対応する六魂や陰陽・境界の働きを読み解きます。</p>
+            <p class="field-hint">入力すると、時間帯の陰陽・境界の傾向（夜間・境界は隠魂・半魂を重ね、特に23時台は隠魂が強く作用）を読み解きます。</p>
           </div>
           <details class="shuku-opt-details" id="c2-shuku-details">
             <summary>すでに確定している個人の宿番号がある場合はこちら</summary>
@@ -4231,7 +4231,7 @@ details.box[open] .embedded-personal {
             <input type="file" id="history-import-file" accept=".txt,.json,text/plain,application/json" class="hidden">
             <button type="button" class="btn-secondary backup-btn" id="btn-history-import-file">ファイルから読み込む</button>
           </div>
-          <textarea id="history-backup-text" class="backup-textarea" rows="4" placeholder='{"format":"ichirei-rokkon-history-v1", ...}' spellcheck="false" aria-label="履歴バックアップテキスト"></textarea>
+          <textarea id="history-backup-text" class="backup-textarea" rows="4" placeholder='{"v":2,"i":[...]} または旧形式のバックアップテキストを貼り付け' spellcheck="false" aria-label="履歴バックアップテキスト"></textarea>
           <div class="backup-btn-row">
             <button type="button" class="btn-primary backup-btn-primary" id="btn-history-import-text">貼り付けたテキストを読み込む</button>
             <button type="button" class="btn-xs" id="btn-history-clear-text">入力欄をクリア</button>
@@ -4353,8 +4353,8 @@ details.box[open] .embedded-personal {
             </thead>
             <tbody>
               <tr><td style="white-space:nowrap"><strong>1〜3月</strong></td><td>各28日</td><td>春・<button type="button" class="term-link" data-term-id="seiryu">東方青龍</button>（1〜7宿）</td><td>1月：荒魂（始動） ／ 2月：幸魂（芽吹き） ／ 3月：半魂・奇魂（切替）</td></tr>
-              <tr><td style="white-space:nowrap"><strong>4〜6月</strong></td><td>各28日</td><td>夏・<button type="button" class="term-link" data-term-id="suzaku">南方朱雀</button>（21〜27宿）</td><td>4月：和魂（広がり） ／ 5月：幸魂（循環） ／ 6月：隠魂・半魂（深まり）</td></tr>
-              <tr><td style="white-space:nowrap"><strong>7〜9月</strong></td><td>各28日</td><td>秋・<button type="button" class="term-link" data-term-id="byakko">西方白虎</button>（15〜20宿）</td><td>7月：幸魂（収穫） ／ 8月：荒魂（決断） ／ 9月：奇魂・半魂（転換）</td></tr>
+              <tr><td style="white-space:nowrap"><strong>4〜6月</strong></td><td>各28日</td><td>夏・<button type="button" class="term-link" data-term-id="suzaku">南方朱雀</button>（22〜27宿）</td><td>4月：和魂（広がり） ／ 5月：幸魂（循環） ／ 6月：隠魂・半魂（深まり）</td></tr>
+              <tr><td style="white-space:nowrap"><strong>7〜9月</strong></td><td>各28日</td><td>秋・<button type="button" class="term-link" data-term-id="byakko">西方白虎</button>（15〜21宿）</td><td>7月：幸魂（収穫） ／ 8月：荒魂（決断） ／ 9月：奇魂・半魂（転換）</td></tr>
               <tr><td style="white-space:nowrap"><strong>10〜12月</strong></td><td>各28日<br><span class="xs muted">閏年12月29日</span></td><td>冬・<button type="button" class="term-link" data-term-id="genbu">北方玄武</button>（8〜14宿）</td><td>10月：奇魂（探求） ／ 11月：隠魂（潜行） ／ 12月：和魂・半魂（年越境界）</td></tr>
               <tr><td style="white-space:nowrap"><strong>13月</strong></td><td><strong>29日</strong></td><td>調律・<button type="button" class="term-link" data-term-id="houou">真中方鳳凰</button>（28〜32宿）</td><td><button type="button" class="term-link" data-term-id="naohi">直霊（アン）</button>：1年間の六魂の経験を還・定・満・完・円へ統合</td></tr>
             </tbody>
@@ -4376,8 +4376,8 @@ details.box[open] .embedded-personal {
             <circle cx="250" cy="202" r="136" fill="none" stroke="var(--border)" stroke-width="52"/>
             <circle cx="250" cy="202" r="136" fill="none" stroke="#2d7a64" stroke-width="52" stroke-dasharray="186.92 667.59" stroke-dashoffset="0" transform="rotate(-90 250 202)"/>
             <circle cx="250" cy="202" r="136" fill="none" stroke="#374a7a" stroke-width="52" stroke-dasharray="186.92 667.59" stroke-dashoffset="-186.92" transform="rotate(-90 250 202)"/>
-            <circle cx="250" cy="202" r="136" fill="none" stroke="#a67e3f" stroke-width="52" stroke-dasharray="160.22 694.29" stroke-dashoffset="-373.84" transform="rotate(-90 250 202)"/>
-            <circle cx="250" cy="202" r="136" fill="none" stroke="#b8423f" stroke-width="52" stroke-dasharray="186.92 667.59" stroke-dashoffset="-534.06" transform="rotate(-90 250 202)"/>
+            <circle cx="250" cy="202" r="136" fill="none" stroke="#a67e3f" stroke-width="52" stroke-dasharray="186.92 667.59" stroke-dashoffset="-373.84" transform="rotate(-90 250 202)"/>
+            <circle cx="250" cy="202" r="136" fill="none" stroke="#b8423f" stroke-width="52" stroke-dasharray="160.22 694.29" stroke-dashoffset="-560.76" transform="rotate(-90 250 202)"/>
             <circle cx="250" cy="202" r="136" fill="none" stroke="#6d479e" stroke-width="52" stroke-dasharray="133.52 720.99" stroke-dashoffset="-720.98" transform="rotate(-90 250 202)"/>
             <circle cx="250" cy="202" r="100" fill="var(--bg)" stroke="#c9a227" stroke-width="2.5"/>
             <text x="250" y="182" text-anchor="middle" fill="var(--purple)" font-size="11.5" font-weight="700">宇宙の循環</text>
@@ -4388,10 +4388,10 @@ details.box[open] .embedded-personal {
             <text x="336" y="109" text-anchor="middle" fill="#e1f5ee" font-size="9.5">1〜7</text>
             <text x="370" y="263" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">玄武 7</text>
             <text x="370" y="278" text-anchor="middle" fill="#e2e8f7" font-size="9.5">8〜14</text>
-            <text x="223" y="332" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">白虎 6</text>
-            <text x="223" y="347" text-anchor="middle" fill="#faf0da" font-size="9.5">15〜20</text>
-            <text x="115" y="212" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">朱雀 7</text>
-            <text x="115" y="227" text-anchor="middle" fill="#fce8e7" font-size="9.5">21〜27</text>
+            <text x="223" y="332" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">白虎 7</text>
+            <text x="223" y="347" text-anchor="middle" fill="#faf0da" font-size="9.5">15〜21</text>
+            <text x="115" y="212" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">朱雀 6</text>
+            <text x="115" y="227" text-anchor="middle" fill="#fce8e7" font-size="9.5">22〜27</text>
             <text x="186" y="79" text-anchor="middle" fill="#fff" font-size="11" font-weight="700">鳳凰 5</text>
             <text x="186" y="94" text-anchor="middle" fill="#ede4fa" font-size="9.5">28〜32</text>
             <rect x="180" y="8" width="140" height="23" rx="11.5" fill="var(--purple-soft)" stroke="#6d479e" stroke-width="1.3"/>
@@ -4440,7 +4440,7 @@ details.box[open] .embedded-personal {
                 <tr><td><button type="button" class="term-link" data-term-id="shuku-18">18・畢宿</button><br><span class="xs muted">ひっしゅく</span></td><td>白虎</td><td>忍耐強く着実に成果を積む、芯の強さと安定感</td><td>幸魂（着実な実り・安定繁栄）</td><td>アトラス</td></tr>
                 <tr><td><button type="button" class="term-link" data-term-id="shuku-19">19・觜宿</button><br><span class="xs muted">ししゅく</span></td><td>白虎</td><td>知性と言葉のセンスに優れ、理論的でクールな参謀型</td><td>奇魂（鋭い言語化・知の刃）</td><td>マイキー</td></tr>
                 <tr><td><button type="button" class="term-link" data-term-id="shuku-20">20・参宿</button><br><span class="xs muted">さんしゅく</span></td><td>白虎</td><td>斬新な発想とユーモアで新しい価値を生む革新派</td><td>半魂（二面性・変幻自在の転換）</td><td>イザベル</td></tr>
-                <tr><td><button type="button" class="term-link" data-term-id="shuku-21">21・井宿※</button><br><span class="xs muted">せいしゅく</span></td><td>朱雀※</td><td>理知的でバランス感覚に優れ、マルチな才能を発揮</td><td>奇魂（精密分析・真理の掘削）</td><td>ロータス</td></tr>
+                <tr><td><button type="button" class="term-link" data-term-id="shuku-21">21・井宿</button><br><span class="xs muted">せいしゅく</span></td><td>白虎</td><td>理知的でバランス感覚に優れ、マルチな才能を発揮</td><td>奇魂（精密分析・真理の掘削）</td><td>ロータス</td></tr>
                 <tr><td><button type="button" class="term-link" data-term-id="shuku-22">22・鬼宿</button><br><span class="xs muted">きしゅく</span></td><td>朱雀</td><td>自由奔放で常識にとらわれない直感タイプ</td><td>隠魂（常識外の感性・境界外）</td><td>ロザリー</td></tr>
                 <tr><td><button type="button" class="term-link" data-term-id="shuku-23">23・柳宿</button><br><span class="xs muted">りゅうしゅく</span></td><td>朱雀</td><td>情熱的で一途。強いこだわりと人を惹きつける魅力</td><td>半魂（情念と理性の揺らぎ）</td><td>サヤカ</td></tr>
                 <tr><td><button type="button" class="term-link" data-term-id="shuku-24">24・星宿</button><br><span class="xs muted">せいしゅく</span></td><td>朱雀</td><td>信念を貫く職人気質で、独立心と忍耐力がある</td><td>幸魂（輝き・周囲を照らす慈愛）</td><td>シオン</td></tr>
@@ -4505,21 +4505,21 @@ details.box[open] .embedded-personal {
       <!-- 第6章 -->
       <section class="about-chapter" id="about-c6">
         <h3 class="about-chapter-head">第6章｜相性ルール：32宿の「距離」と「次元」</h3>
-        <p>相性診断では、お二人の<button type="button" class="term-link" data-term-id="umareyado">対応宿</button>の円環上の<strong>距離（<button type="button" class="term-link" data-term-id="hosu">歩数差</button>：短い方0〜16歩）</strong>と、<strong>次元（四神の外周27宿か、中心の鳳凰5宿か）</strong>の2軸に加えて、七曜循環上で互いの魂が渡り合う<span class="nowrap">「<button type="button" class="term-link" data-term-id="soul-relay">魂のリレー</button>」</span>から読み解きます。</p>
+        <p>相性診断では、お二人の<button type="button" class="term-link" data-term-id="umareyado">対応宿</button>の円環上の<strong>距離（<button type="button" class="term-link" data-term-id="hosu">歩数差</button>：近距離1〜9歩／中距離10〜18歩／遠距離21〜28歩および18・27歩の業・胎）</strong>と、<strong>次元（四神の外周27宿か、中心の鳳凰5宿か）</strong>の2軸に加えて、七曜循環上で互いの魂が渡り合う<span class="nowrap">「<button type="button" class="term-link" data-term-id="soul-relay">魂のリレー</button>」</span>から読み解きます。</p>
         <div class="about-table-wrap">
           <table class="about-table">
-            <thead><tr><th>分類（読み）</th><th>短い方（0〜16歩）</th><th>片方向目安（参考）</th><th>関係性の特徴</th></tr></thead>
+            <thead><tr><th>分類（読み）</th><th>短い方（0〜16歩）</th><th>反対回り・遠距離含む全距離</th><th>関係性の特徴</th></tr></thead>
             <tbody>
               <tr><td><button type="button" class="term-link" data-term-id="compat-mei">命</button>（めい）</td><td>0歩</td><td>0歩</td><td>同じ宿同士。鏡のように本質が通じ合う深い縁</td></tr>
-              <tr><td><button type="button" class="term-link" data-term-id="compat-eishin">栄・親</button>（えい・しん）</td><td>1〜2（近）／10〜11（中）</td><td>1〜2、10〜11、21〜22</td><td>互いに高め合い、繁栄や安心をもたらす協力関係</td></tr>
-              <tr><td><button type="button" class="term-link" data-term-id="compat-yusui">友・衰</button>（ゆう・すい）</td><td>3〜4（近）／12〜13（中）</td><td>3〜4、12〜13、23〜24</td><td>感覚やリズムが合い、自然体でいられる伴走関係</td></tr>
-              <tr><td><button type="button" class="term-link" data-term-id="compat-ankai">安・壊</button>（あん・かい）</td><td>5〜6（近）／14〜15（中）</td><td>5〜6、14〜15、25〜26</td><td>強く惹かれ合い、古い枠を破って変容する縁</td></tr>
-              <tr><td><button type="button" class="term-link" data-term-id="compat-kisei">危・成</button>（き・せい）</td><td>7〜8（近）／16（中）</td><td>7〜8、16〜17、27〜28</td><td>異なる視点が噛み合い、成長・成果を生みやすい縁</td></tr>
-              <tr><td><button type="button" class="term-link" data-term-id="compat-gyotai">業・胎</button>（ぎょう・たい）</td><td>9歩（近）</td><td>9・18・27</td><td>理屈を超えて引き合う、過去と未来を結ぶ宿縁</td></tr>
+              <tr><td><button type="button" class="term-link" data-term-id="compat-eishin">栄・親</button>（えい・しん）</td><td>1〜2（近）／10〜11（中）</td><td>1〜2、10〜11、21〜22（遠）</td><td>互いに高め合い、繁栄や安心をもたらす協力関係</td></tr>
+              <tr><td><button type="button" class="term-link" data-term-id="compat-yusui">友・衰</button>（ゆう・すい）</td><td>3〜4（近）／12〜13（中）</td><td>3〜4、12〜13、23〜24（遠）</td><td>感覚やリズムが合い、自然体でいられる伴走関係</td></tr>
+              <tr><td><button type="button" class="term-link" data-term-id="compat-ankai">安・壊</button>（あん・かい）</td><td>5〜6（近）／14〜15（中）</td><td>5〜6、14〜15、25〜26（遠）</td><td>強く惹かれ合い、古い枠を破って変容する縁</td></tr>
+              <tr><td><button type="button" class="term-link" data-term-id="compat-kisei">危・成</button>（き・せい）</td><td>7〜8（近）／16（中）</td><td>7〜8、16〜17（中）、27〜28（遠）</td><td>異なる視点が噛み合い、成長・成果を生みやすい縁</td></tr>
+              <tr><td><button type="button" class="term-link" data-term-id="compat-gyotai">業・胎</button>（ぎょう・たい）</td><td>9歩（近）</td><td>9（近）・18（中）・27（遠）</td><td>理屈を超えて引き合う、過去と未来を結ぶ宿縁</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="xs">距離感：<button type="button" class="term-link" data-term-id="distance-band">近距離</button>（1〜9歩＝密接に関わる濃い縁）／<button type="button" class="term-link" data-term-id="distance-band">中距離</button>（10〜16歩＝適度な距離で安定しやすいバランス型）／遠距離（片方向参考：異なる世界から影響し合う特別な縁）。次元の違い：四神同士（現実の行動・展開）／四神×鳳凰＝<strong><button type="button" class="term-link" data-term-id="chushin-shihou">中心と四方</button></strong>（調律・統合）／鳳凰同士＝<strong><button type="button" class="term-link" data-term-id="junkan-doushi">循環の同志</button></strong>（サイクルを維持・更新）。</p>
+        <p class="xs">距離感：<button type="button" class="term-link" data-term-id="distance-band">近距離</button>（1〜9歩＝密接に関わる濃い縁）／<button type="button" class="term-link" data-term-id="distance-band">中距離</button>（10〜18歩＝適度な距離で安定しやすいバランス型）／<button type="button" class="term-link" data-term-id="enkyori">遠距離</button>（反対回り21〜28歩中心・27歩業・胎含む＝異なる世界から影響し合う特別な縁）。次元の違い：四神同士（現実の行動・展開）／四神×鳳凰＝<strong><button type="button" class="term-link" data-term-id="chushin-shihou">中心と四方</button></strong>（調律・統合）／鳳凰同士＝<strong><button type="button" class="term-link" data-term-id="junkan-doushi">循環の同志</button></strong>（サイクルを維持・更新）。</p>
       </section>
 
       <!-- 第7章 -->
@@ -4529,18 +4529,19 @@ details.box[open] .embedded-personal {
           <table class="about-table">
             <thead><tr><th>区分（時間帯）</th><th>陰陽・境界</th><th>対応する六魂・補足</th></tr></thead>
             <tbody>
-              <tr><td>早朝（5:00〜7:59）</td><td>境界・陽</td><td>和魂・半魂</td></tr>
-              <tr><td>午前（8:00〜10:59）</td><td>陽</td><td>奇魂</td></tr>
-              <tr><td>正午（11:00〜13:59）</td><td>陽の極み</td><td>幸魂</td></tr>
-              <tr><td>午後（14:00〜16:59）</td><td>陽</td><td>荒魂</td></tr>
-              <tr><td>夕刻（17:00〜19:59）</td><td>境界</td><td>半魂・隠魂</td></tr>
-              <tr><td>夜（20:00〜22:59）</td><td>陰</td><td>隠魂</td></tr>
-              <tr><td><button type="button" class="term-link" data-term-id="nenokoku">子の刻</button>（23:00〜0:59）</td><td>境界・陰</td><td>半魂・隠魂（23時台は翌日の曜日の気も重ねる）</td></tr>
-              <tr><td>深夜〜夜明け前（1:00〜4:59）</td><td>陰</td><td>隠魂</td></tr>
+              <tr><td>早朝（5:00〜7:59）</td><td>境界・陽</td><td>半魂（＋1点）</td></tr>
+              <tr><td>午前（8:00〜10:59）</td><td>陽</td><td>陰陽の傾向解説のみ（六魂加点なし）</td></tr>
+              <tr><td>正午（11:00〜13:59）</td><td>陽の極み</td><td>陰陽の傾向解説のみ（六魂加点なし）</td></tr>
+              <tr><td>午後（14:00〜16:59）</td><td>陽</td><td>陰陽の傾向解説のみ（六魂加点なし）</td></tr>
+              <tr><td>夕刻（17:00〜19:59）</td><td>境界</td><td>半魂・隠魂（各＋1点）</td></tr>
+              <tr><td>夜（20:00〜22:59）</td><td>陰</td><td>隠魂（＋1点）</td></tr>
+              <tr><td><button type="button" class="term-link" data-term-id="nenokoku">子の刻</button>・23時台（23:00〜23:59）</td><td>境界・陰</td><td><strong>隠魂が強く作用（＋2点）</strong>・半魂（＋1点）・翌日の曜日の気も重ねる</td></tr>
+              <tr><td><button type="button" class="term-link" data-term-id="nenokoku">子の刻</button>・0時台（0:00〜0:59）</td><td>境界・陰</td><td>半魂・隠魂（各＋1点）</td></tr>
+              <tr><td>深夜〜夜明け前（1:00〜4:59）</td><td>陰</td><td>隠魂（＋1点）</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="xs"><strong>重なりスコア（本アプリ独自の目安）：</strong>起点（曜日）＋3点／主軸（月）＋3点［2魂月＝各＋2点］／副軸（28日周期）＋2点／出生時刻＋2点［境界2魂＝各＋1点］。対応宿の魂は外側の32宿として役割を分け二重加点を防ぐため含めません。<strong>3点以上＝強い</strong>（濃い・枠線なし）／<strong>1〜2点＝現れる</strong>（薄い・実線）／<strong>0点＝薄い</strong>（白抜き・破線）。</p>
+        <p class="xs"><strong>重なりスコア（本アプリ独自の目安）：</strong>起点（曜日）＋3点／主軸（月）＋3点［2魂月＝各＋2点］／副軸（28日周期）＋2点／出生時刻は夜間・境界のみ加算［隠魂・半魂各＋1点、23時〜23時59分は隠魂強作用のため＋2点・半魂＋1点／昼間は加点なし］。対応宿の魂は宿の特徴解説・候補選びのみに使いスコアには含めません。<strong>3点以上＝強い</strong>（濃い・枠線なし）／<strong>1〜2点＝現れる</strong>（薄い・実線）／<strong>0点＝薄い</strong>（白抜き・破線）。</p>
 
         <p class="about-subhead">① 個人鑑定結果の読み方（実例）</p>
         <div class="about-case-card">
@@ -4554,13 +4555,13 @@ details.box[open] .embedded-personal {
             <span class="about-sp" style="background:#f07c18">直霊 3</span>
             <span class="about-sp" style="background:#c78f1b">幸魂 3</span>
             <span class="about-sp" style="background:#2e5f8a">奇魂 2</span>
+            <span class="about-sp" style="background:#5b4a8a">隠魂 2</span>
             <span class="about-sp" style="background:#6b7f8e">半魂 1</span>
-            <span class="about-sp" style="background:#5b4a8a">隠魂 1</span>
           </div>
           <ul class="about-list" style="margin:0.55rem 0 0;font-size:0.82rem;line-height:1.68">
             <li><strong>STEP 1（中心軸と対応宿）：</strong>グレゴリオ暦→ルビウス暦（7月23日＝秋・西方白虎）と対応宿（<button type="button" class="term-link" data-term-id="shuku-18">18・畢宿</button>）で、外側の波と中心軸を把握します。</li>
             <li><strong>STEP 2（六魂の重なりと出力）：</strong>スコア3点以上の<strong>直霊（3）・幸魂（3）</strong>が主役です。表の器（7月・幸魂）と中心軸（月曜・直霊）が重なり、土の育成・還元力と統合力が強く働く配置と読みます。</li>
-            <li><strong>STEP 3（隠魂・半魂・時間帯と土の循環）：</strong>23時20分（<button type="button" class="term-link" data-term-id="nenokoku">子の刻</button>）は半魂・隠魂の境界で翌火曜（奇魂）の気も重なり始める時間帯です。抱え込みやすいときは「土に還す」意識が鍵になります。</li>
+            <li><strong>STEP 3（隠魂・半魂・時間帯と土の循環）：</strong>23時20分（<button type="button" class="term-link" data-term-id="nenokoku">子の刻</button>・23時〜23時59分）は<strong>隠魂が強く作用する（＋2点）</strong>境界時間帯であり、半魂（＋1点）および翌火曜（奇魂）の気も重なり始めます。抱え込みやすいときは「土に還す」意識が鍵になります。</li>
             <li><strong>STEP 4（今の波と日常での整え方）：</strong>強い魂を活かしつつ、一人の時間で『アン』の中心へ戻して整える実践へつなげます。</li>
           </ul>
         </div>
@@ -4609,6 +4610,7 @@ details.box[open] .embedded-personal {
       <!-- 第8章 -->
       <section class="about-chapter" id="about-c8" style="margin-bottom:0">
         <h3 class="about-chapter-head">第8章｜世界観・キャラクター体系「リラ」全48粒子</h3>
+        <p class="small">宇宙が出来上がった最初の粒子に遡る歴史において、初期にできた<strong>マスターソウル（25人）</strong>と、その子ども達である<strong>第4世代（23人）</strong>――すなわち<strong><button type="button" class="term-link" data-term-id="higher-self">ハイヤーセルフ</button>の名前</strong>を対応宿と連動させることに大きな意味があります。診断結果の対応宿および用語集からも、共鳴するハイヤーセルフ名を確認いただけます。</p>
         <p class="about-subhead" style="margin-top:0.2rem">初期5キャラクターの一霊四魂力学</p>
         <div class="about-svg-wrap">
           <svg class="about-svg-wide" viewBox="0 0 540 288" role="img" aria-label="初期5キャラクターの一霊四魂力学図" style="max-width:480px">
@@ -4690,8 +4692,8 @@ details.box[open] .embedded-personal {
         <div class="about-cards-2">
           <div class="about-team-card"><div class="about-team-head" style="background:linear-gradient(90deg,#1e5e4c,#338a71)"><span>東方青龍（1〜7宿）</span><span>7人</span></div><div class="about-team-body"><p><strong>👑 レオン（2.亢）</strong>／副官フレデリック（4.房）</p><p>サビト（1.角）・アトン（1.角）・ソラ（3.氐）・チェルシー（4.房）・ミホ（7.箕）</p></div></div>
           <div class="about-team-card"><div class="about-team-head" style="background:linear-gradient(90deg,#28365c,#425891)"><span>北方玄武（8〜14宿）</span><span>5人</span></div><div class="about-team-body"><p><strong>👑 ユリエル（10.虚）</strong>／副官レイカ（12.室）</p><p>メリッサ（13.壁）・リリー（9.女）・カイゼル（14.奎）</p></div></div>
-          <div class="about-team-card"><div class="about-team-head" style="background:linear-gradient(90deg,#6b5028,#9e7940)"><span>西方白虎（15〜20宿）</span><span>5人</span></div><div class="about-team-body"><p><strong>👑 マイキー（19.觜）</strong>／アダム（16.胃）・フェイス（17.昴）・アトラス（18.畢）・イザベル（20.参）</p><p class="xs muted">※16→17→18→19→20全員1歩差「栄・親」連鎖</p></div></div>
-          <div class="about-team-card"><div class="about-team-head" style="background:linear-gradient(90deg,#8c2f2c,#c44f4a)"><span>南方朱雀（21〜27宿）</span><span>6人</span></div><div class="about-team-body"><p><strong>👑 アントニウス（27.軫）</strong>／副官ロータス（21.井）</p><p>エミリー（25.張）・セイレーン（26.翼）・ロザリー（22.鬼）・シオン（24.星）</p></div></div>
+          <div class="about-team-card"><div class="about-team-head" style="background:linear-gradient(90deg,#6b5028,#9e7940)"><span>西方白虎（15〜21宿）</span><span>6人</span></div><div class="about-team-body"><p><strong>👑 マイキー（19.觜）</strong>／副官ロータス（21.井）</p><p>アダム（16.胃）・フェイス（17.昴）・アトラス（18.畢）・イザベル（20.参）</p><p class="xs muted">※16→17→18→19→20→21全員1歩差「栄・親」連鎖</p></div></div>
+          <div class="about-team-card"><div class="about-team-head" style="background:linear-gradient(90deg,#8c2f2c,#c44f4a)"><span>南方朱雀（22〜27宿）</span><span>5人</span></div><div class="about-team-body"><p><strong>👑 アントニウス（27.軫）</strong>／エミリー（25.張）・セイレーン（26.翼）・ロザリー（22.鬼）・シオン（24.星）</p></div></div>
         </div>
         <p class="xs muted">4人のリーダー（レオン <strong>2</strong> → ユリエル <strong>10</strong> → マイキー <strong>19</strong> → アントニウス <strong>27</strong>）が8〜9歩差で円環を均等に回す配置です。</p>
 
@@ -4788,8 +4790,8 @@ const IMAGES_B64 = {"hero_five_gods": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ
 // 一霊六魂 × ルビウス占星術 マスタデータ
 // ================================================================
 
-const APP_VERSION_SHORT = "v01.33";
-const APP_VERSION = "v01.33 (2026年12月28日 13:23更新)";
+const APP_VERSION_SHORT = "v01.34";
+const APP_VERSION = "v01.34 (2026年12月28日 22:30更新)";
 
 const SOULS = {
   naohi: {
@@ -5039,8 +5041,8 @@ const REGIONS = {
     catchphrase: "夕暮れの炎を羽ばたかせ、情熱で照らす朱雀",
     regionTheme: "朱雀（南・夏）の領域は、拡大と共鳴の領域であり、光と温もりを周囲へ広げて場を結ぶ力を表します。",
     desc: "夏の夕暮れと澄みわたる光の気配をまとう方位です。華やかな表現力と温かな情熱で周囲を照らし、停滞した空気を軽やかに焼き払って再生を促します。",
-    shukuRange: "21〜27宿（井・鬼・柳・星・張・翼・軫）",
-    shukuRangeShort: "21〜27宿"
+    shukuRange: "22〜27宿（鬼・柳・星・張・翼・軫）",
+    shukuRangeShort: "22〜27宿"
   },
   byakko: {
     id: "byakko",
@@ -5057,8 +5059,8 @@ const REGIONS = {
     catchphrase: "実りの秋山に佇み、本質を見極める白虎",
     regionTheme: "白虎（西・秋）の領域は、結実と洗練の領域であり、実りを収めて形を整える力を表します。",
     desc: "秋の澄んだ山々と実りの気配をまとう方位です。必要なものとそうでないものを見極め、凛とした行動力と審美眼で結果を刈り取る力を象徴します。",
-    shukuRange: "15〜20宿（婁・胃・昴・畢・觜・参）",
-    shukuRangeShort: "15〜20宿"
+    shukuRange: "15〜21宿（婁・胃・昴・畢・觜・参・井）",
+    shukuRangeShort: "15〜21宿"
   },
   genbu: {
     id: "genbu",
@@ -5116,45 +5118,45 @@ const LUBIUS_MONTHS = {
 
 const SHUKU_LIST = [
   // 東方・青龍 (1-7)
-  { num: 1,  name: "角宿", short: "角", reading: "かくしゅく",   regionId: "seiryu", soulId: "aramitama",   soulNote: "純粋な突破・開拓",         trait: "純粋で愛嬌があり、周りを明るくする人気者タイプ。" },
-  { num: 2,  name: "亢宿", short: "亢", reading: "こうしゅく",   regionId: "seiryu", soulId: "aramitama",   soulNote: "揺るがない意志・推進",     trait: "強い信念と高い理想を持ち、正義感の強いリーダータイプ。" },
-  { num: 3,  name: "氐宿", short: "氐", reading: "ていしゅく",   regionId: "seiryu", soulId: "hanmitama",   soulNote: "剛と柔の境界・適応",       trait: "表裏がなく豪快。バイタリティがあり、目的へ向かって突き進むタイプ。" },
-  { num: 4,  name: "房宿", short: "房", reading: "ぼうしゅく",   regionId: "seiryu", soulId: "sachimitama", soulNote: "引力・豊かさの芽生え",     trait: "上品でカリスマ性があり、財運や人徳に恵まれやすいタイプ。" },
-  { num: 5,  name: "心宿", short: "心", reading: "しんしゅく",   regionId: "seiryu", soulId: "onimitama",   soulNote: "深層心理・秘めた情熱",     trait: "人の心を掴むのが上手な、二面性と愛嬌を併せ持つ魅惑的なタイプ。" },
-  { num: 6,  name: "尾宿", short: "尾", reading: "びしゅく",     regionId: "seiryu", soulId: "aramitama",   soulNote: "粘り強い貫徹力",           trait: "職人気質で粘り強く、一つの道を極めることで大成するタイプ。" },
-  { num: 7,  name: "箕宿", short: "箕", reading: "きしゅく",     regionId: "seiryu", soulId: "kushimitama", soulNote: "直感的な選別・風の変容",   trait: "自由を愛し、裏表のないさっぱりとした性格の開拓者タイプ。" },
+  { num: 1,  name: "角宿", short: "角", reading: "かくしゅく",   regionId: "seiryu", soulId: "aramitama",   soulNote: "純粋な突破・開拓",         trait: "純粋で愛嬌があり、周りを明るくする人気者タイプ。", higherSelves: "サビト（第4世代・青龍）、アトン（第4世代・青龍）" },
+  { num: 2,  name: "亢宿", short: "亢", reading: "こうしゅく",   regionId: "seiryu", soulId: "aramitama",   soulNote: "揺るがない意志・推進",     trait: "強い信念と高い理想を持ち、正義感の強いリーダータイプ。", higherSelves: "アレン（第3世代・マスターソウル）、レオン（第4世代・青龍リーダー）" },
+  { num: 3,  name: "氐宿", short: "氐", reading: "ていしゅく",   regionId: "seiryu", soulId: "hanmitama",   soulNote: "剛と柔の境界・適応",       trait: "表裏がなく豪快。バイタリティがあり、目的へ向かって突き進むタイプ。", higherSelves: "ソラ（第4世代・青龍）" },
+  { num: 4,  name: "房宿", short: "房", reading: "ぼうしゅく",   regionId: "seiryu", soulId: "sachimitama", soulNote: "引力・豊かさの芽生え",     trait: "上品でカリスマ性があり、財運や人徳に恵まれやすいタイプ。", higherSelves: "チェルシー（第4世代・青龍）、フレデリック（第4世代・青龍）、フランセ（第3世代・マスターソウル）" },
+  { num: 5,  name: "心宿", short: "心", reading: "しんしゅく",   regionId: "seiryu", soulId: "onimitama",   soulNote: "深層心理・秘めた情熱",     trait: "人の心を掴むのが上手な、二面性と愛嬌を併せ持つ魅惑的なタイプ。", higherSelves: "イアン（第1世代・漆黒）、サイファ（第1世代・漆黒）、ハインリッヒ（第1世代・漆黒）" },
+  { num: 6,  name: "尾宿", short: "尾", reading: "びしゅく",     regionId: "seiryu", soulId: "aramitama",   soulNote: "粘り強い貫徹力",           trait: "職人気質で粘り強く、一つの道を極めることで大成するタイプ。", higherSelves: "マリン（第3世代・マスターソウル）" },
+  { num: 7,  name: "箕宿", short: "箕", reading: "きしゅく",     regionId: "seiryu", soulId: "kushimitama", soulNote: "直感的な選別・風の変容",   trait: "自由を愛し、裏表のないさっぱりとした性格の開拓者タイプ。", higherSelves: "ミホ（第4世代・青龍）、ロアンナ（第3世代・マスターソウル）" },
   // 北方・玄武 (8-14)
-  { num: 8,  name: "斗宿", short: "斗", reading: "としゅく",     regionId: "genbu",  soulId: "kushimitama", soulNote: "高次の知性・探求",         trait: "カリスマ性があり、大きな目標やロマンを追い求めるスケール感のあるタイプ。" },
-  { num: 9,  name: "女宿", short: "女", reading: "じょしゅく",   regionId: "genbu",  soulId: "onimitama",   soulNote: "内省・秘められた技巧",     trait: "真面目で勤勉、確かな実力と向上心を秘めた努力家タイプ。" },
-  { num: 10, name: "虚宿", short: "虚", reading: "きょしゅく",   regionId: "genbu",  soulId: "onimitama",   soulNote: "空洞・未知への接続",       trait: "感受性が豊かでスピリチュアルな直感力に優れる、マイペースなタイプ。" },
-  { num: 11, name: "危宿", short: "危", reading: "きしゅく",     regionId: "genbu",  soulId: "hanmitama",   soulNote: "危うさと覚醒の境界",       trait: "好奇心旺盛で流行に敏感。新しいものやスリルを好むセンスの良いタイプ。" },
-  { num: 12, name: "室宿", short: "室", reading: "しっしゅく",   regionId: "genbu",  soulId: "aramitama",   soulNote: "孤高のエネルギー爆発",     trait: "圧倒的な行動力と自信を持ち、周囲を巻き込んでいく親分肌タイプ。" },
-  { num: 13, name: "壁宿", short: "壁", reading: "へきしゅく",   regionId: "genbu",  soulId: "nigimitama",  soulNote: "静かな守り・調和の器",     trait: "温和で気配り上手。裏方として人や組織を支える堅実なタイプ。" },
-  { num: 14, name: "奎宿", short: "奎", reading: "けいしゅく",   regionId: "genbu",  soulId: "kushimitama", soulNote: "美意識と霊性の閃き",       trait: "礼儀正しく品格があり、精神的な美意識やプライドを持つタイプ。" },
-  // 西方・白虎 (15-20)
-  { num: 15, name: "婁宿", short: "婁", reading: "ろうしゅく",   regionId: "byakko", soulId: "sachimitama", soulNote: "育成・人を束ねる力",       trait: "きめ細やかな気配りができ、器用で実務能力の高いスマートなタイプ。" },
-  { num: 16, name: "胃宿", short: "胃", reading: "いしゅく",     regionId: "byakko", soulId: "aramitama",   soulNote: "強烈な行動力・獲得",       trait: "度胸があり、困難な状況ほど燃えるパワフルな勝負師タイプ。" },
-  { num: 17, name: "昴宿", short: "昴", reading: "ぼうしゅく",   regionId: "byakko", soulId: "nigimitama",  soulNote: "気品・調和と引力",         trait: "高貴な雰囲気と芸術的センス、強いこだわりを持つ優雅なタイプ。" },
-  { num: 18, name: "畢宿", short: "畢", reading: "ひっしゅく",   regionId: "byakko", soulId: "sachimitama", soulNote: "着実な実り・安定の繁栄",   trait: "忍耐強く着実に成果を積み上げる、芯の強さと安定感を持つタイプ。" },
-  { num: 19, name: "觜宿", short: "觜", reading: "ししゅく",     regionId: "byakko", soulId: "kushimitama", soulNote: "鋭い言語化・知の刃",       trait: "知性と言葉のセンスに優れ、理論的でクールな参謀タイプ。" },
-  { num: 20, name: "参宿", short: "参", reading: "さんしゅく",   regionId: "byakko", soulId: "hanmitama",   soulNote: "二面性・変幻自在の転換",   trait: "斬新な発想とユーモアを持ち、新しい価値を生み出す革新的なタイプ。" },
-  // 南方・朱雀 (21-27)
-  { num: 21, name: "井宿", short: "井", reading: "せいしゅく",   regionId: "suzaku", soulId: "kushimitama", soulNote: "精密な分析・真理の掘削",   trait: "理知的でバランス感覚に優れ、マルチな才能を発揮するタイプ。" },
-  { num: 22, name: "鬼宿", short: "鬼", reading: "きしゅく",     regionId: "suzaku", soulId: "onimitama",   soulNote: "常識外の感性・境界外",     trait: "自由奔放で常識にとらわれない、愛され気質な直感タイプ。" },
-  { num: 23, name: "柳宿", short: "柳", reading: "りゅうしゅく", regionId: "suzaku", soulId: "hanmitama",   soulNote: "情念と理性の揺らぎ",       trait: "情熱的で一途。強いこだわりと人を惹きつける魔力を持つタイプ。" },
-  { num: 24, name: "星宿", short: "星", reading: "せいしゅく",   regionId: "suzaku", soulId: "sachimitama", soulNote: "輝き・周囲を照らす慈愛",   trait: "自分の信念を貫く職人気質で、独立心と忍耐力があるタイプ。" },
-  { num: 25, name: "張宿", short: "張", reading: "ちょうしゅく", regionId: "suzaku", soulId: "nigimitama",  soulNote: "広がり・人を包む華やかさ", trait: "華やかで存在感があり、人を惹きつけるスター性を持つタイプ。" },
-  { num: 26, name: "翼宿", short: "翼", reading: "よくしゅく",   regionId: "suzaku", soulId: "nigimitama",  soulNote: "俯瞰と平和・遠方への調和", trait: "真面目で完璧主義。海外や遠い世界にも縁があるグローバルなタイプ。" },
-  { num: 27, name: "軫宿", short: "軫", reading: "しんしゅく",   regionId: "suzaku", soulId: "nigimitama",  soulNote: "繊細な共感・魂の調整",     trait: "穏やかで社交的。人の気持ちに寄り添い、調和をもたらす平和主義タイプ。" },
+  { num: 8,  name: "斗宿", short: "斗", reading: "としゅく",     regionId: "genbu",  soulId: "kushimitama", soulNote: "高次の知性・探求",         trait: "カリスマ性があり、大きな目標やロマンを追い求めるスケール感のあるタイプ。", higherSelves: "シャトル（第3世代・マスターソウル）" },
+  { num: 9,  name: "女宿", short: "女", reading: "じょしゅく",   regionId: "genbu",  soulId: "onimitama",   soulNote: "内省・秘められた技巧",     trait: "真面目で勤勉、確かな実力と向上心を秘めた努力家タイプ。", higherSelves: "リリー（第4世代・玄武）" },
+  { num: 10, name: "虚宿", short: "虚", reading: "きょしゅく",   regionId: "genbu",  soulId: "onimitama",   soulNote: "空洞・未知への接続",       trait: "感受性が豊かでスピリチュアルな直感力に優れる、マイペースなタイプ。", higherSelves: "ユリエル（第4世代・玄武リーダー）" },
+  { num: 11, name: "危宿", short: "危", reading: "きしゅく",     regionId: "genbu",  soulId: "hanmitama",   soulNote: "危うさと覚醒の境界",       trait: "好奇心旺盛で流行に敏感。新しいものやスリルを好むセンスの良いタイプ。", higherSelves: "アイフェイオン（第1世代・漆黒）、ブルーノ（第3世代・マスターソウル）" },
+  { num: 12, name: "室宿", short: "室", reading: "しっしゅく",   regionId: "genbu",  soulId: "aramitama",   soulNote: "孤高のエネルギー爆発",     trait: "圧倒的な行動力と自信を持ち、周囲を巻き込んでいく親分肌タイプ。", higherSelves: "レイカ（第4世代・玄武）" },
+  { num: 13, name: "壁宿", short: "壁", reading: "へきしゅく",   regionId: "genbu",  soulId: "nigimitama",  soulNote: "静かな守り・調和の器",     trait: "温和で気配り上手。裏方として人や組織を支える堅実なタイプ。", higherSelves: "メリッサ（第4世代・玄武）、アイン（第3世代・マスターソウル）" },
+  { num: 14, name: "奎宿", short: "奎", reading: "けいしゅく",   regionId: "genbu",  soulId: "kushimitama", soulNote: "美意識と霊性の閃き",       trait: "礼儀正しく品格があり、精神的な美意識やプライドを持つタイプ。", higherSelves: "カイゼル（第4世代・玄武）、アーウ（第3世代・マスターソウル／唯一子なし）" },
+  // 西方・白虎 (15-21)
+  { num: 15, name: "婁宿", short: "婁", reading: "ろうしゅく",   regionId: "byakko", soulId: "sachimitama", soulNote: "育成・人を束ねる力",       trait: "きめ細やかな気配りができ、器用で実務能力の高いスマートなタイプ。", higherSelves: "アシュタール（第3世代・マスターソウル）" },
+  { num: 16, name: "胃宿", short: "胃", reading: "いしゅく",     regionId: "byakko", soulId: "aramitama",   soulNote: "強烈な行動力・獲得",       trait: "度胸があり、困難な状況ほど燃えるパワフルな勝負師タイプ。", higherSelves: "アダム（第4世代・白虎）" },
+  { num: 17, name: "昴宿", short: "昴", reading: "ぼうしゅく",   regionId: "byakko", soulId: "nigimitama",  soulNote: "気品・調和と引力",         trait: "高貴な雰囲気と芸術的センス、強いこだわりを持つ優雅なタイプ。", higherSelves: "フェイス（第4世代・白虎）" },
+  { num: 18, name: "畢宿", short: "畢", reading: "ひっしゅく",   regionId: "byakko", soulId: "sachimitama", soulNote: "着実な実り・安定の繁栄",   trait: "忍耐強く着実に成果を積み上げる、芯の強さと安定感を持つタイプ。", higherSelves: "アトラス（第4世代・白虎）" },
+  { num: 19, name: "觜宿", short: "觜", reading: "ししゅく",     regionId: "byakko", soulId: "kushimitama", soulNote: "鋭い言語化・知の刃",       trait: "知性と言葉のセンスに優れ、理論的でクールな参謀タイプ。", higherSelves: "マイキー（第4世代・白虎リーダー）" },
+  { num: 20, name: "参宿", short: "参", reading: "さんしゅく",   regionId: "byakko", soulId: "hanmitama",   soulNote: "二面性・変幻自在の転換",   trait: "斬新な発想とユーモアを持ち、新しい価値を生み出す革新的なタイプ。", higherSelves: "イザベル（第4世代・白虎）" },
+  { num: 21, name: "井宿", short: "井", reading: "せいしゅく",   regionId: "byakko", soulId: "kushimitama", soulNote: "精密な分析・真理の掘削",   trait: "理知的でバランス感覚に優れ、マルチな才能を発揮するタイプ。", higherSelves: "ロータス（第4世代・白虎）" },
+  // 南方・朱雀 (22-27)
+  { num: 22, name: "鬼宿", short: "鬼", reading: "きしゅく",     regionId: "suzaku", soulId: "onimitama",   soulNote: "常識外の感性・境界外",     trait: "自由奔放で常識にとらわれない、愛され気質な直感タイプ。", higherSelves: "ロザリー（第4世代・朱雀）" },
+  { num: 23, name: "柳宿", short: "柳", reading: "りゅうしゅく", regionId: "suzaku", soulId: "hanmitama",   soulNote: "情念と理性の揺らぎ",       trait: "情熱的で一途。強いこだわりと人を惹きつける魔力を持つタイプ。", higherSelves: "サヤカ（第1世代・漆黒）" },
+  { num: 24, name: "星宿", short: "星", reading: "せいしゅく",   regionId: "suzaku", soulId: "sachimitama", soulNote: "輝き・周囲を照らす慈愛",   trait: "自分の信念を貫く職人気質で、独立心と忍耐力があるタイプ。", higherSelves: "シオン（第4世代・朱雀）" },
+  { num: 25, name: "張宿", short: "張", reading: "ちょうしゅく", regionId: "suzaku", soulId: "nigimitama",  soulNote: "広がり・人を包む華やかさ", trait: "華やかで存在感があり、人を惹きつけるスター性を持つタイプ。", higherSelves: "エミリー（第4世代・朱雀）" },
+  { num: 26, name: "翼宿", short: "翼", reading: "よくしゅく",   regionId: "suzaku", soulId: "nigimitama",  soulNote: "俯瞰と平和・遠方への調和", trait: "真面目で完璧主義。海外や遠い世界にも縁があるグローバルなタイプ。", higherSelves: "セイレーン（第4世代・朱雀）" },
+  { num: 27, name: "軫宿", short: "軫", reading: "しんしゅく",   regionId: "suzaku", soulId: "nigimitama",  soulNote: "繊細な共感・魂の調整",     trait: "穏やかで社交的。人の気持ちに寄り添い、調和をもたらす平和主義タイプ。", higherSelves: "アントニウス（第4世代・朱雀リーダー）、フェンリル（第3世代・マスターソウル）" },
   // 真中方・鳳凰 (28-32) ※一霊六魂×ルビウス占星術の独自拡張
-  { num: 28, name: "還宿", short: "還", reading: "げんしゅく",   regionId: "houou",  soulId: "naohi",       soulNote: "源泉へ還る「ン」の力",     trait: "本質やルーツを見抜く直感力を持ち、物事をあるべき場所へ戻す導き手・架け橋タイプ。", rangeLabel: "13月1〜6日" },
-  { num: 29, name: "定宿", short: "定", reading: "ていしゅく",   regionId: "houou",  soulId: "naohi",       soulNote: "中心軸を定める静謐",       trait: "揺るぎない芯の強さと安定感を持ち、冷静に基準や秩序を示す柱（アンカー）タイプ。", rangeLabel: "13月7〜12日" },
-  { num: 30, name: "満宿", short: "満", reading: "まんしゅく",   regionId: "houou",  soulId: "naohi",       soulNote: "すべてを内包する充実",     trait: "内に豊かなエネルギーと創造性を蓄え、周囲を温め実らせる太陽・泉のようなタイプ。", rangeLabel: "13月13〜18日" },
-  { num: 31, name: "完宿", short: "完", reading: "かんしゅく",   regionId: "houou",  soulId: "naohi",       soulNote: "統合と一巡の完成",         trait: "美学と責任感に長け、散らばった要素を統合して美しく仕上げる結び役タイプ。", rangeLabel: "13月19〜24日" },
-  { num: 32, name: "円宿", short: "円", reading: "えんしゅく",   regionId: "houou",  soulId: "naohi",       soulNote: "「ア」へ再び巡る円環",     trait: "対立を超えた圧倒的な包容力で調和をもたらし、循環そのものを体現する統合のタイプ。", rangeLabel: "13月25〜29日" }
+  { num: 28, name: "還宿", short: "還", reading: "げんしゅく",   regionId: "houou",  soulId: "naohi",       soulNote: "源泉へ還る「ン」の力",     trait: "本質やルーツを見抜く直感力を持ち、物事をあるべき場所へ戻す導き手・架け橋タイプ。", rangeLabel: "13月1〜6日", higherSelves: "ローズ（第3世代・マスターソウル）、アリエル（第3世代・マスターソウル）" },
+  { num: 29, name: "定宿", short: "定", reading: "ていしゅく",   regionId: "houou",  soulId: "naohi",       soulNote: "中心軸を定める静謐",       trait: "揺るぎない芯の強さと安定感を持ち、冷静に基準や秩序を示す柱（アンカー）タイプ。", rangeLabel: "13月7〜12日", higherSelves: "イシュア（第3世代・マスターソウル）、アニス（第3世代・マスターソウル）、ジェームズ（第3世代・マスターソウル）、エレーナ（第3世代・マスターソウル）" },
+  { num: 30, name: "満宿", short: "満", reading: "まんしゅく",   regionId: "houou",  soulId: "naohi",       soulNote: "すべてを内包する充実",     trait: "内に豊かなエネルギーと創造性を蓄え、周囲を温め実らせる太陽・泉のようなタイプ。", rangeLabel: "13月13〜18日", higherSelves: "アーミー（第3世代・マスターソウル）" },
+  { num: 31, name: "完宿", short: "完", reading: "かんしゅく",   regionId: "houou",  soulId: "naohi",       soulNote: "統合と一巡の完成",         trait: "美学と責任感に長け、散らばった要素を統合して美しく仕上げる結び役タイプ。", rangeLabel: "13月19〜24日", higherSelves: "ベリー（第3世代・マスターソウル）、メアリー（第3世代・マスターソウル）" },
+  { num: 32, name: "円宿", short: "円", reading: "えんしゅく",   regionId: "houou",  soulId: "naohi",       soulNote: "「ア」へ再び巡る円環",     trait: "対立を超えた圧倒的な包容力で調和をもたらし、循環そのものを体現する統合のタイプ。", rangeLabel: "13月25〜29日", higherSelves: "ポーシャ（第2世代・光／マスターソウル）" }
 ];
 
-// 誕生月（四神・鳳凰領域＆巡る魂）から対応宿を導くマッピング（元チャット準拠）
+// 誕生月（四神・鳳凰領域＆巡る魂）から対応宿を導くマッピング（21井宿＝西方白虎確定）
 const MONTH_SHUKU_CANDIDATES = {
   1:  [1, 2, 6],   // 青龍・荒魂
   2:  [4],         // 青龍・幸魂
@@ -5164,24 +5166,37 @@ const MONTH_SHUKU_CANDIDATES = {
   6:  [22, 23],    // 朱雀・隠魂／半魂
   7:  [15, 18],    // 白虎・幸魂（7/5=15婁、7/23=18畢）
   8:  [16],        // 白虎・荒魂（8/17=16胃）
-  9:  [19, 20],    // 白虎・奇魂／半魂（9/8=19觜）※21井宿は南方朱雀区分を維持
+  9:  [19, 20, 21],// 白虎・奇魂／半魂（9/1〜9=19觜、10〜18=20参、19〜28=21井）
   10: [14, 8],     // 玄武・奇魂（10/26=8斗）
   11: [9, 10],     // 玄武・隠魂
   12: [13, 11],    // 玄武・和魂／半魂
   13: [28, 29, 30, 31, 32] // 鳳凰・直霊（アン）
 };
 
-// 時間帯と六魂の24時間対応（七曜循環・太陽の一日の巡りに準拠）
+// 時間帯と陰陽・境界の正式対応（昼間は陰陽の傾向解説のみ／夜間・境界は隠魂・半魂を重ね、23時台は隠魂が強く作用）
 const TIME_BANDS = [
   {
-    id: "midnight-boundary",
-    label: "子の刻・日付の境界（深夜）",
-    bandShort: "深夜（子の刻）",
-    range: "23:00〜0:59",
+    id: "midnight-23",
+    label: "子の刻・日付の境界（23時台・陰）",
+    bandShort: "深夜（子の刻・23時台）",
+    range: "23:00〜23:59",
+    polarity: "境界・陰",
+    souls: ["onimitama", "hanmitama"],
+    soulScores: { onimitama: 2, hanmitama: 1 },
+    strongOni: true,
+    title: "日付の境界（23時〜23時59分）― 隠魂が強く作用する時刻",
+    text: "一日の終わりと翌日が交差する境界（23時〜23時59分）であり、陰の気が深まる特別な時間帯です。この時間帯には隠魂（オニミタマ）が特に強く作用し、表には見えにくい本質・深層の洞察・静かな守護力が濃く宿ります。あわせて半魂（二元性の狭間・柔軟な転換）の感性も重なり、表と裏・現在と次をしなやかに行き来しやすい頃合いです。"
+  },
+  {
+    id: "midnight-0",
+    label: "子の刻・深夜（0時台・境界・陰）",
+    bandShort: "深夜（子の刻・0時台）",
+    range: "00:00〜0:59",
     polarity: "境界・陰",
     souls: ["hanmitama", "onimitama"],
-    title: "日付の境界（子の刻）と深夜の静寂",
-    text: "一日の終わりと始まりが交差する境界（子の刻）でありながら、太陽が沈みきった深夜の時間帯です。翌日の気がすでに混ざり始めるため、半魂（二元性の狭間・柔軟な転換）の性質を帯び、表と裏・現在と次・理性と直感をしなやかに行き来できます。あわせて、外へ派手に発散するより内側に深く潜って本質を蓄える力（隠魂）が育ちやすい頃合いです。"
+    soulScores: { hanmitama: 1, onimitama: 1 },
+    title: "日付を越えた直後の境界（子の刻・0時台）と深夜の静寂",
+    text: "新しい一日へ切り替わった直後の境界（0時台）であり、太陽が沈みきった深い陰の時間帯です。切り替えの柔軟さ（半魂）と、内側に深く潜って本質を蓄える力（隠魂）を併せ持ちやすい頃合いです。"
   },
   {
     id: "deep-night",
@@ -5190,6 +5205,7 @@ const TIME_BANDS = [
     range: "01:00〜4:59",
     polarity: "陰",
     souls: ["onimitama"],
+    soulScores: { onimitama: 1 },
     title: "深い静けさの中で本質を蓄える深夜帯",
     text: "外の世界が静まり返る深い陰の時間帯です。表に向かって派手に広げるよりも、内側に深く潜って本質や記憶を静かに蓄える隠魂（オニミタマ）の器が自然と発達しやすく、静かな洞察力や心の奥の聖域を育みやすい頃合いです。"
   },
@@ -5199,9 +5215,10 @@ const TIME_BANDS = [
     bandShort: "早朝",
     range: "05:00〜7:59",
     polarity: "境界・陽",
-    souls: ["nigimitama", "hanmitama"],
+    souls: ["hanmitama"],
+    soulScores: { hanmitama: 1 },
     title: "陰から陽へ切り替わる夜明けの境界",
-    text: "夜の静けさから朝の光へ移り変わる境界の時間帯です。新しい一日を穏やかに立ち上げ場を整える和魂（にぎみたま）の気と、終わりと始まりをしなやかにつなぐ半魂（ハンミタマ）の感覚を併せ持ちやすい頃合いです。"
+    text: "夜の静けさから朝の光へ移り変わる境界の時間帯です。終わりと始まりをしなやかにつなぐ半魂（ハンミタマ）の感覚を帯びやすく、切り替えの柔軟さと新鮮な陽の気配を併せ持ちやすい頃合いです。"
   },
   {
     id: "morning",
@@ -5209,19 +5226,21 @@ const TIME_BANDS = [
     bandShort: "午前",
     range: "08:00〜10:59",
     polarity: "陽",
-    souls: ["kushimitama"],
-    title: "朝の光が昇る、クリアな立ち上がり",
-    text: "朝の光が昇り、思考と直感が澄み渡る陽の時間帯です。本質を見抜いて着火する奇魂（くしみたま）の気が立ち上がりやすく、内側に籠るだけでなく、見つけたアイデアや考えを明快に外へ打ち出して軽やかに前へ動かす推進力が表れやすい頃合いです。"
+    souls: [],
+    soulScores: {},
+    title: "朝の光が昇る、クリアな立ち上がり（陽の傾向）",
+    text: "朝の光が昇り、思考と活動が澄んで立ち上がる陽の時間帯です。内側に籠るよりも、見つけた思いや考えを明快に外へ打ち出して軽やかに前へ動かす推進力が表れやすい頃合いです（昼間の時間帯は陰陽の傾向解説として読み解きます）。"
   },
   {
     id: "noon",
     label: "正午（陽の極み）",
     bandShort: "正午",
     range: "11:00〜13:59",
-    polarity: "陽",
-    souls: ["sachimitama"],
-    title: "陽の極み、周囲を照らし出す正午帯",
-    text: "太陽が最も高く昇り、周囲を明るく照らし出す陽の極みの時間帯です。豊かな実りと場を育み、不要なものを土に還す幸魂（さきみたま）の気が満ちやすく、そこにいるだけで場の空気を和ませてエネルギーを周囲へ広げる存在感が表れやすい頃合いです。"
+    polarity: "陽の極み",
+    souls: [],
+    soulScores: {},
+    title: "陽の極み、周囲を照らし出す正午帯（陽の傾向）",
+    text: "太陽が最も高く昇り、周囲を明るく照らし出す陽の極みの時間帯です。そこにいるだけで場の空気を温めてエネルギーを周囲へ広げる存在感が表れやすい頃合いです（昼間の時間帯は陰陽の傾向解説として読み解きます）。"
   },
   {
     id: "afternoon",
@@ -5229,9 +5248,10 @@ const TIME_BANDS = [
     bandShort: "午後",
     range: "14:00〜16:59",
     polarity: "陽",
-    souls: ["aramitama"],
-    title: "午後の陽の気、現実を動かす推進力",
-    text: "午後の光の中で、エネルギーを現実世界へ形にしていく陽の時間帯です。決断して前へ切り開く荒魂（あらみたま）の気が働きやすく、内側に溜め込むよりも、行動や表現として外の世界へ力強く打ち出していく傾向が強まります。"
+    souls: [],
+    soulScores: {},
+    title: "午後の陽の気、現実を動かす推進力（陽の傾向）",
+    text: "午後の光の中で、エネルギーを現実世界へ形にしていく陽の時間帯です。内側に溜め込むよりも、行動や表現として外の世界へ力強く打ち出していく傾向が強まります（昼間の時間帯は陰陽の傾向解説として読み解きます）。"
   },
   {
     id: "dusk",
@@ -5240,6 +5260,7 @@ const TIME_BANDS = [
     range: "17:00〜19:59",
     polarity: "境界",
     souls: ["hanmitama", "onimitama"],
+    soulScores: { hanmitama: 1, onimitama: 1 },
     title: "昼（陽）から夜（陰）へ切り替わる黄昏時",
     text: "昼（陽）から夜（陰）へと切り替わる境界の時間帯です。半魂（二元性の狭間・柔軟な切り替え）の感性を強め、表の現実的な対応力と内側の静かな検証力（隠魂）を自然に使い分けやすい頃合いです。"
   },
@@ -5250,6 +5271,7 @@ const TIME_BANDS = [
     range: "20:00〜22:59",
     polarity: "陰",
     souls: ["onimitama"],
+    soulScores: { onimitama: 1 },
     title: "外の活動が静まり、陰へ沈む夜の時間",
     text: "一日の外の活動が落ち着き、意識が内側へと静かに沈んでいく陰の時間帯です。深いところで出来事を受け取って熟成させ、表に出にくい本質を静かに蓄える隠魂（オニミタマ）の働きが育ちやすい頃合いです。"
   }
@@ -5312,13 +5334,13 @@ const GLOSSARY = [
   { id: "chushin", cat: "一霊六魂", term: "中心軸", reading: "ちゅうしんじく", body: "診断においてすべての出力が発し、やがて戻ってくる重心の軸です。生まれた曜日の魂が起点（中心軸）として働き、直霊（アン）は六魂すべてを束ねる統合の中心軸を司ります。外側の波が大きく揺れるときほど、自分の中心軸へ立ち返る習慣が判断の安定を支えます。", related: ["naohi", "shujiku", "fukujiku"] },
   { id: "shujiku", cat: "一霊六魂", term: "主軸の器", reading: "しゅじくのうつわ", body: "ルビウス暦の誕生月から決まる「月の魂」が担う、エネルギーの受け取り方と出し方の器です。誕生月の季節・四神（または13月・鳳凰）の領域と重なって働く土台になります。1か月が1魂の月は重なりスコア＋3点、2魂の月（3・6・9・12月）は各＋2点として評価されます。", related: ["umareyado", "chushin", "score-rule"] },
   { id: "fukujiku", cat: "一霊六魂", term: "副軸（28日周期の魂）", reading: "ふくじく（にじゅうはちにちしゅうきのたましい）", body: "ルビウス暦の誕生日の「日」を28日周期（7日×4周）に当てはめて導く、第3の魂（調整・切り替えの働き）です。第1〜4週のどの段階（立ち上げ／展開・定着／揺らぎ・深層／統合・橋渡し）に属するかとともに読み解き、重なりスコアは＋2点となります。なお12月（閏年）・13月の29日目は次の月や新年へ渡す「余白の日」として扱います。", related: ["cycle-28", "four-weeks", "output-layers", "score-rule"] },
-  { id: "output-layers", cat: "一霊六魂", term: "魂の4層構造（起点・主軸・副軸・時間帯）", reading: "たましいのよんそうこうぞう（きてん・しゅじく・ふくじく・じかんたい）", body: "個人の内側のエネルギー出力を読み解く4つの重なりです。①起点（生まれた曜日／＋3点）、②主軸の器（誕生月／＋3点、2魂月は各＋2点）、③副軸（28日周期の7日循環／＋2点）、④時間帯（出生時刻の陰陽・境界／＋2点、境界2魂は各＋1点）で構成されます。外側の対応宿（32宿）は役割を分け、二重加点を防ぐためスコアには含めません。", related: ["chushin", "shujiku", "fukujiku", "birth-time", "score-rule"] },
+  { id: "output-layers", cat: "一霊六魂", term: "魂の4層構造（起点・主軸・副軸・時間帯）", reading: "たましいのよんそうこうぞう（きてん・しゅじく・ふくじく・じかんたい）", body: "個人の内側のエネルギー出力を読み解く4つの重なりです。①起点（生まれた曜日／＋3点）、②主軸の器（誕生月／＋3点、2魂月は各＋2点）、③副軸（28日周期の7日循環／＋2点）、④時間帯（夜間・境界のみ隠魂・半魂を＋1点、23時〜23時59分は隠魂が強く作用するため＋2点／昼間は陰陽の傾向解説のみ）。外側の対応宿（32宿）は役割を分け、二重加点を防ぐためスコアには含めません。", related: ["chushin", "shujiku", "fukujiku", "birth-time", "score-rule"] },
   { id: "aramitama", cat: "一霊六魂", term: "荒魂", reading: "あらみたま", body: "勇気・突破・行動・推進（動の力）を司る魂です。七曜循環では金曜、図の色は赤です。陽では滞った流れを断ち切り、決断と行動で現実を前へ動かす力として働きます。陰では言葉の鋭さや衝動的衝突、空回りとして偏りやすくなります。整えるときは、動く前に三回深く息を吐き、伝える相手を一人に絞るのが有効です。", related: ["shichiyo", "wakon-kansai"] },
   { id: "nigimitama", cat: "一霊六魂", term: "和魂", reading: "にぎみたま", body: "「和ぐ（なぐ）」「凪（なぎ）」のように調和・受容・平和・共感（静の力）を司る魂です。七曜循環では日曜、図の色は緑です。単なるおとなしさではなく、異なるもの同士を結ぶ積極的な力であり、和魂が穏やかな母体となることで幸魂と奇魂も健やかに働きます。陰では過度な迎合や境界線の曖昧さ、主体性の低下として表れるため、小さな「今日は難しい」を丁寧に言葉にすることが鍵です。", related: ["shichiyo", "nagu-nagi", "wakon-kansai"] },
   { id: "nagu-nagi", cat: "一霊六魂", term: "和ぐ・凪", reading: "なぐ・なぎ", body: "和魂（にぎみたま）の語源にある古代日本語の感覚です。波立っていた水面が静まり「凪（なぎ）」になるように、対立やざわめきを鎮めて穏やかな調和へと戻す能動的な「静の力」を表します。", related: ["nigimitama", "wakon-kansai"] },
   { id: "sachimitama", cat: "一霊六魂", term: "幸魂", reading: "さきみたま", body: "豊かさ・育成・慈愛・繁栄と、命を土に還す還元を司る魂です。七曜循環では土曜、図の色は山吹色です。他の魂にはない「生成 → 還元 → 再生」という『土の二重サイクル』を担うのが特徴です。陰では執着や過干渉、終わったものを抱え込みやすくなるため、夕方・週の終わりに「育てるもの」と「土に還すもの」を仕分ける習慣が整え方になります。", related: ["soil-cycle", "shichiyo"] },
   { id: "kushimitama", cat: "一霊六魂", term: "奇魂", reading: "くしみたま", body: "知性・直感・真理・変容を司る魂です。七曜循環では火曜、図の色は青です。陽では複雑な情報を整理し、見えない本質を掘り当てる鋭い洞察力と独創性として働きます。陰では思考の過熱や孤立、現実との乖離が起きやすくなるため、閃きを紙に三行書き出し、今日試せる小さな一歩へ落とし込むのが効果的です。", related: ["shichiyo"] },
-  { id: "onimitama", cat: "一霊六魂", term: "隠魂", reading: "オニミタマ", body: "本体系で新設された、潜在・深層・秘匿された部分を司る魂です。七曜循環では木曜、図の色は紫です。表には見えにくい本音や感受性の深みを支え、静かな守護と底力を育みます。深夜帯・夜（陰の時間帯）や28日周期の3周目（揺らぎ・深層掘り下げ）でも働きやすくなります。陰では抑圧や不信感につながりやすいため、信頼できる一人に一言だけでも本音を言葉にしてみることが大切です。", related: ["birth-time", "ichirei-rokkon", "four-weeks"] },
+  { id: "onimitama", cat: "一霊六魂", term: "隠魂", reading: "オニミタマ", body: "本体系で新設された、潜在・深層・秘匿された部分を司る魂です。七曜循環では木曜、図の色は紫です。表には見えにくい本音や感受性の深みを支え、静かな守護と底力を育みます。夜（20〜22時台）・深夜（0〜4時台）・夕刻（17〜19時台）の陰・境界帯や28日周期の3周目でも働きやすく、とくに23時〜23時59分の境界時間帯には強く作用します。陰では抑圧や不信感につながりやすいため、信頼できる一人に一言だけでも本音を言葉にしてみることが大切です。", related: ["birth-time", "nenokoku", "ichirei-rokkon", "four-weeks"] },
   { id: "hanmitama", cat: "一霊六魂", term: "半魂", reading: "ハンミタマ", body: "本体系で新設された、中間・揺らぎ・未完・転換を司る魂です。七曜循環では水曜、図の色は青灰色です。白黒を急いで決めつけず、相反する二つの世界の狭間を行き来して次の段階へバトンを渡す柔軟な橋渡し役を担います。陰では優柔不断や中途半端な停滞を感じやすくなるため、「いつまでに決めるか」という小さな期限を先に決めておくと強みが活きます。", related: ["shichiyo", "ichirei-rokkon", "birth-time"] },
   { id: "soil-cycle", cat: "一霊六魂", term: "土の二重サイクル", reading: "つちのにじゅうさいくる", body: "幸魂（土）だけが持つ、「生み育てる（陽・生成）→ 土に還す（陰・還元）→ 芽吹く（再生）」の二重の循環です。ただ増やして育てるだけでなく、役目を終えた経験や関係性を感謝とともに手放して土に還すことで、それが次の新しい芽吹きを育てる養分になります。", related: ["sachimitama"] },
   { id: "yang-yin", cat: "一霊六魂", term: "陽と陰", reading: "ようといん", body: "各魂および時間帯が持つ両面のことです。強みとして健やかに調和・活性化した表れを「陽」、過剰に働きすぎたり停滞したりして偏った表れを「陰」と呼びます。陰の働きは欠点ではなく、自分の揺らぎに早めに気づき整え方を知るための大切な手がかりです。", related: ["ichirei-rokkon", "birth-time"] },
@@ -5335,10 +5357,10 @@ const GLOSSARY = [
   { id: "hishuku", cat: "暦・宿・方位", term: "日宿", reading: "にっしゅく／ひしゅく", body: "その日一日を巡る宿（今日の宿）のことです。ルビウス暦の元日（1月1日）を1・角宿として毎日1宿進めます。平年（365日）は11巡＋13宿、閏年（366日）は11巡＋14宿を巡ります（13月は範囲方式で真中方・鳳凰の5宿に割り当てます）。", related: ["umareyado", "month-13-rule", "rubius-calendar"] },
   { id: "month-13-rule", cat: "暦・宿・方位", term: "13月の範囲方式", reading: "じゅうさんがつのはんいほうしき", body: "調律月であるルビウス暦13月（29日）を、真中方・鳳凰の5宿へ範囲分けする確定規則です。1〜6日＝28・還宿、7〜12日＝29・定宿、13〜18日＝30・満宿、19〜24日＝31・完宿、25〜29日＝32・円宿に割り当てます。個人診断・相性診断・日宿のいずれにも共通適用されます。", related: ["umareyado", "hishuku", "houou", "gen-tei-man-kan-en"] },
   { id: "yado", cat: "暦・宿・方位", term: "宿", reading: "しゅく／やど", body: "ルビウス占星術の円環を成す全32の星宿です。伝統的な四神27宿（1角〜27軫）に、真中方・鳳凰の5宿（28還・29定・30満・31完・32円）を加えた構成は本体系独自の拡張です。", related: ["shijin", "houou", "umareyado", "nakshatra"] },
-  { id: "shijin", cat: "暦・宿・方位", term: "四神・五神", reading: "しじん・ごしん", body: "東方・青龍（春・1〜3月・1〜7宿）、南方・朱雀（夏・4〜6月・21〜27宿）、西方・白虎（秋・7〜9月・15〜20宿）、北方・玄武（冬・10〜12月・8〜14宿）の四神に、中心の真中方・鳳凰（調律・13月・28〜32宿）を加えた五つの象徴です。四季の波と調律の円環を司ります。", related: ["seiryu", "suzaku", "byakko", "genbu", "houou"] },
+  { id: "shijin", cat: "暦・宿・方位", term: "四神・五神", reading: "しじん・ごしん", body: "東方・青龍（春・1〜3月・1〜7宿）、南方・朱雀（夏・4〜6月・22〜27宿）、西方・白虎（秋・7〜9月・15〜21宿）、北方・玄武（冬・10〜12月・8〜14宿）の四神に、中心の真中方・鳳凰（調律・13月・28〜32宿）を加えた五つの象徴です。四季の波と調律の円環を司ります。", related: ["seiryu", "suzaku", "byakko", "genbu", "houou"] },
   { id: "seiryu", cat: "暦・宿・方位", term: "青龍", reading: "せいりゅう（東方）", body: "春・1〜3月（1月：荒魂／2月：幸魂／3月：半魂・奇魂）および1〜7宿（角・亢・氐・房・心・尾・箕）を司る東方の象徴です。始動と発芽の領域を表し、まだ形にならない可能性を切り拓く力を宿します。個別割当：1角・2亢・6尾＝荒魂、3氐＝半魂、4房＝幸魂、5心＝隠魂、7箕＝奇魂。", related: ["shijin"] },
-  { id: "suzaku", cat: "暦・宿・方位", term: "朱雀", reading: "すざく（南方）", body: "夏・4〜6月（4月：和魂／5月：幸魂／6月：隠魂・半魂）および21〜27宿（井・鬼・柳・星・張・翼・軫）を司る南方の象徴です。拡大と共鳴の領域を表し、光と温もりを周囲へ広げて場を結ぶ力を宿します。個別割当：21井＝奇魂、22鬼＝隠魂、23柳＝半魂、24星＝幸魂、25張・26翼・27軫＝和魂。", related: ["shijin"] },
-  { id: "byakko", cat: "暦・宿・方位", term: "白虎", reading: "びゃっこ（西方）", body: "秋・7〜9月（7月：幸魂／8月：荒魂／9月：奇魂・半魂）および15〜20宿（婁・胃・昴・畢・觜・参）を司る西方の象徴です。結実と洗練の領域を表し、必要なものを見極めて形を整える力を宿します。個別割当：15婁・18畢＝幸魂、16胃＝荒魂、17昴＝和魂、19觜＝奇魂、20参＝半魂。", related: ["shijin"] },
+  { id: "suzaku", cat: "暦・宿・方位", term: "朱雀", reading: "すざく（南方）", body: "夏・4〜6月（4月：和魂／5月：幸魂／6月：隠魂・半魂）および22〜27宿（鬼・柳・星・張・翼・軫）を司る南方の象徴です。拡大と共鳴の領域を表し、光と温もりを周囲へ広げて場を結ぶ力を宿します。個別割当：22鬼＝隠魂、23柳＝半魂、24星＝幸魂、25張・26翼・27軫＝和魂。", related: ["shijin"] },
+  { id: "byakko", cat: "暦・宿・方位", term: "白虎", reading: "びゃっこ（西方）", body: "秋・7〜9月（7月：幸魂／8月：荒魂／9月：奇魂・半魂）および15〜21宿（婁・胃・昴・畢・觜・参・井）を司る西方の象徴です。結実と洗練の領域を表し、必要なものを見極めて形を整える力を宿します。個別割当：15婁・18畢＝幸魂、16胃＝荒魂、17昴＝和魂、19觜・21井＝奇魂、20参＝半魂。", related: ["shijin"] },
   { id: "genbu", cat: "暦・宿・方位", term: "玄武", reading: "げんぶ（北方）", body: "冬・10〜12月（10月：奇魂／11月：隠魂／12月：和魂・半魂）および8〜14宿（斗・女・虚・危・室・壁・奎）を司る北方の象徴です。探求と内省の領域を表し、未知への接続と深層への沈潜を宿します。個別割当：8斗・14奎＝奇魂、9女・10虚＝隠魂、11危＝半魂、12室＝荒魂、13壁＝和魂。", related: ["shijin"] },
   { id: "houou", cat: "暦・宿・方位", term: "真中方鳳凰", reading: "しんちゅうぼうほうおう", body: "四神の中央で調律と統合を担う方位です（読み：しんちゅうぼうほうおう）。ルビウス暦13月および28還（げん）・29定（てい）・30満（まん）・31完（かん）・32円（えん）の5宿が属し、直霊（アン）の領域を成します。鳳凰同士は宇宙のサイクルを維持・更新する「循環の同志」、四神×鳳凰は「中心と四方」と呼ばれます。この5宿は本体系独自の拡張です。", related: ["month-13-rule", "shijin", "gen-tei-man-kan-en", "junkan-doushi", "chushin-shihou"] },
   { id: "gen-tei-man-kan-en", cat: "暦・宿・方位", term: "還・定・満・完・円", reading: "げん・てい・まん・かん・えん", body: "真中方・鳳凰に属する5宿（28還・29定・30満・31完・32円）が示す統合プロセスです。「還（原点へ帰る）→定（軸を定める）→満（器を満たす）→完（一巡を仕上げる）→円（対立を超えてすべてを包み、次の1・角宿へ再び巡る）」という宇宙の円環を表します。", related: ["houou", "choryutsu", "month-13-rule"] },
@@ -5347,20 +5369,20 @@ const GLOSSARY = [
   { id: "shichiyo", cat: "図・周期・時間帯", term: "七曜循環", reading: "しちようじゅんかん", body: "日（光・場／和魂）→ 火（熱・閃き／奇魂）→ 土（基盤・器／幸魂）→ 金（刃・突破／荒魂）→ 水（流・境界／半魂）→ 木（深根・影／隠魂）→ 月（統・円環／直霊・アン）の順に時計回りで7日間一巡するリズムです。28日の1か月はこの循環の4周とぴったり一致し、相性の「魂のリレー」を読み解く回路にもなります。", related: ["cycle-28", "four-weeks", "soul-relay"] },
   { id: "cycle-28", cat: "図・周期・時間帯", term: "28日周期", reading: "にじゅうはちにちしゅうき", body: "ルビウス暦の1か月（1〜12月）が持つ28日間の構造です。七曜循環の4巡（7日×4周）と一致し、誕生日の「日」から副軸（第3の魂）と現在の週の段階を導きます。相性診断ではお二人の28日周期上の歩数差もあわせて比較します。", related: ["shichiyo", "four-weeks", "fukujiku"] },
   { id: "four-weeks", cat: "図・周期・時間帯", term: "第1〜4週と29日目（余白）", reading: "だいいちからよんしゅうとにじゅうくにちめ（よはく）", body: "28日周期を構成する4つの段階です。第1週（1〜7日）：立ち上げ（新しい流れの芽吹き）／第2週（8〜14日）：展開・定着（形を広げる）／第3週（15〜21日）：揺らぎ・深層掘り下げ（本音や課題を見直す）／第4週（22〜28日）：統合・橋渡し（次月へ渡す）。閏年12月および13月の29日目は、次の月や新年へ渡す特別な「余白・橋渡しの日」となります。", related: ["cycle-28", "shichiyo", "fukujiku"] },
-  { id: "birth-time", cat: "図・周期・時間帯", term: "時間帯の陰陽・境界", reading: "じかんたいのいんよう・きょうかい", body: "七曜循環の巡りを太陽の一日に重ねて、24時間すべてを8区分し六魂に対応させています。早朝（5:00〜7:59・境界・陽）＝和魂・半魂、午前（8:00〜10:59・陽）＝奇魂、正午（11:00〜13:59・陽の極み）＝幸魂、午後（14:00〜16:59・陽）＝荒魂、夕刻（17:00〜19:59・境界）＝半魂・隠魂、夜（20:00〜22:59・陰）＝隠魂、子の刻（23:00〜0:59・境界・陰）＝半魂・隠魂、深夜〜夜明け前（1:00〜4:59・陰）＝隠魂。出生時刻を入力すると七曜循環図の該当円内に「時刻」ピルが表示されます。", related: ["onimitama", "hanmitama", "nenokoku", "score-rule"] },
-  { id: "nenokoku", cat: "図・周期・時間帯", term: "子の刻", reading: "ねのこく", body: "23:00〜0:59にあたる、一日の終わりと始まりが交差する深夜の境界時間帯です。陰陽の境界として半魂（柔軟な転換）と隠魂（深い蓄え）が同時に働きやすく、とくに23時台は翌日の曜日の気がすでに混ざり始めていると読みます。", related: ["birth-time", "hanmitama", "onimitama"] },
-  { id: "score-rule", cat: "図・周期・時間帯", term: "重なりスコア", reading: "かさなりすこあ", body: "複数の層に同じ魂がどれだけ重なっているかを視覚化する、本アプリ独自の目安点数です。内訳は、生まれ曜日（起点）＋3点、誕生月（主軸）＋3点（2魂月の3・6・9・12月は各＋2点）、28日周期（副軸）＋2点、出生時刻（時間帯）＋2点（境界2魂の早朝・夕刻・子の刻は各＋1点）。外側の対応宿の魂は二重加点を防ぐため含めません。合計3点以上＝「強い」（濃い塗り・枠線なし）、1〜2点＝「現れる」（薄い塗り・実線）、0点＝「薄い」（白抜き・破線）として図と横棒グラフに表示します。", related: ["shichiyo", "output-layers", "birth-time", "umareyado"] },
+  { id: "birth-time", cat: "図・周期・時間帯", term: "時間帯の陰陽・境界", reading: "じかんたいのいんよう・きょうかい", body: "出生時刻は陰陽や境界の傾向解説を中心に読み解き、夜間・境界の時間帯にのみ隠魂・半魂を重ねます。昼間の午前（8:00〜10:59・陽）、正午（11:00〜13:59・陽の極み）、午後（14:00〜16:59・陽）は陰陽の傾向解説のみ（六魂加点なし）。早朝（5:00〜7:59・境界・陽）＝半魂、夕刻（17:00〜19:59・境界）＝半魂・隠魂、夜（20:00〜22:59・陰）＝隠魂、子の刻・0時台（0:00〜0:59・境界・陰）＝半魂・隠魂、深夜〜夜明け前（1:00〜4:59・陰）＝隠魂。さらに23:00〜23:59の境界時間帯には隠魂が特に強く作用します（翌日の曜日の気も重ねて読みます）。", related: ["onimitama", "hanmitama", "nenokoku", "score-rule"] },
+  { id: "nenokoku", cat: "図・周期・時間帯", term: "子の刻", reading: "ねのこく", body: "23:00〜0:59にあたる、一日の終わりと始まりが交差する深夜の境界時間帯です。とくに23:00〜23:59の境界時間帯には隠魂（オニミタマ）が強く作用し（重なりスコア＋2点）、半魂（＋1点）および翌日の曜日の気も重ねて読みます。0:00〜0:59は半魂・隠魂が各＋1点で働きます。", related: ["birth-time", "hanmitama", "onimitama", "score-rule"] },
+  { id: "score-rule", cat: "図・周期・時間帯", term: "重なりスコア", reading: "かさなりすこあ", body: "複数の層に同じ魂がどれだけ重なっているかを視覚化する、本アプリ独自の目安点数です。内訳は、生まれ曜日（起点）＋3点、誕生月（主軸）＋3点（2魂月の3・6・9・12月は各＋2点）、28日周期（副軸）＋2点、出生時刻は夜間・境界のみ加算（隠魂・半魂を各＋1点、特に23時〜23時59分は隠魂強作用のため＋2点・半魂＋1点／昼間の午前・正午・午後は加点なし）。外側の対応宿（32宿）の魂は宿の特徴解説・候補選びのみに用い、スコアには含めません。合計3点以上＝「強い」（濃い塗り・枠線なし）、1〜2点＝「現れる」（薄い塗り・実線）、0点＝「薄い」（白抜き・破線）として表示します。", related: ["shichiyo", "output-layers", "birth-time", "umareyado"] },
 
   // 相性分類
-  { id: "hosu", cat: "相性分類", term: "歩数差（宿の距離）", reading: "ほすうさ（しゅくのきょり）", body: "全32宿を円環に並べたとき、お二人の対応宿（または確定宿）の短い方の距離（0〜16歩）です。距離0＝命、1〜2・10〜11＝栄・親、3〜4・12〜13＝友・衰、5〜6・14〜15＝安・壊、7〜8・16＝危・成、9＝業・胎に分類します。あわせてルビウス暦の日数差と28日周期の歩数差も確認することで、現実のテンポの違いが見えてきます。", related: ["umareyado", "soul-relay", "distance-band", "enkyori"] },
+  { id: "hosu", cat: "相性分類", term: "歩数差（宿の距離）", reading: "ほすうさ（しゅくのきょり）", body: "全32宿を円環に並べたときのお二人の対応宿（または確定宿）の距離です。短い方の距離（0〜16歩）だけでなく、反対回り（16〜31歩）を含めた遠距離（21〜28歩）や18・27歩の業・胎も正式ルールとして併せて分類します。0＝命、1〜2／10〜11／21〜22＝栄・親、3〜4／12〜13／23〜24＝友・衰、5〜6／14〜15／25〜26＝安・壊、7〜8／16〜17／27〜28＝危・成、9／18／27＝業・胎。あわせてルビウス暦の日数差と28日周期の歩数差も確認します。", related: ["umareyado", "soul-relay", "distance-band", "enkyori"] },
   { id: "compat-mei", cat: "相性分類", term: "命", reading: "めい（距離0歩）", body: "同じ宿同士（歩数差0歩）の関係です。鏡のように本質や価値観の根っこが似ており、言葉を尽くさなくても通じ合いやすい深い縁です。一方で同じ盲点を抱えやすいため、第三者の視点や役割の切り替えを意識すると健やかに育ちます。", related: ["hosu"] },
-  { id: "compat-eishin", cat: "相性分類", term: "栄・親", reading: "えい・しん（距離1〜2／10〜11歩）", body: "互いに高め合い、繁栄や安心をもたらす協力関係です。「栄」は相手を伸ばす働き、「親」は温かく支え合う働きを表します。近距離（1〜2歩）では密接な支え合い、中距離（10〜11歩）では適度な余白ある安定した協力関係になりやすいのが特徴です。", related: ["hosu", "distance-band"] },
-  { id: "compat-yusui", cat: "相性分類", term: "友・衰", reading: "ゆう・すい（距離3〜4／12〜13歩）", body: "感覚やリズムが合い、友人や同志のように肩の力を抜いて付き合える伴走関係です。興味や美意識が重なって会話が弾みやすい一方、楽しさに流れて大事な約束が曖昧にならないよう意識すると心地よさが長続きします。", related: ["hosu", "distance-band"] },
-  { id: "compat-ankai", cat: "相性分類", term: "安・壊", reading: "あん・かい（距離5〜6／14〜15歩）", body: "強く惹かれ合う一方で、古い枠を破って価値観の変容を促すダイナミックな縁です。摩擦や緊張が起きやすい反面、新しい段階への突破口になり得ます。距離感と冷却のルールを先に決めておくと、破壊ではなく再構築の力として活きます。", related: ["hosu", "distance-band"] },
-  { id: "compat-kisei", cat: "相性分類", term: "危・成", reading: "き・せい（距離7〜8／16歩）", body: "異なる視点や得意領域を持つからこそ互いに刺激し合い、一人では届かない現実的な成果を生みやすい縁です。違いを欠点としてではなく「担当領域」として分け合うことで、非常に頼もしいチームワークが発揮されます。", related: ["hosu", "distance-band"] },
-  { id: "compat-gyotai", cat: "相性分類", term: "業・胎", reading: "ぎょう・たい（距離9歩）", body: "理屈を超えたタイミングで出会い、互いの過去から未来への節目に関わりやすい宿縁深い組み合わせです。急いで答えを出そうとせず、季節の巡りを待つようなゆとりを持つことで、この縁の静かな意味が見えてきます。", related: ["hosu", "distance-band"] },
-  { id: "distance-band", cat: "相性分類", term: "近距離・中距離", reading: "きんきょり・ちゅうきょり", body: "宿の歩数差（短い方0〜16歩）による距離感の目安です。1〜9歩は「近距離」（出会った瞬間に引き合い日常的に密接に関わりやすい濃い縁）、10〜16歩は「中距離」（適度な距離感で長く安定しやすいバランス型の縁）として読みます。", related: ["hosu", "enkyori"] },
-  { id: "enkyori", cat: "相性分類", term: "遠距離（片方向目安）", reading: "えんきょり（かたほうこうめやす）", body: "32宿の円環上の短い方（0〜16歩）では「近距離」「中距離」の2区分で分類しますが、片方向（0〜31歩）で見たときの参考概念として語られる「遠距離」です。異なる世界や背景から影響を与え合う特別な縁という見方を示します（例：栄・親＝片方向21〜22歩、友・衰＝23〜24歩、安・壊＝25〜26歩、危・成＝27〜28歩、業・胎＝27歩の目安）。", related: ["hosu", "distance-band"] },
+  { id: "compat-eishin", cat: "相性分類", term: "栄・親", reading: "えい・しん（1〜2／10〜11／21〜22歩）", body: "互いに高め合い、繁栄や安心をもたらす協力関係です。「栄」は相手を伸ばす働き、「親」は温かく支え合う働きを表します。近距離（1〜2歩）では密接な支え合い、中距離（10〜11歩）では適度な余白ある安定協力、遠距離（21〜22歩）では異なる世界から引き立て合う関係になりやすいのが特徴です。", related: ["hosu", "distance-band", "enkyori"] },
+  { id: "compat-yusui", cat: "相性分類", term: "友・衰", reading: "ゆう・すい（3〜4／12〜13／23〜24歩）", body: "感覚やリズムが合い、友人や同志のように肩の力を抜いて付き合える伴走関係です。近距離（3〜4歩）・中距離（12〜13歩）・遠距離（23〜24歩）いずれも興味や美意識が重なり会話が弾みやすい一方、楽しさに流れて大事な約束が曖昧にならないよう意識すると心地よさが長続きします。", related: ["hosu", "distance-band", "enkyori"] },
+  { id: "compat-ankai", cat: "相性分類", term: "安・壊", reading: "あん・かい（5〜6／14〜15／25〜26歩）", body: "強く惹かれ合う一方で、古い枠を破って価値観の変容を促すダイナミックな縁です。近距離（5〜6歩）・中距離（14〜15歩）・遠距離（25〜26歩）で緊張や摩擦が起きやすい反面、新しい段階への突破口になり得ます。距離感と冷却のルールを先に決めておくと、破壊ではなく再構築の力として活きます。", related: ["hosu", "distance-band", "enkyori"] },
+  { id: "compat-kisei", cat: "相性分類", term: "危・成", reading: "き・せい（7〜8／16〜17／27〜28歩）", body: "異なる視点や得意領域を持つからこそ互いに刺激し合い、一人では届かない現実的な成果を生みやすい縁です。近距離（7〜8歩）・中距離（16〜17歩）・遠距離（27〜28歩）で、違いを欠点ではなく「担当領域」として分け合うことで、頼もしいチームワークが発揮されます。", related: ["hosu", "distance-band", "enkyori"] },
+  { id: "compat-gyotai", cat: "相性分類", term: "業・胎", reading: "ぎょう・たい（9・18・27歩）", body: "理屈を超えたタイミングで出会い、互いの過去から未来への節目に関わりやすい宿縁深い組み合わせです。近距離9歩・中距離18歩・遠距離27歩の正式区分を持ち、急いで答えを出そうとせず季節の巡りを待つゆとりを持つことで、この縁の静かな意味が見えてきます。", related: ["hosu", "distance-band", "enkyori"] },
+  { id: "distance-band", cat: "相性分類", term: "近距離・中距離・遠距離", reading: "きんきょり・ちゅうきょり・えんきょり", body: "32宿の円環上の歩数差による3段階の距離感です。近距離（1〜9歩）は出会った瞬間に引き合い日常的に密接に関わりやすい濃い縁、中距離（10〜18歩）は適度な距離感で長く安定しやすいバランス型の縁、遠距離（反対回り21〜28歩中心・27歩業・胎含む）はめったに出会えない、または異なる世界から影響を与え合う特別な縁として読みます。", related: ["hosu", "enkyori"] },
+  { id: "enkyori", cat: "相性分類", term: "遠距離（21〜28歩・27歩業胎）", reading: "えんきょり（にじゅういちからにじゅうはっぽ）", body: "32宿の円環を反対回り（長い方）に数えたときに表れる正式な相性区分です。栄・親＝21〜22歩、友・衰＝23〜24歩、安・壊＝25〜26歩、危・成＝27〜28歩、業・胎＝27歩（中距離の18歩も業・胎）。短い方の距離とは異なる「異なる世界や背景から影響を与え合う特別な縁」という奥行きを読み解けます。", related: ["hosu", "distance-band"] },
   { id: "junkan-doushi", cat: "相性分類", term: "循環の同志", reading: "じゅんかんのどうし", body: "お二人とも真中方・鳳凰（28〜32宿）に属する特別な次元の結びつきです。外側の出来事を動かすだけでなく、宇宙のサイクルそのものを維持・更新し合う調和的な同志関係として読みます。", related: ["houou", "chushin-shihou"] },
   { id: "chushin-shihou", cat: "相性分類", term: "中心と四方", reading: "ちゅうしんとしほう", body: "一方が真中方・鳳凰（中心の5宿）、もう一方が四神（青龍・朱雀・白虎・玄武の外周27宿）の組み合わせです。中心側が調律・覚醒・統合をもたらし、四神側が現実の行動や展開を担う、次元の異なる補完関係として読みます。", related: ["houou", "shijin", "junkan-doushi"] },
   { id: "soul-relay", cat: "相性分類", term: "魂のリレー", reading: "たましいのりれー", body: "二人の起点と主軸の魂を七曜循環の順に並べたとき、一方の出力がもう一方の入力になる連鎖のことです。間にある持っていない魂は「経由する魂」として意識して通すことで、会話や行動のバトン渡しが滑らかになります。", related: ["shichiyo", "hosu", "golden-relay"] },
@@ -5371,7 +5393,8 @@ const GLOSSARY = [
   { id: "lyra-48", cat: "世界観・キャラクター体系", term: "リラ（原初の宇宙・全48粒子）", reading: "りら（げんしょのうちゅう・ぜんよんじゅうはちりゅうし）", body: "ルビウス占星術の背景となる物語世界「リラ」を構成する全48粒子の4世代系譜です。第1世代：漆黒の5人（No.1〜5）、第2世代：光・ポーシャ（No.6／32・円宿）、第3世代：派生19人（No.7〜25）、第4世代：四神23人（No.26〜48）から成り、六魂が五神すべてへ均等に配置されています。", related: ["master-souls", "obsidian-five", "shijin-4teams", "golden-triangle"] },
   { id: "master-souls", cat: "世界観・キャラクター体系", term: "マスターソウル（25人）", reading: "ますたーそうる（にじゅうごにん）", body: "原初の宇宙「リラ」における第1〜3世代の計25人（漆黒の5人＋ポーシャ＋派生19人）です。このうち唯一子を持たないアーウを除く23人と、第2世代・光のポーシャ（32・円宿）の結びつきから、第4世代の四神23人（No.26〜48）が誕生しました。", related: ["lyra-48", "obsidian-five", "shijin-4teams"] },
   { id: "obsidian-five", cat: "世界観・キャラクター体系", term: "漆黒の5人", reading: "しっこくのごにん", body: "「リラ」第1世代（No.1〜5）の5人です。アイフェイオン（11・危宿）、イアン・ハインリッヒ・サイファ（5・心宿の3人）、サヤカ（23・柳宿）で構成されます。真中方鳳凰5宿（28・還〜32・円）との距離を取ると、心宿3人（9→5歩）とサヤカ（5→9歩）が交差点「30・満宿（7歩・危・成）」で完全な鏡合わせの対称性を描き、アイフェイオンのみ32・円宿（ポーシャ）と中距離11歩の「栄・親」で結ばれます。", related: ["lyra-48", "master-souls", "golden-triangle", "houou"] },
-  { id: "shijin-4teams", cat: "世界観・キャラクター体系", term: "四神4チーム編成（23人）", reading: "しじんよんちーむへんせい（にじゅうさんにん）", body: "第4世代23人（No.26〜48）は全員が四神（東方青龍7人・北方玄武5人・西方白虎5人・南方朱雀6人）に配置されています（鳳凰は0人）。4人のリーダーは、青龍＝レオン（2・亢）、玄武＝ユリエル（10・虚）、白虎＝マイキー（19・觜）、朱雀＝アントニウス（27・軫）で、8〜9歩差の等間隔で円環を均等に回す編成です。", related: ["lyra-48", "master-souls", "shijin"] },
+  { id: "shijin-4teams", cat: "世界観・キャラクター体系", term: "四神4チーム編成（23人）", reading: "しじんよんちーむへんせい（にじゅうさんにん）", body: "第4世代23人（No.26〜48）は全員が四神（東方青龍7人・北方玄武5人・西方白虎6人［21・井宿のロータスを含む］・南方朱雀5人）に配置されています（鳳凰は0人）。4人のリーダーは、青龍＝レオン（2・亢）、玄武＝ユリエル（10・虚）、白虎＝マイキー（19・觜）、朱雀＝アントニウス（27・軫）で、8〜9歩差の等間隔で円環を均等に回す編成です。", related: ["lyra-48", "master-souls", "shijin", "higher-self"] },
+  { id: "higher-self", cat: "世界観・キャラクター体系", term: "ハイヤーセルフ", reading: "はいやーせるふ", body: "原初の宇宙「リラ」を構成する全48粒子（初期に生まれたマスターソウル25人と、その子である第4世代・四神23人）の名前です。宇宙の始まりに遡る系譜と個人の対応宿（1〜32宿）を連動させることで、自身がどの初期粒子・役割と共鳴しているかを読み解きます。個人診断・相性診断の対応宿欄および各宿の用語説明に、共鳴するハイヤーセルフ名を表示しています。", related: ["lyra-48", "master-souls", "obsidian-five", "shijin-4teams", "umareyado"] },
   { id: "golden-triangle", cat: "世界観・キャラクター体系", term: "黄金トライアングル", reading: "おうごんとらいあんぐる", body: "ポーシャ（32・円宿／鳳凰）、アイフェイオン（11・危宿／漆黒）、ユリエル（10・虚宿／第1子・玄武リーダー）の三者が作る特別な結びつきです。ポーシャ×アイフェイオン＝11歩（栄・親）、ポーシャ×ユリエル＝10歩（栄・親）、アイフェイオン×ユリエル＝1歩（栄・親）と、三辺すべてが「栄・親」で結ばれています。", related: ["obsidian-five", "lyra-48", "compat-eishin"] }
 ];
 
@@ -5381,7 +5404,7 @@ const AUTO_TERMS = [
   "一霊六魂", "一霊四魂", "ルビウス占星術", "宿曜占星術", "ルビウス暦", "グレゴリオ暦", "ユリウス暦",
   "真中方鳳凰", "循環の同志", "中心と四方", "重なりスコア", "七曜循環", "魂のリレー", "黄金リレー",
   "同層共鳴", "クロス共鳴", "ナクシャトラ", "宿曜道", "和魂漢才", "黄金トライアングル",
-  "マスターソウル", "漆黒の5人", "四神4チーム", "28日周期", "主軸の器", "対応宿", "確定宿", "副軸",
+  "マスターソウル", "ハイヤーセルフ", "漆黒の5人", "四神4チーム", "28日周期", "主軸の器", "対応宿", "確定宿", "副軸",
   "範囲方式", "調律月", "中心軸", "歩数差", "宿の距離", "近距離", "中距離", "遠距離",
   "栄・親", "友・衰", "安・壊", "危・成", "業・胎",
   "子の刻", "日宿", "直霊", "荒魂", "和魂", "幸魂", "奇魂", "隠魂", "半魂",
@@ -5410,6 +5433,7 @@ const TERM_LOOKUP = {
   "同層共鳴": "same-layer-cross",
   "クロス共鳴": "same-layer-cross",
   "マスターソウル": "master-souls",
+  "ハイヤーセルフ": "higher-self",
   "漆黒の5人": "obsidian-five",
   "四神4チーム": "shijin-4teams",
   "黄金トライアングル": "golden-triangle"
@@ -5429,8 +5453,8 @@ SHUKU_LIST.forEach(s => {
     cat: "全32宿",
     term: `${s.num}・${s.name}`,
     reading: `${s.reading}（${reg.name}・${soul.displayName}）`,
-    body: `${reg.name}（${reg.direction}・${reg.season}・${reg.monthsLabel}／${reg.shukuRangeShort}）に属する第${s.num}宿です。割り当て魂は${soul.displayName}（${soul.reading}：${s.soulNote}）。基調テーマ：${soul.coreThemes}。気質：${s.trait}${rangePart}`,
-    related: rel
+    body: `${reg.name}（${reg.direction}・${reg.season}・${reg.monthsLabel}／${reg.shukuRangeShort}）に属する第${s.num}宿です。割り当て魂は${soul.displayName}（${soul.reading}：${s.soulNote}）。基調テーマ：${soul.coreThemes}。気質：${s.trait} 共鳴するハイヤーセルフ（粒子）：${s.higherSelves}。${rangePart}`,
+    related: rel.concat(["higher-self"])
   });
   [`${s.num}・${s.name}`, `${s.num}.${s.name}`, `${s.num}. ${s.name}`, s.name].forEach(alias => {
     TERM_LOOKUP[alias] = gid;
@@ -5512,7 +5536,8 @@ function parseCustomShuku(raw) {
 
 const NEXT_WEEKDAY = { "日": "月", "月": "火", "火": "水", "水": "木", "木": "金", "金": "土", "土": "日" };
 const TIME_TUNING_TIPS = {
-  "midnight-boundary": "夜23時以降は、その日に抱えた感情や出来事を「土に還す」ように手放し、静かな時間に頭と心を直霊（アン）の中心へ戻す習慣がおすすめです。",
+  "midnight-23": "夜23時〜23時59分は隠魂が強く作用するため、その日に抱えた感情や出来事を「土に還す」ように手放し、静かな時間に頭と心を直霊（アン）の中心へ戻す習慣がおすすめです。",
+  "midnight-0": "日付を越えた直後の静かな時間に、無理に答えを出さず一度眠らせて翌朝に見直すと、切り替えの柔軟さ（半魂）と深い洞察（隠魂）が整いやすくなります。",
   "deep-night": "一日の終わりの静かな時間に、無理に答えを出さず一度眠らせて翌朝に見直すと、深層で育った洞察が澄んで表れやすくなります。",
   "dawn": "朝の静けさの中で今日やることを1〜2つだけ決めると、陰から陽へ切り替わる転換の感性が軽やかに活きます。",
   "morning": "閃いた考えや気づきは、午前中のうちに短いメモや言葉にして外へ共有すると、クリアな推進力がそのまま形につながります。",
@@ -5522,12 +5547,13 @@ const TIME_TUNING_TIPS = {
   "night": "夜は外への気配りを早めに切り上げ、自分の内側を落ち着ける温かい飲み物や静かな時間を持つことで、深い洞察力が無理なく保たれます。"
 };
 
-// 時間帯の陰陽・境界（元チャット6名の読み解き準拠・元配列を汚さないよう複製して返す）
+// 時間帯の陰陽・境界（昼間は陰陽の傾向解説のみ／夜間・境界は隠魂・半魂を重ね、23時台は隠魂が強く作用）
 function getTimeReading(timeObj) {
   if (!timeObj) return null;
   const h = timeObj.hour;
   let id;
-  if (h === 23 || h === 0) id = "midnight-boundary";
+  if (h === 23) id = "midnight-23";
+  else if (h === 0) id = "midnight-0";
   else if (h < 5) id = "deep-night";
   else if (h < 8) id = "dawn";
   else if (h < 11) id = "morning";
@@ -5536,7 +5562,7 @@ function getTimeReading(timeObj) {
   else if (h < 20) id = "dusk";
   else id = "night";
   const base = TIME_BANDS.find(tb => tb.id === id) || TIME_BANDS[0];
-  return { ...base, tuningTip: TIME_TUNING_TIPS[base.id] || "" };
+  return { ...base, souls: base.souls.slice(), soulScores: { ...(base.soulScores || {}) }, tuningTip: TIME_TUNING_TIPS[base.id] || "" };
 }
 
 // ユリウス通日 (Julian Day Number) 変換
@@ -5803,7 +5829,13 @@ function diagnosePersonal(input) {
     timeReading.text = `${timeReading.text} ${timeReading.nextDayNote}`;
   }
   if (timeReading) {
-    timeReading.soulLabel = timeReading.souls.map(id => SOULS[id].displayName).join("・");
+    if (timeReading.strongOni) {
+      timeReading.soulLabel = "隠魂（強作用）・半魂";
+    } else if (timeReading.souls.length) {
+      timeReading.soulLabel = timeReading.souls.map(id => SOULS[id].displayName).join("・");
+    } else {
+      timeReading.soulLabel = "";
+    }
   }
 
   // 13月生まれ（月側が直霊）の場合は、中心軸＝13月（直霊）／主軸＝生まれ曜日（六魂）に表示ロールを自動切替
@@ -5812,8 +5844,8 @@ function diagnosePersonal(input) {
   const step1Badge = isMonthNaohi ? "STEP 1｜直霊（アン）と鳳凰の確認" : `STEP 1｜${originSoul.displayName}と中心軸の確認`;
   const step3Badge = hasSachi ? "STEP 3｜内側の力と「土」の循環" : "STEP 3｜隠魂・半魂と内側の働き";
 
-  // 魂の重なりスコア整理（対応宿の魂は点数に含めない）
-  // 起点（生まれ曜日）+3 ／ 主軸（誕生月）+3（2魂の月は各+2） ／ 副軸（28日周期）+2 ／ 出生時刻 +2（境界2魂は各+1）
+  // 魂の重なりスコア整理（対応宿の魂は宿の特徴解説・候補選びのみに使い、点数には含めない）
+  // 起点（生まれ曜日）+3 ／ 主軸（誕生月）+3（2魂の月は各+2） ／ 副軸（28日周期）+2 ／ 出生時刻（夜間・境界のみ隠魂・半魂+1、23時台は隠魂強作用+2）
   const soulOrder = ["naohi", "aramitama", "nigimitama", "kushimitama", "hanmitama", "sachimitama", "onimitama"];
   const sourcesMap = {};
   const scoresMap = {};
@@ -5835,10 +5867,11 @@ function diagnosePersonal(input) {
   sourcesMap[subSoulId].push(`28日循環${cal.lubius.day}日目の副軸（${cal.weekNum}周目・${cal.cycleSlot.weekday}・+2点）`);
 
   if (timeReading && timeReading.souls.length) {
-    const timePts = timeReading.souls.length === 1 ? 2 : 1;
     timeReading.souls.forEach(id => {
+      const timePts = (timeReading.soulScores && timeReading.soulScores[id]) || 1;
+      const strongTag = (timeReading.strongOni && id === "onimitama") ? "／隠魂強作用" : "";
       scoresMap[id] += timePts;
-      sourcesMap[id].push(`出生時刻「${timeReading.bandShort}」（${timeReading.polarity}・+${timePts}点）`);
+      sourcesMap[id].push(`出生時刻「${timeReading.bandShort}」（${timeReading.polarity}${strongTag}・+${timePts}点）`);
     });
   }
 
@@ -5915,12 +5948,14 @@ function diagnosePersonal(input) {
     ...(timeReading && timeObj ? [{
       label: "出生時刻",
       val: `${timeObj.hour}時${String(timeObj.minute).padStart(2, "0")}分\n（${timeReading.bandShort}・${timeReading.polarity}）`,
-      nature: `【${timeReading.soulLabel}】 ${timeReading.title}${timeReading.nextDayNote ? `／翌${timeReading.nextDayWeekday}曜（${SOULS[timeReading.nextDaySoulId].name}）の気が混ざる境界` : ""}`
+      nature: timeReading.souls.length
+        ? `【${timeReading.soulLabel}】 ${timeReading.title}${timeReading.nextDayNote ? `／翌${timeReading.nextDayWeekday}曜（${SOULS[timeReading.nextDaySoulId].name}）の気が混ざる境界` : ""}`
+        : `【${timeReading.polarity}の傾向】 ${timeReading.title}`
     }] : []),
     {
       label: isCustomShuku ? "対応宿（確定宿）" : "対応宿（月の領域から算出）",
       val: `${shuku.num}・${shuku.name}（${shuku.reading}）\n${shukuRegion.name}・${shukuRegion.shukuRangeShort}`,
-      nature: `【${shukuSoul.displayName}】 ${shuku.soulNote}。${shuku.trait}`
+      nature: `【${shukuSoul.displayName}】 ${shuku.soulNote}。${shuku.trait}\n共鳴するハイヤーセルフ（粒子）：${shuku.higherSelves}`
     }
   ];
 
@@ -6071,10 +6106,10 @@ function diagnosePersonal(input) {
   });
 
   const shukuCardBody = isCustomShuku
-    ? `ご指定いただいた確定宿番号（${shuku.num}・${shuku.name}／${shuku.reading}）です。${shukuRegion.name}の領域に属し、${shukuRegion.regionTheme}この宿に割り当てられている魂は${shukuSoul.displayName}（${shuku.soulNote}）です。`
+    ? `ご指定いただいた確定宿番号（${shuku.num}・${shuku.name}／${shuku.reading}）です。${shukuRegion.name}の領域に属し、${shukuRegion.regionTheme}この宿に割り当てられている魂は${shukuSoul.displayName}（${shuku.soulNote}）です。共鳴するハイヤーセルフ（粒子）：${shuku.higherSelves}。`
     : cal.isMonth13
-      ? `13月（調律月・29日間）生まれは真中方・鳳凰の範囲方式で求めます。13月${cal.lubius.day}日は「${shuku.rangeLabel}」に入るため、対応宿は${shuku.num}・${shuku.name}（${shuku.reading}）です。${shukuRegion.regionTheme}割り当て魂は${shukuSoul.displayName}（${shuku.soulNote}）です。`
-      : `誕生月（${cal.lubius.month}月・${monthRegion.name}）の領域と巡る魂から、候補宿（${candText}）の中で「${shuku.num}・${shuku.name}（${shuku.reading}）」を対応宿として算出しています。${shukuRegion.regionTheme}割り当て魂は${shukuSoul.displayName}（${shuku.soulNote}）です。確定している宿番号が別途ある場合は、入力画面から差し替えられます。`;
+      ? `13月（調律月・29日間）生まれは真中方・鳳凰の範囲方式で求めます。13月${cal.lubius.day}日は「${shuku.rangeLabel}」に入るため、対応宿は${shuku.num}・${shuku.name}（${shuku.reading}）です。${shukuRegion.regionTheme}割り当て魂は${shukuSoul.displayName}（${shuku.soulNote}）です。共鳴するハイヤーセルフ（粒子）：${shuku.higherSelves}。`
+      : `誕生月（${cal.lubius.month}月・${monthRegion.name}）の領域と巡る魂から、候補宿（${candText}）の中で「${shuku.num}・${shuku.name}（${shuku.reading}）」を対応宿として算出しています。${shukuRegion.regionTheme}割り当て魂は${shukuSoul.displayName}（${shuku.soulNote}）です。共鳴するハイヤーセルフ（粒子）：${shuku.higherSelves}。確定している宿番号が別途ある場合は、入力画面から差し替えられます。`;
   roleCards.push({
     kind: "shuku",
     role: isCustomShuku ? "確定宿" : "対応宿",
@@ -6088,16 +6123,29 @@ function diagnosePersonal(input) {
 
   if (timeReading && timeObj) {
     const timePad = String(timeObj.minute).padStart(2, "0");
-    roleCards.push({
-      kind: "time",
-      role: "時間帯",
-      color: SOULS[timeReading.souls[0]].color,
-      soulLabel: timeReading.soulLabel,
-      powerTitle: timeReading.souls.map(id => SOULS[id].powerTitle).join("・"),
-      subMeta: `${timeObj.hour}時${timePad}分（${timeReading.label}） ― ${timeReading.soulLabel}`,
-      lead: timeReading.title,
-      body: timeReading.text
-    });
+    if (timeReading.souls.length) {
+      roleCards.push({
+        kind: "time",
+        role: "時間帯",
+        color: SOULS[timeReading.souls[0]].color,
+        soulLabel: timeReading.soulLabel,
+        powerTitle: timeReading.souls.map(id => SOULS[id].powerTitle).join("・"),
+        subMeta: `${timeObj.hour}時${timePad}分（${timeReading.label}） ― ${timeReading.soulLabel}`,
+        lead: timeReading.title,
+        body: timeReading.text
+      });
+    } else {
+      roleCards.push({
+        kind: "time",
+        role: "時間帯",
+        color: "#b98a1e",
+        soulLabel: `${timeReading.polarity}の傾向`,
+        powerTitle: "時間帯の陰陽",
+        subMeta: `${timeObj.hour}時${timePad}分（${timeReading.label}）`,
+        lead: timeReading.title,
+        body: timeReading.text
+      });
+    }
   }
 
   // STEP 3: 陽と陰の読み（起点・主軸の魂）
@@ -6125,14 +6173,16 @@ function diagnosePersonal(input) {
     hiddenAnalysisText += " 副軸そのものが半魂（ハンミタマ）のため、相反する二つの間を行き来し、固定観念にとらわれず柔軟に切り替える橋渡しの感性が息づいています。";
   }
   if (timeReading) {
-    if (timeReading.souls.includes("hanmitama") && timeReading.souls.includes("onimitama")) {
+    if (timeReading.strongOni) {
+      hiddenAnalysisText += ` さらに「${timeReading.label}」（23時〜23時59分）の生まれが重なるため、隠魂（オニミタマ）が特に強く作用し、内側の深い洞察力・本質を見抜く静かな守護力と、境界の切り替えの柔軟さ（半魂）が際立つ配置です。`;
+    } else if (timeReading.souls.includes("hanmitama") && timeReading.souls.includes("onimitama")) {
       hiddenAnalysisText += ` さらに「${timeReading.label}」の生まれが重なるため、表の現実的な対応力と内側の静かな検証力（隠魂）、そして切り替えの柔軟さ（半魂）を自然に使い分けやすい配置です。`;
     } else if (timeReading.souls.includes("onimitama")) {
       hiddenAnalysisText += ` さらに「${timeReading.label}」の生まれが重なるため、外へ派手に発散するよりも内側に本質や感受性を深く蓄える隠魂の働きが強まります。`;
     } else if (timeReading.souls.includes("hanmitama")) {
       hiddenAnalysisText += ` さらに「${timeReading.label}」の生まれが重なるため、陰から陽へ切り替わる境界の柔軟さ（半魂）が自然に表れやすくなります。`;
     } else {
-      hiddenAnalysisText += ` 時間帯は「${timeReading.label}（${timeReading.soulLabel}）」のため、表では${timeReading.soulLabel}の明るくクリアな力を打ち出しながら、その奥に${subSoul.name}や周数がもたらす深みも併せ持っています。`;
+      hiddenAnalysisText += ` 時間帯は「${timeReading.label}」のため、陽の明るく前向きな傾向を帯びながら、その奥に${subSoul.name}や周数がもたらす深みも併せ持っています（昼間の時間帯は陰陽の傾向解説として読み解きます）。`;
     }
   }
 
@@ -6325,6 +6375,27 @@ function classifyCompat(dist) {
   return COMPAT_TYPES.gyotai; // 9
 }
 
+function classifyCompatFull(dist) {
+  if (dist === 0) return { rel: COMPAT_TYPES.mei, band: "", note: "" };
+  if (dist === 1 || dist === 2) return { rel: COMPAT_TYPES.eishin, band: "近距離", note: "" };
+  if (dist === 3 || dist === 4) return { rel: COMPAT_TYPES.yusui, band: "近距離", note: "" };
+  if (dist === 5 || dist === 6) return { rel: COMPAT_TYPES.ankai, band: "近距離", note: "" };
+  if (dist === 7 || dist === 8) return { rel: COMPAT_TYPES.kisei, band: "近距離", note: "" };
+  if (dist === 9) return { rel: COMPAT_TYPES.gyotai, band: "近距離", note: "" };
+  if (dist === 10 || dist === 11) return { rel: COMPAT_TYPES.eishin, band: "中距離", note: "" };
+  if (dist === 12 || dist === 13) return { rel: COMPAT_TYPES.yusui, band: "中距離", note: "" };
+  if (dist === 14 || dist === 15) return { rel: COMPAT_TYPES.ankai, band: "中距離", note: "" };
+  if (dist === 16 || dist === 17) return { rel: COMPAT_TYPES.kisei, band: "中距離", note: "" };
+  if (dist === 18) return { rel: COMPAT_TYPES.gyotai, band: "中距離", note: "" };
+  if (dist === 19 || dist === 20) return { rel: COMPAT_TYPES.eishin, band: "遠距離・境界域", note: "" };
+  if (dist === 21 || dist === 22) return { rel: COMPAT_TYPES.eishin, band: "遠距離", note: "" };
+  if (dist === 23 || dist === 24) return { rel: COMPAT_TYPES.yusui, band: "遠距離", note: "" };
+  if (dist === 25 || dist === 26) return { rel: COMPAT_TYPES.ankai, band: "遠距離", note: "" };
+  if (dist === 27) return { rel: COMPAT_TYPES.gyotai, band: "遠距離", note: "（27歩は危・成の響きも併せ持ちます）" };
+  if (dist === 28) return { rel: COMPAT_TYPES.kisei, band: "遠距離", note: "" };
+  return { rel: COMPAT_TYPES.eishin, band: "遠距離・循環端", note: "（反対回りでは近距離1〜3歩に接する縁）" };
+}
+
 function getCompatDistanceBand(dist) {
   if (dist === 0) return { band: "", desc: "" };
   if (dist <= 9) {
@@ -6333,9 +6404,15 @@ function getCompatDistanceBand(dist) {
       desc: "距離は近距離（1〜9歩）にあたり、出会った瞬間に強く引き合い日常的に密接に関わりやすい濃い縁です。"
     };
   }
+  if (dist <= 18) {
+    return {
+      band: "中距離",
+      desc: "距離は中距離（10〜18歩）にあたり、適度な距離感で長く安定した関係を築きやすいバランス型の縁です。"
+    };
+  }
   return {
-    band: "中距離",
-    desc: "距離は中距離（10〜16歩）にあたり、適度な距離感で長く安定した関係を築きやすいバランス型の縁です。"
+    band: "遠距離",
+    desc: "距離は遠距離（21〜28歩中心・27歩の業・胎含む）にあたり、異なる世界や背景から影響を与え合う特別な縁です。"
   };
 }
 
@@ -6348,6 +6425,20 @@ function diagnoseCompatibility(input1, input2) {
   const rel = classifyCompat(dist);
   const distBand = getCompatDistanceBand(dist);
   const relLabel = distBand.band ? `${rel.name}（${distBand.band}）` : rel.name;
+
+  // 反対回り（遠距離21〜28歩・中距離16〜18歩・18／27歩の業・胎を含む正式分類）
+  const longDist = dist === 0 ? 0 : 32 - dist;
+  const longInfo = classifyCompatFull(longDist);
+  const longRelLabel = longInfo.band ? `${longInfo.rel.name}（${longInfo.band}）` : longInfo.rel.name;
+  let longDistText = "";
+  if (dist > 0) {
+    longDistText = `円環を反対回り（長い方）に数えた歩数差は${longDist}歩で、「${longRelLabel}」にあたります${longInfo.note ? longInfo.note : ""}。`;
+    if (longDist >= 21 && longDist <= 28) {
+      longDistText += "遠距離（21〜28歩）の視点では、めったに出会えない、または異なる世界から影響を与え合う特別な縁という奥行きが重なります。";
+    } else if (longDist === 18) {
+      longDistText += "18歩は中距離の「業・胎」にあたり、長い時間軸の中で節目や学びに関わりやすい宿縁を併せ持ちます。";
+    }
+  }
 
   const sameRegion = d1.shukuRegion.id === d2.shukuRegion.id;
   const regionRel = describeRegionPair(d1.shukuRegion, d2.shukuRegion);
@@ -6636,6 +6727,10 @@ function diagnoseCompatibility(input1, input2) {
     rel,
     distBand,
     relLabel,
+    longDist,
+    longInfo,
+    longRelLabel,
+    longDistText,
     sameRegion,
     regionRel,
     comparisonRows,
@@ -7318,8 +7413,8 @@ class PdfDocBuilder {
 
     const pos = [
       { id: "genbu",  label: "北・玄武", sub: "冬 8〜14宿",  x: cx,       y: cy - 126 },
-      { id: "suzaku", label: "南・朱雀", sub: "夏 21〜27宿", x: cx,       y: cy + 126 },
-      { id: "byakko", label: "西・白虎", sub: "秋 15〜20宿", x: cx - 194, y: cy },
+      { id: "suzaku", label: "南・朱雀", sub: "夏 22〜27宿", x: cx,       y: cy + 126 },
+      { id: "byakko", label: "西・白虎", sub: "秋 15〜21宿", x: cx - 194, y: cy },
       { id: "seiryu", label: "東・青龍", sub: "春 1〜7宿",   x: cx + 194, y: cy },
       { id: "houou",  label: "中央・鳳凰", sub: "28〜32宿",  x: cx,       y: cy }
     ];
@@ -7377,12 +7472,13 @@ class PdfDocBuilder {
     const iw = this.innerW;
     const gap = 22;
     const cw = (iw - gap) / 2;
-    const labelW = 114;
+    const labelW = 148;
     const valW = cw - 48 - labelW;
 
     const buildRows = (p) => [
-      ["中心軸", SOULS[p.originSoulId].displayName],
+      ["起点", SOULS[p.originSoulId].displayName],
       ["対応宿", `${p.shuku.num}・${p.shuku.name}（${p.shukuRegionParen}）`],
+      ["ハイヤーセルフ", p.shuku.higherSelves],
       ["月の領域", p.monthRegion.name],
       ["主軸", p.monthInfo.soullabel],
       ["ルビウス暦", `${p.cal.lubius.month}月${p.cal.lubius.day}日`]
@@ -7482,8 +7578,8 @@ class PdfDocBuilder {
     const domains = [
       { start: 1,  end: 7,  label: "青龍", color: "#2d7a72" },
       { start: 8,  end: 14, label: "玄武", color: "#39507a" },
-      { start: 15, end: 20, label: "白虎", color: "#8f7a62" },
-      { start: 21, end: 27, label: "朱雀", color: "#b83a2a" },
+      { start: 15, end: 21, label: "白虎", color: "#8f7a62" },
+      { start: 22, end: 27, label: "朱雀", color: "#b83a2a" },
       { start: 28, end: 32, label: "鳳凰", color: "#b98a1e" }
     ];
     domains.forEach(dm => {
@@ -7644,8 +7740,8 @@ class PdfDocBuilder {
 
     const pos = [
       { id: "genbu",  label: "北・玄武", sub: "冬 8〜14宿",  x: cx,       y: cy - 126 },
-      { id: "suzaku", label: "南・朱雀", sub: "夏 21〜27宿", x: cx,       y: cy + 126 },
-      { id: "byakko", label: "西・白虎", sub: "秋 15〜20宿", x: cx - 194, y: cy },
+      { id: "suzaku", label: "南・朱雀", sub: "夏 22〜27宿", x: cx,       y: cy + 126 },
+      { id: "byakko", label: "西・白虎", sub: "秋 15〜21宿", x: cx - 194, y: cy },
       { id: "seiryu", label: "東・青龍", sub: "春 1〜7宿",   x: cx + 194, y: cy },
       { id: "houou",  label: "中央・鳳凰", sub: "28〜32宿",  x: cx,       y: cy }
     ];
@@ -8028,7 +8124,7 @@ class PdfDocBuilder {
 
   // 大幅拡大版の七曜循環図（ringR=226, 外円r=66, 中心直霊r=80, 曜日ピル軌道322, 凡例まで46px余白）
   addSevenCycleDiagram(diag) {
-    const hasTime = !!(diag.timeReading && diag.timeObj);
+    const hasTime = !!(diag.timeReading && diag.timeObj && diag.timeReading.souls && diag.timeReading.souls.length > 0);
     const h = hasTime ? 1070 : 1030;
     this.ensureSpace(h + 14);
     const ctx = this.ctx;
@@ -8217,7 +8313,7 @@ class PdfDocBuilder {
       ctx.textAlign = "left";
       ctx.fillStyle = "#2c2740";
       ctx.font = `700 16px ${PDF_FONT_GOTHIC}`;
-      const timeLegendTxt = `誕生時刻（${diag.timeObj.hour}時${String(diag.timeObj.minute).padStart(2, "0")}分・${diag.timeReading.bandShort}）に対応する魂：${diag.timeReading.soulLabel}`;
+      const timeLegendTxt = `誕生時刻（${diag.timeObj.hour}時${String(diag.timeObj.minute).padStart(2, "0")}分・${diag.timeReading.bandShort}）で重なる魂：${diag.timeReading.soulLabel}`;
       ctx.fillText(timeLegendTxt, lx + 92, ty - 3, iw - 118);
       ctx.restore();
     }
@@ -8966,8 +9062,8 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
 
   const regionRows = [
     { id: "seiryu", name: "東方・青龍", season: "春・1〜3月", shuku: "1〜7宿", soul: "1月：荒魂 ／ 2月：幸魂 ／ 3月：半魂・奇魂" },
-    { id: "suzaku", name: "南方・朱雀", season: "夏・4〜6月", shuku: "21〜27宿", soul: "4月：和魂 ／ 5月：幸魂 ／ 6月：隠魂・半魂" },
-    { id: "byakko", name: "西方・白虎", season: "秋・7〜9月", shuku: "15〜20宿", soul: "7月：幸魂 ／ 8月：荒魂 ／ 9月：奇魂・半魂" },
+    { id: "suzaku", name: "南方・朱雀", season: "夏・4〜6月", shuku: "22〜27宿", soul: "4月：和魂 ／ 5月：幸魂 ／ 6月：隠魂・半魂" },
+    { id: "byakko", name: "西方・白虎", season: "秋・7〜9月", shuku: "15〜21宿", soul: "7月：幸魂 ／ 8月：荒魂 ／ 9月：奇魂・半魂" },
     { id: "genbu",  name: "北方・玄武", season: "冬・10〜12月", shuku: "8〜14宿", soul: "10月：奇魂 ／ 11月：隠魂 ／ 12月：和魂・半魂" },
     { id: "houou",  name: "真中方・鳳凰", season: "調律・13月", shuku: "28〜32宿", soul: "13月：直霊（アン）" }
   ].map(r => {
@@ -9011,7 +9107,7 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
   pdf.beginStepFrame(260);
   pdf.addStepBanner(d.step3Badge, d.hasSachi ? "内側に秘めた力と、再生の才能" : "内側に秘めた力と、時間帯の働き", 140);
   pdf.addBarHeading("六魂のバランス（重なりスコア）", 180);
-  pdf.addParagraph("生まれ曜日（＋3点）・誕生月（＋3点／2魂の月は各＋2点）・28日周期（＋2点）・出生時刻（＋2点／境界2魂は各＋1点）の重なりを点数化した目安です。対応宿の魂は点数に含めません。", { size: 19, lh: 31, color: "#5d576b", after: 12 });
+  pdf.addParagraph("生まれ曜日（＋3点）・誕生月（＋3点／2魂の月は各＋2点）・28日周期（＋2点）・出生時刻は夜間・境界のみ隠魂・半魂（各＋1点／23時〜23時59分は隠魂強作用のため＋2点）の重なりを点数化した目安です。昼間の時間帯および対応宿の魂は点数に含めません。", { size: 19, lh: 31, color: "#5d576b", after: 12 });
   pdf.addBalanceBars(d.sortedSoulEntries);
 
   const hidEstH = pdf.measureBoxHeight("", d.hiddenAnalysisText, 21, 35);
@@ -9068,7 +9164,7 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
 
   pdf.addBox(
     "算出ルール・注記",
-    "対応宿は、誕生月の四神・鳳凰の領域と巡る魂に一致する候補から算出しています（13月生まれは範囲方式：1〜6日＝28・還宿、7〜12日＝29・定宿、13〜18日＝30・満宿、19〜24日＝31・完宿、25〜29日＝32・円宿）。確定している個人の宿番号（1〜32）がある場合は、入力フォームから直接指定して再診断できます。\nルビウス暦は厳密にユリウス暦11月11日を元日とし、平年365日（13月のみ29日）・閏年366日（12月と13月が29日）で算出しています。28日周期の七曜循環は「1日目：日（和魂）→ 2：火（奇魂）→ 3：土（幸魂）→ 4：金（荒魂）→ 5：水（半魂）→ 6：木（隠魂）→ 7：月（直霊）」の順で巡ります。\n誕生時刻と六魂の対応は、七曜循環の巡りを太陽の一日に重ねた区分です（早朝5〜7時台＝和魂・半魂、午前8〜10時台＝奇魂、正午11〜13時台＝幸魂、午後14〜16時台＝荒魂、夕刻17〜19時台＝半魂・隠魂、夜20〜22時台＝隠魂、子の刻23〜0時台＝半魂・隠魂［23時台は翌日の曜日の気も重ねる］、深夜1〜4時台＝隠魂）。\n重なりスコアは複数の層に同じ魂が重なる度合いを視覚化するための本アプリ独自の目安です（生まれ曜日＋3点、誕生月＋3点［2魂の月＝各＋2点］、28日周期＋2点、出生時刻＋2点［境界2魂＝各＋1点］／対応宿の魂は含めず、3点以上＝強い・1〜2点＝現れる・0点＝薄い）。",
+    "対応宿は、誕生月の四神・鳳凰の領域と巡る魂に一致する候補から算出しています（13月生まれは範囲方式：1〜6日＝28・還宿、7〜12日＝29・定宿、13〜18日＝30・満宿、19〜24日＝31・完宿、25〜29日＝32・円宿）。確定している個人の宿番号（1〜32）がある場合は、入力フォームから直接指定して再診断できます。\nルビウス暦は厳密にユリウス暦11月11日を元日とし、平年365日（13月のみ29日）・閏年366日（12月と13月が29日）で算出しています。28日周期の七曜循環は「1日目：日（和魂）→ 2：火（奇魂）→ 3：土（幸魂）→ 4：金（荒魂）→ 5：水（半魂）→ 6：木（隠魂）→ 7：月（直霊）」の順で巡ります。宿の配分は東方青龍1〜7宿、北方玄武8〜14宿、西方白虎15〜21宿、南方朱雀22〜27宿、真中方・鳳凰28〜32宿です。\n出生時刻は陰陽や境界の傾向解説を中心に読み解き、夜間・境界のみ隠魂・半魂を重ねます（23時〜23時59分は隠魂が強く作用＋2点・半魂＋1点＋翌日の曜日の気、0時台・夕刻＝半魂・隠魂各＋1点、早朝＝半魂＋1点、夜・深夜1〜4時台＝隠魂＋1点／午前・正午・午後は陽の傾向解説のみ）。\n重なりスコアは複数の層に同じ魂が重なる度合いを視覚化するための本アプリ独自の目安です（生まれ曜日＋3点、誕生月＋3点［2魂の月＝各＋2点］、28日周期＋2点、出生時刻は夜間・境界のみ［23時台は隠魂＋2点］／対応宿の魂は含めず、3点以上＝強い・1〜2点＝現れる・0点＝薄い）。",
     "#f6f1e7", "#c9b898", "#8f6a12", "#5d576b",
     { fontSize: 18, lineH: 29, titleSize: 21, titleH: 36, padTop: 24, padBot: 18, after: 8 }
   );
@@ -9186,7 +9282,10 @@ async function generateCompatPdfBlob(c) {
   pdf.addParagraph("お二人の対応宿の歩数差から、関係の距離と性質をご覧ください。", { size: 22, lh: 36, after: 10 });
   pdf.addCompatShukuRingDiagram(c);
   pdf.addParagraph(`${c.p1Short} ${c.p1.shuku.num}・${c.p1.shuku.name}（${c.p1.shukuRegion.name}） ― ${c.relLabel}（${c.dist}歩差） ― ${c.p2Short} ${c.p2.shuku.num}・${c.p2.shuku.name}（${c.p2.shukuRegion.name}）`, { mincho: true, bold: true, size: 22, lh: 36, align: "center", after: 12 });
-  pdf.addParagraph(`${c.p1Short}の${c.p1.shukuDisplayLabel}は${c.p1.shuku.num}・${c.p1.shuku.name}（${c.p1.shukuRegion.name}）、${c.p2Short}の${c.p2.shukuDisplayLabel}は${c.p2.shuku.num}・${c.p2.shuku.name}（${c.p2.shukuRegion.name}）です。全32宿の円環で短い方を数えると、歩数差は${c.dist}歩になります。${c.rel.detail}${c.distBand && c.distBand.desc ? c.distBand.desc : ""}`, { size: 22, lh: 36, after: (c.p1.cal.isMonth13 || c.p2.cal.isMonth13) ? 8 : 16 });
+  pdf.addParagraph(`${c.p1Short}の${c.p1.shukuDisplayLabel}は${c.p1.shuku.num}・${c.p1.shuku.name}（${c.p1.shukuRegion.name}／ハイヤーセルフ：${c.p1.shuku.higherSelves}）、${c.p2Short}の${c.p2.shukuDisplayLabel}は${c.p2.shuku.num}・${c.p2.shuku.name}（${c.p2.shukuRegion.name}／ハイヤーセルフ：${c.p2.shuku.higherSelves}）です。全32宿の円環で短い方を数えると、歩数差は${c.dist}歩になります。${c.rel.detail}${c.distBand && c.distBand.desc ? c.distBand.desc : ""}`, { size: 22, lh: 36, after: c.longDistText ? 8 : ((c.p1.cal.isMonth13 || c.p2.cal.isMonth13) ? 8 : 16) });
+  if (c.longDistText) {
+    pdf.addParagraph(c.longDistText, { size: 20, lh: 33, color: "#4a435a", after: (c.p1.cal.isMonth13 || c.p2.cal.isMonth13) ? 8 : 16 });
+  }
   if (c.p1.cal.isMonth13 || c.p2.cal.isMonth13) {
     pdf.addParagraph("※13月生まれの方の宿は「13月の範囲方式」で算出しています。", { size: 17, lh: 28, color: "#6f6a7d", after: 14 });
   }
@@ -9774,8 +9873,8 @@ function buildSevenCycleSvg(diag) {
 function buildCompassSvg(activeRegionId, monthRegionId) {
   const pos = [
     { id: "genbu",  label: "北・玄武", sub: "冬 8〜14宿",  x: 160, y: 40 },
-    { id: "suzaku", label: "南・朱雀", sub: "夏 21〜27宿", x: 160, y: 186 },
-    { id: "byakko", label: "西・白虎", sub: "秋 15〜20宿", x: 54,  y: 113 },
+    { id: "suzaku", label: "南・朱雀", sub: "夏 22〜27宿", x: 160, y: 186 },
+    { id: "byakko", label: "西・白虎", sub: "秋 15〜21宿", x: 54,  y: 113 },
     { id: "seiryu", label: "東・青龍", sub: "春 1〜7宿",   x: 266, y: 113 },
     { id: "houou",  label: "中央・鳳凰", sub: "28〜32宿",  x: 160, y: 113 }
   ];
@@ -9828,8 +9927,8 @@ function buildCompatShukuRingSvg(c) {
   const domains = [
     { start: 1,  end: 7,  label: "青龍", color: "#2d7a72" },
     { start: 8,  end: 14, label: "玄武", color: "#39507a" },
-    { start: 15, end: 20, label: "白虎", color: "#8f7a62" },
-    { start: 21, end: 27, label: "朱雀", color: "#b83a2a" },
+    { start: 15, end: 21, label: "白虎", color: "#8f7a62" },
+    { start: 22, end: 27, label: "朱雀", color: "#b83a2a" },
     { start: 28, end: 32, label: "鳳凰", color: "#b98a1e" }
   ];
 
@@ -9904,8 +10003,8 @@ function buildCompatShukuRingSvg(c) {
 function buildCompatCompassSvg(c) {
   const pos = [
     { id: "genbu",  label: "北・玄武", sub: "冬 8〜14宿",  x: 160, y: 40 },
-    { id: "suzaku", label: "南・朱雀", sub: "夏 21〜27宿", x: 160, y: 186 },
-    { id: "byakko", label: "西・白虎", sub: "秋 15〜20宿", x: 54,  y: 113 },
+    { id: "suzaku", label: "南・朱雀", sub: "夏 22〜27宿", x: 160, y: 186 },
+    { id: "byakko", label: "西・白虎", sub: "秋 15〜21宿", x: 54,  y: 113 },
     { id: "seiryu", label: "東・青龍", sub: "春 1〜7宿",   x: 266, y: 113 },
     { id: "houou",  label: "中央・鳳凰", sub: "28〜32宿",  x: 160, y: 113 }
   ];
@@ -9966,8 +10065,8 @@ function buildPersonalHtml(d, embedded) {
 
   const regionRowsHtml = [
     { id: "seiryu", name: "東方・青龍", season: "春・1〜3月", shuku: "1〜7宿", soul: "1月：荒魂 ／ 2月：幸魂 ／ 3月：半魂・奇魂" },
-    { id: "suzaku", name: "南方・朱雀", season: "夏・4〜6月", shuku: "21〜27宿", soul: "4月：和魂 ／ 5月：幸魂 ／ 6月：隠魂・半魂" },
-    { id: "byakko", name: "西方・白虎", season: "秋・7〜9月", shuku: "15〜20宿", soul: "7月：幸魂 ／ 8月：荒魂 ／ 9月：奇魂・半魂" },
+    { id: "suzaku", name: "南方・朱雀", season: "夏・4〜6月", shuku: "22〜27宿", soul: "4月：和魂 ／ 5月：幸魂 ／ 6月：隠魂・半魂" },
+    { id: "byakko", name: "西方・白虎", season: "秋・7〜9月", shuku: "15〜21宿", soul: "7月：幸魂 ／ 8月：荒魂 ／ 9月：奇魂・半魂" },
     { id: "genbu",  name: "北方・玄武", season: "冬・10〜12月", shuku: "8〜14宿", soul: "10月：奇魂 ／ 11月：隠魂 ／ 12月：和魂・半魂" },
     { id: "houou",  name: "真中方・鳳凰", season: "調律・13月", shuku: "28〜32宿", soul: "13月：直霊（アン）" }
   ].map(r => {
@@ -10191,7 +10290,7 @@ function buildPersonalHtml(d, embedded) {
               <span class="color-chip"><span class="color-dot" style="background:var(--soul-onimitama)"></span>隠魂＝紫</span>
               <span class="color-chip"><span class="color-dot" style="background:var(--soul-naohi)"></span>直霊（中心）＝明るいオレンジ</span>
             </div>
-            ${d.timeReading && d.timeObj ? `<p class="xs" style="margin:0.45rem 0 0;padding-top:0.4rem;border-top:1px dashed var(--border)"><span style="display:inline-block;padding:0.08rem 0.45rem;border-radius:999px;background:#1f6f6b;color:#fffaf0;font-weight:700;font-size:0.7rem;margin-right:0.35rem;vertical-align:1px">時刻</span>誕生時刻（${d.timeObj.hour}時${String(d.timeObj.minute).padStart(2, "0")}分・${esc(d.timeReading.bandShort)}）に対応する魂：<strong>${esc(d.timeReading.soulLabel)}</strong></p>` : ""}
+            ${d.timeReading && d.timeObj && d.timeReading.souls.length ? `<p class="xs" style="margin:0.45rem 0 0;padding-top:0.4rem;border-top:1px dashed var(--border)"><span style="display:inline-block;padding:0.08rem 0.45rem;border-radius:999px;background:#1f6f6b;color:#fffaf0;font-weight:700;font-size:0.7rem;margin-right:0.35rem;vertical-align:1px">時刻</span>誕生時刻（${d.timeObj.hour}時${String(d.timeObj.minute).padStart(2, "0")}分・${esc(d.timeReading.bandShort)}）で重なる魂：<strong>${esc(d.timeReading.soulLabel)}</strong></p>` : ""}
           </div>
         </div>
 
@@ -10219,7 +10318,7 @@ function buildPersonalHtml(d, embedded) {
         <h2>${d.hasSachi ? "内側に秘めた力と、再生の才能" : "内側に秘めた力と、時間帯の働き"}</h2>
 
         <h3 class="section-bar-head">六魂のバランス（重なりスコア）</h3>
-        <p class="small">${linkTerms("生まれ曜日（＋3点）・誕生月（＋3点／2魂の月は各＋2点）・28日周期（＋2点）・出生時刻（＋2点／境界2魂は各＋1点）の重なりを点数化した目安です。対応宿の魂は点数に含めません。")}</p>
+        <p class="small">${linkTerms("生まれ曜日（＋3点）・誕生月（＋3点／2魂の月は各＋2点）・28日周期（＋2点）・出生時刻は夜間・境界のみ隠魂・半魂（各＋1点／23時〜23時59分は隠魂強作用のため＋2点）の重なりを点数化した目安です。昼間の時間帯および対応宿の魂は点数に含めません。")}</p>
         <div class="balance-list">${balanceBarsHtml}</div>
 
         <h3 class="section-bar-head">隠魂・半魂と周数・時間帯の働き</h3>
@@ -10323,9 +10422,9 @@ function buildPersonalHtml(d, embedded) {
         <div class="notes-box">
           <p><strong>算出ルール・注記</strong></p>
           <p>${linkTerms("対応宿は、誕生月の四神・鳳凰の領域と巡る魂に一致する候補から算出しています（13月生まれは範囲方式：1〜6日＝28・還宿、7〜12日＝29・定宿、13〜18日＝30・満宿、19〜24日＝31・完宿、25〜29日＝32・円宿）。確定している個人の宿番号（1〜32）がある場合は、入力フォームから直接指定して再診断できます。")}</p>
-          <p>${linkTerms("ルビウス暦は厳密にユリウス暦11月11日を元日とし、平年365日（13月のみ29日）・閏年366日（12月と13月が29日）で算出しています。また28日周期の七曜循環は「1日目：日（和魂）→ 2：火（奇魂）→ 3：土（幸魂）→ 4：金（荒魂）→ 5：水（半魂）→ 6：木（隠魂）→ 7：月（直霊）」の順で巡ります。宿の配分は東方青龍1〜7宿、北方玄武8〜14宿、西方白虎15〜20宿、南方朱雀21〜27宿、真中方・鳳凰28〜32宿です。")}</p>
-          <p>${linkTerms("誕生時刻と六魂の対応は、七曜循環の巡りを太陽の一日に重ねた区分です（早朝5〜7時台＝和魂・半魂、午前8〜10時台＝奇魂、正午11〜13時台＝幸魂、午後14〜16時台＝荒魂、夕刻17〜19時台＝半魂・隠魂、夜20〜22時台＝隠魂、子の刻23〜0時台＝半魂・隠魂［23時台は翌日の曜日の気も重ねる］、深夜1〜4時台＝隠魂）。")}</p>
-          <p>${linkTerms("重なりスコアは複数の層に同じ魂が重なる度合いを視覚化するための本アプリ独自の目安です（生まれ曜日＋3点、誕生月＋3点［2魂の月＝各＋2点］、28日周期＋2点、出生時刻＋2点［境界2魂＝各＋1点］／対応宿の魂は含めず、3点以上＝強い・1〜2点＝現れる・0点＝薄い）。")}</p>
+          <p>${linkTerms("ルビウス暦は厳密にユリウス暦11月11日を元日とし、平年365日（13月のみ29日）・閏年366日（12月と13月が29日）で算出しています。また28日周期の七曜循環は「1日目：日（和魂）→ 2：火（奇魂）→ 3：土（幸魂）→ 4：金（荒魂）→ 5：水（半魂）→ 6：木（隠魂）→ 7：月（直霊）」の順で巡ります。宿の配分は東方青龍1〜7宿、北方玄武8〜14宿、西方白虎15〜21宿、南方朱雀22〜27宿、真中方・鳳凰28〜32宿です。")}</p>
+          <p>${linkTerms("出生時刻は陰陽や境界の傾向解説を中心に読み解き、夜間・境界の時間帯にのみ隠魂・半魂を重ねます（早朝5〜7時台＝境界・陽／半魂、午前8〜10時台・正午11〜13時台・午後14〜16時台＝陽の傾向解説のみ、夕刻17〜19時台＝境界／半魂・隠魂、夜20〜22時台＝陰／隠魂、子の刻23時〜23時59分＝境界・陰／隠魂［強作用］・半魂＋翌日の曜日の気、0時台＝境界・陰／半魂・隠魂、深夜1〜4時台＝陰／隠魂）。")}</p>
+          <p>${linkTerms("重なりスコアは複数の層に同じ魂が重なる度合いを視覚化するための本アプリ独自の目安です（生まれ曜日＋3点、誕生月＋3点［2魂の月＝各＋2点］、28日周期＋2点、出生時刻は夜間・境界のみ各＋1点［23時〜23時59分は隠魂＋2点・半魂＋1点］／対応宿の魂は含めず、3点以上＝強い・1〜2点＝現れる・0点＝薄い）。")}</p>
         </div>
       </section>
     </article>
@@ -10454,6 +10553,7 @@ function buildCompatHtml(c) {
             <dl>
               <dt>起点</dt><dd>${SOULS[c.p1.originSoulId].displayName}</dd>
               <dt>対応宿</dt><dd>${linkTerms(`${c.p1.shuku.num}・${c.p1.shuku.name}（${c.p1.shukuRegionParen}）`)}</dd>
+              <dt>ハイヤーセルフ</dt><dd>${esc(c.p1.shuku.higherSelves)}</dd>
               <dt>月の領域</dt><dd>${c.p1.monthRegion.name}</dd>
               <dt>主軸</dt><dd>${c.p1.monthInfo.soullabel}</dd>
               <dt>ルビウス暦</dt><dd>${c.p1.cal.lubius.month}月${c.p1.cal.lubius.day}日</dd>
@@ -10465,6 +10565,7 @@ function buildCompatHtml(c) {
             <dl>
               <dt>起点</dt><dd>${SOULS[c.p2.originSoulId].displayName}</dd>
               <dt>対応宿</dt><dd>${linkTerms(`${c.p2.shuku.num}・${c.p2.shuku.name}（${c.p2.shukuRegionParen}）`)}</dd>
+              <dt>ハイヤーセルフ</dt><dd>${esc(c.p2.shuku.higherSelves)}</dd>
               <dt>月の領域</dt><dd>${c.p2.monthRegion.name}</dd>
               <dt>主軸</dt><dd>${c.p2.monthInfo.soullabel}</dd>
               <dt>ルビウス暦</dt><dd>${c.p2.cal.lubius.month}月${c.p2.cal.lubius.day}日</dd>
@@ -10481,6 +10582,7 @@ function buildCompatHtml(c) {
         ${buildCompatShukuRingSvg(c)}
         <p class="small" style="font-family:var(--font-mincho);font-weight:700;text-align:center;margin-bottom:0.65rem">${esc(c.p1Short)} ${linkTerms(`${c.p1.shuku.num}・${c.p1.shuku.name}`)}（${linkTerms(c.p1.shukuRegion.name)}） ― ${linkTerms(c.relLabel)}（${c.dist}歩差） ― ${esc(c.p2Short)} ${linkTerms(`${c.p2.shuku.num}・${c.p2.shuku.name}`)}（${linkTerms(c.p2.shukuRegion.name)}）</p>
         <p>${esc(c.p1Short)}の${linkTerms(`${c.p1.shukuDisplayLabel}は${c.p1.shuku.num}・${c.p1.shuku.name}（${c.p1.shukuRegion.name}）`)}、${esc(c.p2Short)}の${linkTerms(`${c.p2.shukuDisplayLabel}は${c.p2.shuku.num}・${c.p2.shuku.name}（${c.p2.shukuRegion.name}）`)}です。${linkTerms("全32宿の円環で短い方を数えると、歩数差は")}<strong>${c.dist}歩</strong>${linkTerms(`になります。${c.rel.detail}${c.distBand && c.distBand.desc ? c.distBand.desc : ""}`)}</p>
+        ${c.longDistText ? `<p class="small">${linkTerms(c.longDistText)}</p>` : ""}
         ${(c.p1.cal.isMonth13 || c.p2.cal.isMonth13) ? `<p class="xs muted">※13月生まれの方の宿は「${linkTerms("13月の範囲方式")}」で算出しています。</p>` : ""}
 
         <h3 class="section-bar-head"><span>${linkTerms("対応宿の領域の関係")}</span><span class="head-metric">${linkTerms(c.regionRel.title)}</span></h3>
@@ -10968,21 +11070,68 @@ function renderHistoryList() {
 // 履歴バックアップ・移行（テキスト形式 エクスポート／インポート）
 // ================================================================
 
-const HISTORY_EXPORT_FORMAT = "ichirei-rokkon-history-v1";
+const HISTORY_EXPORT_FORMAT_V2 = 2;
 
-function buildHistoryExportPayload() {
-  const items = loadHistory();
+function packPersonTuple(p) {
+  const name = String(p.name || "").trim();
+  const year = Number(p.year);
+  const month = Number(p.month);
+  const day = Number(p.day);
+  const time = String(p.time || "").trim();
+  const shuku = p.customShuku != null && p.customShuku !== "" ? (parseCustomShuku(p.customShuku) || 0) : 0;
+  const tuple = [name, year, month, day, time, shuku];
+  while (tuple.length > 4 && (tuple[tuple.length - 1] === "" || tuple[tuple.length - 1] === 0)) {
+    tuple.pop();
+  }
+  return tuple;
+}
+
+function unpackPersonTuple(arr) {
+  if (!Array.isArray(arr) || arr.length < 4) return null;
+  const shuku = arr.length >= 6 && arr[5] ? parseCustomShuku(arr[5]) : null;
   return {
-    format: HISTORY_EXPORT_FORMAT,
-    appVersion: APP_VERSION_SHORT,
-    exportedAt: new Date().toISOString(),
-    count: items.length,
-    items
+    name: String(arr[0] ?? ""),
+    year: arr[1],
+    month: arr[2],
+    day: arr[3],
+    time: arr.length >= 5 ? String(arr[4] ?? "") : "",
+    customShuku: shuku
   };
 }
 
+function unpackV2HistoryItem(row) {
+  if (!Array.isArray(row) || row.length < 4) return null;
+  const kind = row[0];
+  const ms = Number(row[1]);
+  const savedAt = Number.isFinite(ms) ? new Date(ms).toISOString() : new Date().toISOString();
+  if (kind === 0) {
+    const p = unpackPersonTuple(row.slice(2));
+    if (!p) return null;
+    return { type: "personal", savedAt, input: p };
+  }
+  if (kind === 1) {
+    const p1 = unpackPersonTuple(row[2]);
+    const p2 = unpackPersonTuple(row[3]);
+    if (!p1 || !p2) return null;
+    return { type: "compatibility", savedAt, input: { p1, p2 } };
+  }
+  return null;
+}
+
+function buildHistoryExportPayload() {
+  const items = loadHistory();
+  const packed = items.map(item => {
+    const ms = new Date(item.savedAt).getTime() || Date.now();
+    if (item.type === "personal") {
+      return [0, ms, ...packPersonTuple(item.input)];
+    }
+    return [1, ms, packPersonTuple(item.input.p1), packPersonTuple(item.input.p2)];
+  });
+  return { v: HISTORY_EXPORT_FORMAT_V2, i: packed };
+}
+
 function buildHistoryExportText() {
-  return JSON.stringify(buildHistoryExportPayload(), null, 2);
+  return JSON.stringify(buildHistoryExportPayload());
 }
 
 function historyExportFilename() {
@@ -11020,7 +11169,7 @@ function exportHistoryToFile() {
   a.click();
   document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showBackupStatus(`${items.length}件の履歴をテキストファイル（${a.download}）として保存しました。`, false);
+  showBackupStatus(`${items.length}件の履歴（${text.length}文字）をテキストファイル（${a.download}）として保存しました。`, false);
 }
 
 function copyHistoryText() {
@@ -11039,23 +11188,25 @@ function copyHistoryText() {
       if (!ta) return false;
       ta.focus();
       ta.select();
+      ta.setSelectionRange(0, text.length);
       return document.execCommand("copy");
     } catch (e) {
       return false;
     }
   };
+  const okMsg = `${items.length}件の履歴テキスト（${text.length}文字）をコピーしました（下の入力欄にも表示しています）。`;
   if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
     navigator.clipboard.writeText(text).then(() => {
-      showBackupStatus(`${items.length}件の履歴テキストをコピーしました（下の入力欄にも表示しています）。`, false);
+      showBackupStatus(okMsg, false);
     }).catch(() => {
       if (fallbackCopy()) {
-        showBackupStatus(`${items.length}件の履歴テキストをコピーしました（下の入力欄にも表示しています）。`, false);
+        showBackupStatus(okMsg, false);
       } else {
         showBackupStatus("自動コピーができなかったため、下の入力欄に表示されたテキストを手動で全選択してコピーしてください。", true);
       }
     });
   } else if (fallbackCopy()) {
-    showBackupStatus(`${items.length}件の履歴テキストをコピーしました（下の入力欄にも表示しています）。`, false);
+    showBackupStatus(okMsg, false);
   } else {
     showBackupStatus("自動コピーができなかったため、下の入力欄に表示されたテキストを手動で全選択してコピーしてください。", true);
   }
@@ -11135,13 +11286,15 @@ function parseHistoryImportText(rawText) {
     return { ok: false, error: "テキストの形式を解釈できませんでした。書き出したバックアップファイル（またはJSONテキスト）をそのまま指定してください。" };
   }
   let rawItems = null;
-  if (Array.isArray(parsed)) {
+  if (parsed && typeof parsed === "object" && parsed.v === 2 && Array.isArray(parsed.i)) {
+    rawItems = parsed.i.map(unpackV2HistoryItem);
+  } else if (Array.isArray(parsed)) {
     rawItems = parsed;
   } else if (parsed && typeof parsed === "object" && Array.isArray(parsed.items)) {
     rawItems = parsed.items;
   }
   if (!rawItems) {
-    return { ok: false, error: "履歴データの一覧（items）が見つかりませんでした。正しいバックアップテキストか確認してください。" };
+    return { ok: false, error: "履歴データが見つかりませんでした。正しいバックアップテキストか確認してください。" };
   }
   const items = [];
   let invalidCount = 0;
