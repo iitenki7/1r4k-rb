@@ -235,6 +235,63 @@ button, a, input, select, summary {
   padding: 0 0.35rem;
 }
 
+/* Guide links bar (distinct gold-outlined cards above diagnosis tabs, title screen only) */
+.guide-links-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin: 0 0 0.7rem;
+}
+
+.guide-link-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  background: var(--beige);
+  color: var(--accent-deep);
+  border: 1px solid var(--gold-line);
+  border-radius: 10px;
+  padding: 0.52rem 0.72rem;
+  font-family: var(--font-gothic);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.guide-link-btn:hover {
+  background: var(--surface);
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+.guide-link-mark {
+  color: var(--accent);
+  font-size: 0.76rem;
+}
+
+.guide-link-arrow {
+  font-size: 1rem;
+  line-height: 1;
+  opacity: 0.75;
+  margin-left: 0.05rem;
+}
+
+.about-top-hint {
+  font-size: 0.78rem;
+  color: var(--dim);
+  margin: 0 0 0.75rem;
+  padding: 0.45rem 0.7rem;
+  background: var(--bg);
+  border-radius: 8px;
+  border: 1px dashed var(--gold-line);
+  text-align: center;
+  line-height: 1.55;
+}
+
 /* Sticky Tabs Bar */
 .tabs-bar {
   position: sticky;
@@ -733,21 +790,21 @@ input:focus, select:focus {
 }
 .print-fallback-link:hover { color: var(--purple); }
 
-/* Result view: hide hero/input form and title-only footer buttons for clean reading */
+/* Result view: hide hero/input form and title-only guide bar for clean reading */
 body.is-result-view .hero,
 body.is-result-view .intro-lead,
+body.is-result-view .guide-links-bar,
 body.is-result-view .tabs-bar,
 body.is-result-view .form-toolbar,
-body.is-result-view .form-card,
-body.is-result-view .footer-actions {
+body.is-result-view .form-card {
   display: none !important;
 }
 
-/* Subpage view (About / Glossary / History): dedicated screen, hide title/footer buttons */
+/* Subpage view (About / Glossary / History): dedicated screen, hide title/guide bar */
 body.is-subpage-view .hero,
 body.is-subpage-view .intro-lead,
+body.is-subpage-view .guide-links-bar,
 body.is-subpage-view .tabs-bar,
-body.is-subpage-view .footer-actions,
 body.is-subpage-view .footer-note {
   display: none !important;
 }
@@ -3062,6 +3119,10 @@ details.box[open] .embedded-personal {
   color: var(--purple);
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 /* Modal (Glossary Popup) */
 .modal-backdrop {
   position: fixed;
@@ -3538,7 +3599,7 @@ details.box[open] .embedded-personal {
     font-size: 10.5pt;
     line-height: 1.6;
   }
-  .tabs-bar, .form-card, .form-toolbar, .result-actions, .result-top-bar, .compat-jump-card, .app-footer,
+  .guide-links-bar, .tabs-bar, .form-card, .form-toolbar, .result-actions, .result-top-bar, .compat-jump-card, .app-footer,
   .modal-backdrop, .subpage, .no-print {
     display: none !important;
   }
@@ -3775,6 +3836,20 @@ details.box[open] .embedded-personal {
     この診断では、外側から巡ってくる波であるルビウス占星術と、内側の器である一霊六魂を重ね合わせ、生まれたときの魂の配置を丁寧に読み解いていきます。個人診断ではお一人の魂の設計図を、相性診断ではお二人の魂の重なりをご覧いただけます。
   </p>
 
+  <!-- ガイド・用語集（タイトル画面のみ・診断モード切替とは明確に区別したデザイン） -->
+  <nav class="guide-links-bar" aria-label="体系の解説と用語集">
+    <button type="button" class="guide-link-btn" id="btn-toggle-about">
+      <span class="guide-link-mark" aria-hidden="true">✦</span>
+      <span>この体系について</span>
+      <span class="guide-link-arrow" aria-hidden="true">›</span>
+    </button>
+    <button type="button" class="guide-link-btn" id="btn-open-glossary">
+      <span class="guide-link-mark" aria-hidden="true">✦</span>
+      <span>用語集</span>
+      <span class="guide-link-arrow" aria-hidden="true">›</span>
+    </button>
+  </nav>
+
   <!-- 主な選択肢（個人診断・相性診断の2つだけ） -->
   <nav class="tabs-bar" aria-label="診断モード">
     <div class="tabs" role="tablist">
@@ -3954,7 +4029,7 @@ details.box[open] .embedded-personal {
   <section id="subpage-glossary" class="subpage hidden" aria-label="用語集">
     <div class="subpage-head">
       <h2>用語集</h2>
-      <button type="button" class="btn-secondary" id="glossary-back">診断画面に戻る</button>
+      <button type="button" class="btn-secondary" id="glossary-back">← タイトルに戻る</button>
     </div>
     <input type="search" id="glossary-search" placeholder="用語を検索（例：対応宿、觜宿、日宿、13月、幸魂）" aria-label="用語を検索">
     <div class="glossary-controls">
@@ -3966,13 +4041,16 @@ details.box[open] .embedded-personal {
     </div>
     <div id="glossary-chips" class="glossary-chips"></div>
     <div id="glossary-list"></div>
+    <div style="margin-top:1.1rem;text-align:center">
+      <button type="button" class="btn-secondary" id="glossary-back-bottom">← タイトルに戻る</button>
+    </div>
   </section>
 
   <!-- 履歴サブページ -->
   <section id="subpage-history" class="subpage hidden" aria-label="診断履歴">
     <div class="subpage-head">
       <h2>診断履歴</h2>
-      <button type="button" class="btn-secondary" id="history-back">診断画面に戻る</button>
+      <button type="button" class="btn-secondary" id="history-back">← タイトルに戻る</button>
     </div>
     <div class="filter-pills">
       <button type="button" class="filter-pill active" data-hfilter="all">すべて</button>
@@ -3987,9 +4065,10 @@ details.box[open] .embedded-personal {
   <section id="subpage-about" class="subpage hidden" aria-label="この体系について">
     <div class="subpage-head">
       <h2>この体系について</h2>
-      <button type="button" class="btn-secondary" id="about-back">タイトルに戻る</button>
+      <button type="button" class="btn-secondary" id="about-back">← タイトルに戻る</button>
     </div>
     <div id="about-panel" class="about-panel">
+      <p class="about-top-hint">※点線の下線が付いた用語は、クリック（タップ）で用語集の説明が開きます。</p>
       <nav class="about-toc" aria-label="この体系についての目次">
         <button type="button" class="about-toc-btn" data-about-jump="about-c1">1. 全体像</button>
         <button type="button" class="about-toc-btn" data-about-jump="about-c2">2. 一霊六魂</button>
@@ -4004,7 +4083,7 @@ details.box[open] .embedded-personal {
       <!-- 第1章 -->
       <section class="about-chapter" id="about-c1">
         <h3 class="about-chapter-head">第1章｜体系の全体像：外側の波 × 内側の器</h3>
-        <p>この診断は、伝統的な27宿の「<button type="button" class="term-link" data-term-id="shukuyo">宿曜占星術</button>」に<button type="button" class="term-link" data-term-id="houou">真中方鳳凰</button>の5宿を加えた全32宿のオリジナル体系「<button type="button" class="term-link" data-term-id="rubius-astrology">ルビウス占星術</button>」と、日本古来の「<button type="button" class="term-link" data-term-id="ichirei-shikon">一霊四魂</button>」に<button type="button" class="term-link" data-term-id="onimitama">隠魂</button>・<button type="button" class="term-link" data-term-id="hanmitama">半魂</button>を加えた「<button type="button" class="term-link" data-term-id="ichirei-rokkon">一霊六魂</button>」を重ね合わせて読み解く体系です（なお「ルビウス」はラテン語の「赤」を意味するものではなく、宇宙の循環を表すオリジナル体系名として名付けられております）。</p>
+        <p>この診断は、伝統的な27宿の<span class="nowrap">「<button type="button" class="term-link" data-term-id="shukuyo">宿曜占星術</button>」</span>に<button type="button" class="term-link" data-term-id="houou">真中方鳳凰</button>の5宿を加えた全32宿のオリジナル体系<span class="nowrap">「<button type="button" class="term-link" data-term-id="rubius-astrology">ルビウス占星術</button>」</span>と、日本古来の<span class="nowrap">「<button type="button" class="term-link" data-term-id="ichirei-shikon">一霊四魂</button>」</span>に<button type="button" class="term-link" data-term-id="onimitama">隠魂</button>・<button type="button" class="term-link" data-term-id="hanmitama">半魂</button>を加えた<span class="nowrap">「<button type="button" class="term-link" data-term-id="ichirei-rokkon">一霊六魂</button>」</span>を重ね合わせて読み解く体系です（なお「ルビウス」はラテン語の「赤」を意味するものではなく、宇宙の循環を表すオリジナル体系名として名付けられております）。</p>
         <div class="about-layer-diagram" aria-label="二層構造の図解">
           <div class="about-layer-card outer">
             <span class="about-layer-kicker">天・外側｜運命の波</span>
@@ -4023,15 +4102,15 @@ details.box[open] .embedded-personal {
 
       <!-- 第2章 -->
       <section class="about-chapter" id="about-c2">
-        <h3 class="about-chapter-head">第2章｜一霊四魂・和魂の深掘り・確定版「一霊六魂」</h3>
-        <p>古神道・日本古来の精神観である「<button type="button" class="term-link" data-term-id="ichirei-shikon">一霊四魂</button>」では、<button type="button" class="term-link" data-term-id="naohi">直霊</button>（なおひ）という一つの根源的な霊を<button type="button" class="term-link" data-term-id="chushin">中心軸</button>に、荒魂・和魂・幸魂・奇魂の四つが偏りなく調和している状態が健やかとされております。なかでも<button type="button" class="term-link" data-term-id="nigimitama">和魂</button>（にぎみたま）は、古語の「<button type="button" class="term-link" data-term-id="nagu-nagi">和ぐ・凪</button>」に由来し、波立つ対立を鎮めて調和を保つ積極的な「静の力」です。</p>
+        <h3 class="about-chapter-head">第2章｜一霊四魂・和魂の深掘り・「一霊六魂」</h3>
+        <p>古神道・日本古来の精神観である<span class="nowrap">「<button type="button" class="term-link" data-term-id="ichirei-shikon">一霊四魂</button>」</span>では、<button type="button" class="term-link" data-term-id="naohi">直霊</button>（なおひ）という一つの根源的な霊を<button type="button" class="term-link" data-term-id="chushin">中心軸</button>に、荒魂・和魂・幸魂・奇魂の四つが偏りなく調和している状態が健やかとされております。なかでも<button type="button" class="term-link" data-term-id="nigimitama">和魂</button>（にぎみたま）は、古語の<span class="nowrap">「<button type="button" class="term-link" data-term-id="nagu-nagi">和ぐ・凪</button>」</span>に由来し、波立つ対立を鎮めて調和を保つ積極的な「静の力」です。</p>
         <div class="about-cards-2">
           <div class="about-mini-card"><strong>①「和ぐ・凪」の能動的な力</strong><br>単なるおとなしさではなく、異なるもの同士を結びつけて調和を保つ積極的なエネルギーです。</div>
           <div class="about-mini-card"><strong>② 幸魂・奇魂を生み出す母体</strong><br>心が穏やかで調和している（和魂）からこそ、愛や育み（幸魂）と知恵（奇魂）が健全に働きます。</div>
           <div class="about-mini-card"><strong>③ 荒魂との対比と神社例</strong><br>外へ打破する荒魂（動）に対し、内へ安定させる和魂（静）。伊勢神宮や熱田神宮など、本殿に和魂・別宮に荒魂を祀る例があります。</div>
-          <div class="about-mini-card"><strong>④「<button type="button" class="term-link" data-term-id="wakon-kansai">和魂漢才</button>（わこん）」との違い</strong><br>日本固有の精神を指す「和魂（わこん）」に対し、本体系は調和の魂の働きである「和魂（にぎみたま）」です。</div>
+          <div class="about-mini-card"><strong>④<span class="nowrap">「<button type="button" class="term-link" data-term-id="wakon-kansai">和魂漢才</button>（わこん）」</span>との違い</strong><br>日本固有の精神を指す「和魂（わこん）」に対し、本体系は調和の魂の働きである「和魂（にぎみたま）」です。</div>
         </div>
-        <p>本体系ではここに潜在・深層の<button type="button" class="term-link" data-term-id="onimitama">隠魂</button>（オニミタマ）と中間・転換の<button type="button" class="term-link" data-term-id="hanmitama">半魂</button>（ハンミタマ）を加え、直霊の象徴に宇宙の根源「<button type="button" class="term-link" data-term-id="an">アン</button>」（「ア」から始まり「ン」で終わる本源）を組み込んだ「<button type="button" class="term-link" data-term-id="ichirei-rokkon">一霊六魂</button>」として読み解きます。</p>
+        <p>本体系ではここに潜在・深層の<button type="button" class="term-link" data-term-id="onimitama">隠魂</button>（オニミタマ）と中間・転換の<button type="button" class="term-link" data-term-id="hanmitama">半魂</button>（ハンミタマ）を加え、直霊の象徴に宇宙の根源<span class="nowrap">「<button type="button" class="term-link" data-term-id="an">アン</button>」</span>（「ア」から始まり「ン」で終わる本源）を組み込んだ<span class="nowrap">「<button type="button" class="term-link" data-term-id="ichirei-rokkon">一霊六魂</button>」</span>として読み解きます。</p>
         <div class="about-table-wrap">
           <table class="about-table">
             <thead>
@@ -4102,10 +4181,10 @@ details.box[open] .embedded-personal {
       <section class="about-chapter" id="about-c4">
         <h3 class="about-chapter-head">第4章｜伝統27宿から「ルビウス占星術」全32宿へ</h3>
         <div class="about-cards-4">
-          <div class="about-mini-card"><strong>STEP 1｜古代インド</strong><br>月の周期（約27.3日）を基準とした「<button type="button" class="term-link" data-term-id="nakshatra">ナクシャトラ</button>」が仏教とともに中国へ伝来。</div>
-          <div class="about-mini-card"><strong>STEP 2｜中国・唐</strong><br>僧・不空（ふくう）が経典『宿曜経』として体系的に編纂。</div>
-          <div class="about-mini-card"><strong>STEP 3｜平安初期</strong><br>空海（弘法大師）が日本へ持ち帰り「宿曜道」へ発展（凌犯期間等も活用）。</div>
-          <div class="about-mini-card dark"><strong>STEP 4｜独自拡張</strong><br>四神27宿に<strong>真中方鳳凰5宿</strong>（還・定・満・完・円）を加えた全32宿。</div>
+          <div class="about-mini-card"><strong>① 古代インド</strong><br>月の周期（約27.3日）を基準とした<span class="nowrap">「<button type="button" class="term-link" data-term-id="nakshatra">ナクシャトラ</button>」</span>が仏教とともに中国へ伝来。</div>
+          <div class="about-mini-card"><strong>② 中国・唐</strong><br>僧・不空（ふくう）が経典『宿曜経』として体系的に編纂。</div>
+          <div class="about-mini-card"><strong>③ 平安初期</strong><br>空海（弘法大師）が日本へ持ち帰り「宿曜道」へ発展（凌犯期間等も活用）。</div>
+          <div class="about-mini-card dark"><strong>④ 独自拡張</strong><br>四神27宿に<strong>真中方鳳凰5宿</strong>（還・定・満・完・円）を加えた全32宿。</div>
         </div>
         <div class="about-svg-wrap">
           <svg class="about-svg-wide" viewBox="0 0 500 378" role="img" aria-label="全32宿の円環マップ" style="max-width:420px">
@@ -4135,7 +4214,7 @@ details.box[open] .embedded-personal {
             <line x1="250" y1="31" x2="250" y2="40" stroke="#6d479e" stroke-width="1.6"/>
           </svg>
         </div>
-        <p class="about-svg-cap">西洋占星術（太陽・12星座）に対し、宿曜は月の周期（約27.3日）基準。21.井宿は資料4＝南方朱雀／資料5＝西方白虎で記載差異あり（確定確認中）。</p>
+        <p class="about-svg-cap">西洋占星術（太陽・12星座）に対し、宿曜は月の周期（約27.3日）を基準としています。</p>
         <div class="about-houou-flow" aria-label="真中方鳳凰5宿の統合プロセス">
           <div class="about-flow-card h-node"><span class="about-flow-title"><button type="button" class="term-link" data-term-id="shuku-28">28・還宿</button></span><span class="about-flow-sub">原点回帰</span></div>
           <span class="about-flow-arrow" aria-hidden="true">→</span>
@@ -4148,13 +4227,13 @@ details.box[open] .embedded-personal {
           <div class="about-flow-card h-node"><span class="about-flow-title"><button type="button" class="term-link" data-term-id="shuku-32">32・円宿</button></span><span class="about-flow-sub">調和・循環</span></div>
         </div>
         <p class="about-houou-loop">↺ 円宿（32）の次は再び <button type="button" class="term-link" data-term-id="shuku-1">1・角宿</button>（新サイクルの始まり）へ巡ります</p>
-        <p class="xs"><strong>確定している運用ルール：</strong>①個人の<button type="button" class="term-link" data-term-id="umareyado">対応宿</button>は、誕生月の領域と巡る魂から算出例を選びます（確定している宿番号1〜32がある場合は入力欄から直接指定可能）。②13月（29日間）生まれは「<button type="button" class="term-link" data-term-id="month-13-rule">13月の範囲方式</button>」（1〜6日＝<button type="button" class="term-link" data-term-id="shuku-28">28・還宿</button>、7〜12日＝<button type="button" class="term-link" data-term-id="shuku-29">29・定宿</button>、13〜18日＝<button type="button" class="term-link" data-term-id="shuku-30">30・満宿</button>、19〜24日＝<button type="button" class="term-link" data-term-id="shuku-31">31・完宿</button>、25〜29日＝<button type="button" class="term-link" data-term-id="shuku-32">32・円宿</button>）。③閏年は12月も29日（年間366日）。④正式表記は「ルビウス暦」といたします。</p>
+        <p class="xs"><strong>確定している運用ルール：</strong>①個人の<button type="button" class="term-link" data-term-id="umareyado">対応宿</button>は、誕生月の領域と巡る魂から算出します（確定している宿番号1〜32がある場合は入力欄から直接指定可能）。②13月（29日間）生まれは<span class="nowrap">「<button type="button" class="term-link" data-term-id="month-13-rule">13月の範囲方式</button>」</span>（1〜6日＝<button type="button" class="term-link" data-term-id="shuku-28">28・還宿</button>、7〜12日＝<button type="button" class="term-link" data-term-id="shuku-29">29・定宿</button>、13〜18日＝<button type="button" class="term-link" data-term-id="shuku-30">30・満宿</button>、19〜24日＝<button type="button" class="term-link" data-term-id="shuku-31">31・完宿</button>、25〜29日＝<button type="button" class="term-link" data-term-id="shuku-32">32・円宿</button>）。③閏年は12月も29日（年間366日）。④正式表記は「ルビウス暦」といたします。</p>
 
         <details class="box">
           <summary>全32宿 統合マスター一覧表（気質 × 六魂割当 × 所属キャラ）を開く</summary>
           <div class="about-table-wrap">
             <table class="about-table" style="font-size:0.74rem">
-              <thead><tr><th>No／宿名</th><th>区分</th><th>気質（資料4）</th><th>割当魂（資料5）</th><th>所属キャラ</th></tr></thead>
+              <thead><tr><th>No／宿名</th><th>区分</th><th>気質</th><th>割当魂</th><th>所属キャラ</th></tr></thead>
               <tbody>
                 <tr><td><button type="button" class="term-link" data-term-id="shuku-1">1・角宿</button><br><span class="xs muted">かくしゅく</span></td><td>青龍</td><td>純粋で愛嬌があり、周りを明るくする人気者タイプ</td><td>荒魂（純粋な突破・開拓）</td><td>サビト、アトン</td></tr>
                 <tr><td><button type="button" class="term-link" data-term-id="shuku-2">2・亢宿</button><br><span class="xs muted">こうしゅく</span></td><td>青龍</td><td>強い信念と高い理想を持つ正義感の強いリーダータイプ</td><td>荒魂（揺るがない意志・推進）</td><td>アレン、レオン</td></tr>
@@ -4241,7 +4320,7 @@ details.box[open] .embedded-personal {
       <!-- 第6章 -->
       <section class="about-chapter" id="about-c6">
         <h3 class="about-chapter-head">第6章｜相性ルール：32宿の「距離」と「次元」</h3>
-        <p>相性診断では、お二人の<button type="button" class="term-link" data-term-id="umareyado">対応宿</button>の円環上の<strong>距離（<button type="button" class="term-link" data-term-id="hosu">歩数差</button>：短い方0〜16歩）</strong>と、<strong>次元（四神の外周27宿か、中心の鳳凰5宿か）</strong>の2軸に加えて、七曜循環上で互いの魂が渡り合う「<button type="button" class="term-link" data-term-id="soul-relay">魂のリレー</button>」から読み解きます。</p>
+        <p>相性診断では、お二人の<button type="button" class="term-link" data-term-id="umareyado">対応宿</button>の円環上の<strong>距離（<button type="button" class="term-link" data-term-id="hosu">歩数差</button>：短い方0〜16歩）</strong>と、<strong>次元（四神の外周27宿か、中心の鳳凰5宿か）</strong>の2軸に加えて、七曜循環上で互いの魂が渡り合う<span class="nowrap">「<button type="button" class="term-link" data-term-id="soul-relay">魂のリレー</button>」</span>から読み解きます。</p>
         <div class="about-table-wrap">
           <table class="about-table">
             <thead><tr><th>分類（読み）</th><th>短い方（0〜16歩）</th><th>片方向目安（参考）</th><th>関係性の特徴</th></tr></thead>
@@ -4345,7 +4424,7 @@ details.box[open] .embedded-personal {
       <!-- 第8章 -->
       <section class="about-chapter" id="about-c8" style="margin-bottom:0">
         <h3 class="about-chapter-head">第8章｜世界観・キャラクター体系「リラ」全48粒子</h3>
-        <p class="about-subhead" style="margin-top:0.2rem">初期5キャラクターの一霊四魂力学（資料2）</p>
+        <p class="about-subhead" style="margin-top:0.2rem">初期5キャラクターの一霊四魂力学</p>
         <div class="about-svg-wrap">
           <svg class="about-svg-wide" viewBox="0 0 540 288" role="img" aria-label="初期5キャラクターの一霊四魂力学図" style="max-width:480px">
             <rect x="18" y="14" width="214" height="86" rx="10" fill="#fdf1f0" stroke="#b83a2a" stroke-width="2"/>
@@ -4379,7 +4458,7 @@ details.box[open] .embedded-personal {
         </div>
         <p class="about-svg-cap">ポーシャが「和ぐ力」を失うと、荒魂は暴走・対立し、奇魂は孤立し、幸魂は無力化します。新設の隠魂（アイン）・半魂（ロザリー）を含め六魂が五神すべてへ均等配置されています。</p>
 
-        <p class="about-subhead">原初の宇宙「<button type="button" class="term-link" data-term-id="lyra-48">リラ</button>」全48粒子の4世代系譜</p>
+        <p class="about-subhead">原初の宇宙<span class="nowrap">「<button type="button" class="term-link" data-term-id="lyra-48">リラ</button>」</span>全48粒子の4世代系譜</p>
         <div class="about-cards-4">
           <div class="about-mini-card dark"><strong>第1世代｜<button type="button" class="term-link" data-term-id="obsidian-five">漆黒の5人</button></strong><br>No.1〜5（<button type="button" class="term-link" data-term-id="master-souls">マスターソウル</button>）：アイフェイオン(11)・イアン(5)・ハインリッヒ(5)・サヤカ(23)・サイファ(5)</div>
           <div class="about-mini-card warm"><strong>第2世代｜光</strong><br>No.6（マスターソウル）：<strong>ポーシャ</strong>（32.円）。漆黒5人から生まれた統合宿、23人の母。</div>
@@ -4488,23 +4567,14 @@ details.box[open] .embedded-personal {
           </div>
         </div>
       </section>
-
-      <div class="about-note" style="margin-top:0.85rem">
-        <p style="margin-bottom:0">※診断履歴は、このブラウザ内だけに保存されます。端末やブラウザを変えられますと、履歴は引き継がれませんのでご了承ください。</p>
-      </div>
     </div>
     <div style="margin-top:1.1rem;text-align:center">
-      <button type="button" class="btn-secondary" id="about-back-bottom">タイトルに戻る</button>
+      <button type="button" class="btn-secondary" id="about-back-bottom">← タイトルに戻る</button>
     </div>
   </section>
 
-  <!-- フッター（タイトル画面のみ横並びの「この体系について」「用語集」＋版表示） -->
+  <!-- フッター（案内文・バージョン表記） -->
   <footer class="app-footer">
-    <div class="footer-actions">
-      <button type="button" class="footer-action-btn" id="btn-toggle-about">この体系について</button>
-      <button type="button" class="footer-action-btn" id="btn-open-glossary">用語集</button>
-    </div>
-
     <p class="footer-note">診断結果の画面で点線の下線が付いた用語をタップしていただくと、その用語の説明がポップアップで開きます。</p>
     <p class="version-stamp" id="version-stamp"></p>
   </footer>
@@ -4533,8 +4603,8 @@ const IMAGES_B64 = {"hero_five_gods": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ
 // 一霊六魂 × ルビウス占星術 マスタデータ
 // ================================================================
 
-const APP_VERSION_SHORT = "v01.31";
-const APP_VERSION = "v01.31（2026年12月28日更新・単一HTMLオフライン版・対応宿＆領域表記の統一）";
+const APP_VERSION_SHORT = "v01.32";
+const APP_VERSION = "v01.32 (2026年12月28日 12:32更新)";
 
 const SOULS = {
   naohi: {
@@ -4909,7 +4979,7 @@ const MONTH_SHUKU_CANDIDATES = {
   6:  [22, 23],    // 朱雀・隠魂／半魂
   7:  [15, 18],    // 白虎・幸魂（7/5=15婁、7/23=18畢）
   8:  [16],        // 白虎・荒魂（8/17=16胃）
-  9:  [19, 20],    // 白虎・奇魂／半魂（9/8=19觜）※21井宿は資料4に従い南方朱雀区分を維持
+  9:  [19, 20],    // 白虎・奇魂／半魂（9/8=19觜）※21井宿は南方朱雀区分を維持
   10: [14, 8],     // 玄武・奇魂（10/26=8斗）
   11: [9, 10],     // 玄武・隠魂
   12: [13, 11],    // 玄武・和魂／半魂
@@ -5075,11 +5145,11 @@ const GLOSSARY = [
   { id: "gregorian-cal", cat: "暦・宿・方位", term: "グレゴリオ暦", reading: "ぐれごりおれき", body: "私たちが普段使っている西暦（太陽暦）です。本アプリの入力画面ではグレゴリオ暦でご入力いただき、内部でユリウス通日（JDN）を経由してユリウス暦へ厳密に変換したうえでルビウス暦を算出しています。1900〜2099年ではユリウス暦より13日進んでいます。", related: ["julian-cal", "julian-day", "rubius-calendar"] },
   { id: "julian-cal", cat: "暦・宿・方位", term: "ユリウス暦", reading: "ゆりうすれき", body: "ルビウス暦の元日（11月11日）および紀元元年（アレン誕生の年・ユリウス暦11月3日誕生）を定める基準となる暦です。1900〜2099年ではグレゴリオ暦と13日の差があり、本アプリではユリウス通日（JDN）経由でズレなく厳密に変換しています。", related: ["rubius-calendar", "gregorian-cal", "julian-day"] },
   { id: "julian-day", cat: "暦・宿・方位", term: "ユリウス通日", reading: "ゆりうすつうじつ（JDN）", body: "紀元前4713年1月1日正午から数えた連続日数（Julian Day Number）です。グレゴリオ暦とユリウス暦の換算時に、閏年のルール差による1日のズレも一切起こさない厳密な中間基準として用います。", related: ["julian-cal", "gregorian-cal", "rubius-calendar"] },
-  { id: "umareyado", cat: "暦・宿・方位", term: "対応宿", reading: "たいおうしゅく", body: "個人の生まれた日に割り当てられる宿（全32宿）です。1〜12月生まれは誕生月の四神領域と巡る魂から算出例を選びます（13月生まれは範囲方式で真中方・鳳凰の5宿に割り当てます）。すでに確定している個人の宿番号（1〜32）がある場合は、入力フォーム下部の折りたたみ欄から「確定宿」として直接指定できます。", related: ["kakuteishuku", "hishuku", "month-13-rule", "shijin"] },
+  { id: "umareyado", cat: "暦・宿・方位", term: "対応宿", reading: "たいおうしゅく", body: "個人の生まれた日に割り当てられる宿（全32宿）です。1〜12月生まれは誕生月の四神領域と巡る魂から算出します（13月生まれは範囲方式で真中方・鳳凰の5宿に割り当てます）。すでに確定している個人の宿番号（1〜32）がある場合は、入力フォーム下部の折りたたみ欄から「確定宿」として直接指定できます。", related: ["kakuteishuku", "hishuku", "month-13-rule", "shijin"] },
   { id: "kakuteishuku", cat: "暦・宿・方位", term: "確定宿", reading: "かくていしゅく", body: "すでに確定している個人の宿番号（1〜32宿）を、入力画面の折りたたみ欄「すでに確定している個人の宿番号がある場合はこちら」から手動で指定した宿です。指定すると、誕生月から自動選択される算出例に代えて、この確定宿で個人診断の解説・動物イラスト・相性診断の歩数差計算を行います。", related: ["umareyado", "hosu", "yado"] },
   { id: "hishuku", cat: "暦・宿・方位", term: "日宿", reading: "にっしゅく／ひしゅく", body: "その日一日を巡る宿（今日の宿）のことです。ルビウス暦の元日（1月1日）を1・角宿として毎日1宿進めます。平年（365日）は11巡＋13宿、閏年（366日）は11巡＋14宿を巡ります（13月は範囲方式で真中方・鳳凰の5宿に割り当てます）。", related: ["umareyado", "month-13-rule", "rubius-calendar"] },
   { id: "month-13-rule", cat: "暦・宿・方位", term: "13月の範囲方式", reading: "じゅうさんがつのはんいほうしき", body: "調律月であるルビウス暦13月（29日）を、真中方・鳳凰の5宿へ範囲分けする確定規則です。1〜6日＝28・還宿、7〜12日＝29・定宿、13〜18日＝30・満宿、19〜24日＝31・完宿、25〜29日＝32・円宿に割り当てます。個人診断・相性診断・日宿のいずれにも共通適用されます。", related: ["umareyado", "hishuku", "houou", "gen-tei-man-kan-en"] },
-  { id: "yado", cat: "暦・宿・方位", term: "宿", reading: "しゅく／やど", body: "ルビウス占星術の円環を成す全32の星宿です。伝統的な四神27宿（1角〜27軫）に、真中方・鳳凰の5宿（28還・29定・30満・31完・32円）を加えた構成は本体系独自の拡張です。なお21・井宿の所属区分は、資料4＝南方朱雀／資料5＝西方白虎で記載差異があり、本アプリでは資料4（南方朱雀）を暫定採用しています。", related: ["shijin", "houou", "umareyado", "nakshatra"] },
+  { id: "yado", cat: "暦・宿・方位", term: "宿", reading: "しゅく／やど", body: "ルビウス占星術の円環を成す全32の星宿です。伝統的な四神27宿（1角〜27軫）に、真中方・鳳凰の5宿（28還・29定・30満・31完・32円）を加えた構成は本体系独自の拡張です。", related: ["shijin", "houou", "umareyado", "nakshatra"] },
   { id: "shijin", cat: "暦・宿・方位", term: "四神・五神", reading: "しじん・ごしん", body: "東方・青龍（春・1〜3月・1〜7宿）、南方・朱雀（夏・4〜6月・21〜27宿）、西方・白虎（秋・7〜9月・15〜20宿）、北方・玄武（冬・10〜12月・8〜14宿）の四神に、中心の真中方・鳳凰（調律・13月・28〜32宿）を加えた五つの象徴です。四季の波と調律の円環を司ります。", related: ["seiryu", "suzaku", "byakko", "genbu", "houou"] },
   { id: "seiryu", cat: "暦・宿・方位", term: "青龍", reading: "せいりゅう（東方）", body: "春・1〜3月（1月：荒魂／2月：幸魂／3月：半魂・奇魂）および1〜7宿（角・亢・氐・房・心・尾・箕）を司る東方の象徴です。始動と発芽の領域を表し、まだ形にならない可能性を切り拓く力を宿します。個別割当：1角・2亢・6尾＝荒魂、3氐＝半魂、4房＝幸魂、5心＝隠魂、7箕＝奇魂。", related: ["shijin"] },
   { id: "suzaku", cat: "暦・宿・方位", term: "朱雀", reading: "すざく（南方）", body: "夏・4〜6月（4月：和魂／5月：幸魂／6月：隠魂・半魂）および21〜27宿（井・鬼・柳・星・張・翼・軫）を司る南方の象徴です。拡大と共鳴の領域を表し、光と温もりを周囲へ広げて場を結ぶ力を宿します。個別割当：21井＝奇魂、22鬼＝隠魂、23柳＝半魂、24星＝幸魂、25張・26翼・27軫＝和魂。", related: ["shijin"] },
@@ -5376,7 +5446,7 @@ function gregToLubius(gy, gm, gd) {
 
   const isMonth13 = lm === 13;
 
-  // 日宿（その日を巡る宿：資料4どおり1日1宿進める、13月は範囲方式）
+  // 日宿（その日を巡る宿：1日1宿進める、13月は範囲方式）
   const dailyShukuNum = isMonth13 ? shukuFromMonth13Day(ld) : (((doy - 1) % 32) + 1);
   const dailyShuku = SHUKU_LIST[dailyShukuNum - 1];
 
@@ -6992,10 +7062,6 @@ class PdfDocBuilder {
       const rh = Math.max(76, 36 + bodyLines.length * 31 + 18);
       return { cs, bodyLines, rh };
     });
-    const totalH = metrics.reduce((s, m) => s + m.rh + 12, 0);
-    if (totalH <= (this.maxContentY - 120)) {
-      this.ensureSpace(totalH + 10);
-    }
 
     for (const m of metrics) {
       this.ensureSpace(m.rh + 12);
@@ -8205,16 +8271,12 @@ class PdfDocBuilder {
     const measured = items.map(it => {
       this.ctx.font = `400 20px ${PDF_FONT_GOTHIC}`;
       const lines = wrapJapaneseLines(this.ctx, it.text, textW);
-      const rh = Math.max(84, lines.length * 32 + 28);
+      const rh = Math.max(70, lines.length * 29 + 20);
       return { it, lines, rh };
     });
-    const totalH = measured.reduce((s, m) => s + m.rh + 12, 0);
-    if (totalH <= (this.maxContentY - 120)) {
-      this.ensureSpace(totalH + 8);
-    }
 
     for (const m of measured) {
-      this.ensureSpace(m.rh + 12);
+      this.ensureSpace(m.rh + 8);
       const ctx = this.ctx;
       const lx = this.leftX;
       ctx.save();
@@ -8227,7 +8289,7 @@ class PdfDocBuilder {
 
       // 左ピル（2行・全STEP同一幅）
       const px = lx + 14;
-      const py = this.y + 14;
+      const py = this.y + Math.max(7, Math.round((m.rh - pillH) / 2));
       roundRectPath(ctx, px, py, pillW, pillH, 14);
       ctx.fillStyle = "#efe9f7";
       ctx.fill();
@@ -8245,12 +8307,12 @@ class PdfDocBuilder {
       ctx.font = `400 20px ${PDF_FONT_GOTHIC}`;
       ctx.fillStyle = "#2c2740";
       m.lines.forEach((ln, li) => {
-        ctx.fillText(ln, lx + pillColW + 18, this.y + 38 + li * 32);
+        ctx.fillText(ln, lx + pillColW + 18, this.y + 32 + li * 29);
       });
       ctx.restore();
-      this.y += m.rh + 12;
+      this.y += m.rh + 8;
     }
-    this.y += 12;
+    this.y += 8;
   }
 
   measureBoxHeight(title, bodyText, fontSize, lineH) {
@@ -8342,13 +8404,13 @@ class PdfDocBuilder {
   addRichBullets(items, dotColor) {
     const iw = this.innerW;
     const textW = iw - 36;
-    const lh = 35;
+    const lh = 31;
     for (const it of items) {
       this.ctx.font = `700 21px ${PDF_FONT_GOTHIC}`;
       const labelLines = wrapJapaneseLines(this.ctx, it.label, textW);
       this.ctx.font = `400 21px ${PDF_FONT_GOTHIC}`;
       const textLines = wrapJapaneseLines(this.ctx, it.text, textW);
-      const needH = labelLines.length * lh + 5 + textLines.length * lh + 16;
+      const needH = labelLines.length * lh + 3 + textLines.length * lh + 10;
       this.ensureSpace(needH);
 
       const ctx = this.ctx;
@@ -8358,25 +8420,25 @@ class PdfDocBuilder {
       ctx.textBaseline = "alphabetic";
       ctx.fillStyle = dotColor || "#b83a2a";
       ctx.beginPath();
-      ctx.arc(lx + 10, this.y + 17, 6, 0, Math.PI * 2);
+      ctx.arc(lx + 10, this.y + 15, 6, 0, Math.PI * 2);
       ctx.fill();
 
       ctx.fillStyle = "#2c2740";
       ctx.font = `700 21px ${PDF_FONT_GOTHIC}`;
       for (const ln of labelLines) {
-        ctx.fillText(ln, lx + 30, this.y + 24);
+        ctx.fillText(ln, lx + 30, this.y + 22);
         this.y += lh;
       }
-      this.y += 5;
+      this.y += 3;
       ctx.font = `400 21px ${PDF_FONT_GOTHIC}`;
       for (const ln of textLines) {
-        ctx.fillText(ln, lx + 30, this.y + 24);
+        ctx.fillText(ln, lx + 30, this.y + 22);
         this.y += lh;
       }
       ctx.restore();
-      this.y += 16;
+      this.y += 10;
     }
-    this.y += 8;
+    this.y += 4;
   }
 
   // HTML の .relay-legend（魂のリレー凡例）を PDF 化
@@ -8429,7 +8491,7 @@ class PdfDocBuilder {
     const rows = [];
     for (let i = 0; i < chain.length; i += perRow) rows.push(chain.slice(i, i + perRow));
 
-    // 各チップの実テキスト幅を計測して余白を最小化
+    // 全チップの実テキスト幅を計測し、一番広いボックスの幅へ全ボックスを統一
     const measureChipW = (node) => {
       this.ctx.font = `900 ${soulFsz}px ${PDF_FONT_MINCHO}`;
       const soulW = this.ctx.measureText(`${node.weekday} ${node.soul.name}`).width;
@@ -8439,18 +8501,23 @@ class PdfDocBuilder {
       return Math.ceil(Math.max(soulW, maxRoleW) + padX);
     };
 
+    const maxChipW = Math.max(...chain.map(measureChipW));
+    const maxUniformW = Math.min(...rows.map((row, rIdx) => {
+      const hasLead = rIdx > 0;
+      const isLastRow = rIdx === rows.length - 1;
+      const arrowCount = isLastRow ? Math.max(0, row.length - 1) : row.length;
+      const chromeW = (hasLead ? leadW : 0) + arrowCount * arrowW;
+      return Math.floor((this.innerW - chromeW) / row.length);
+    }));
+    const uniformW = Math.min(maxChipW, maxUniformW);
+
     const rowData = rows.map((row, rIdx) => {
       const hasLead = rIdx > 0;
       const isLastRow = rIdx === rows.length - 1;
       const arrowCount = isLastRow ? Math.max(0, row.length - 1) : row.length;
-      const rawWidths = row.map(measureChipW);
       const chromeW = (hasLead ? leadW : 0) + arrowCount * arrowW;
-      const sumChips = rawWidths.reduce((s, w) => s + w, 0);
-      const scale = (chromeW + sumChips > this.innerW && sumChips > 0)
-        ? (this.innerW - chromeW) / sumChips
-        : 1;
-      const widths = rawWidths.map(w => Math.floor(w * scale));
-      const totalW = chromeW + widths.reduce((s, w) => s + w, 0);
+      const widths = row.map(() => uniformW);
+      const totalW = chromeW + widths.length * uniformW;
       return { row, hasLead, isLastRow, widths, totalW };
     });
 
@@ -8675,8 +8742,8 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
 
   // STEP 1（囲い枠）
   if (!isAppendix) pdf.newPage();
-  pdf.beginStepFrame(500);
-  pdf.addStepBanner(d.step1Badge, "魂の中心軸・人生のテーマ", 300);
+  pdf.beginStepFrame(260);
+  pdf.addStepBanner(d.step1Badge, "魂の中心軸・人生のテーマ", 140);
   pdf.addParagraph(
     `まずは、生まれた日がルビウス暦ではどの位置に当たるかをご覧ください。月の領域・28日循環・${d.shukuDisplayLabel}を併せて確認します。`,
     { size: 22, lh: 37, after: 16 }
@@ -8691,23 +8758,23 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
     `${d.cal.lubius.month}月${d.cal.lubius.day}日`,
     `年内${d.cal.lubius.doy}日目・${d.shuku.num}・${d.shuku.name}${d.shukuInlineParen}`
   );
-  pdf.ensureSpace(480);
+  pdf.ensureSpace(160);
   pdf.addParagraph("算出の過程を4つの手順でご説明します。", { size: 20, lh: 32, after: 10 });
   pdf.addCalcSteps(d.calcSteps);
 
   const basicRows = d.basicDataRows.map(r => [r.label, r.val, r.nature]);
-  pdf.addBarHeading("基本データ一覧", 560);
+  pdf.addBarHeading("基本データ一覧", 540);
   pdf.addTable(["項目", "算出結果", "対応するエネルギー・性質"], basicRows, [168, 290, 610]);
   pdf.addParagraph(
     `グレゴリオ暦${d.cal.greg.year}年${d.cal.greg.month}月${d.cal.greg.day}日＝ユリウス暦${d.cal.julian.year}年${d.cal.julian.month}月${d.cal.julian.day}日（ユリウス通日 ${d.cal.jdn}）。ルビウス暦の元日はユリウス暦11月11日です。`,
     { size: 17, lh: 28, color: "#6f6a7d", after: 18 }
   );
 
-  pdf.addBarHeading("対応宿", 440);
+  pdf.addBarHeading("対応宿", 220);
   pdf.addParagraph(
     d.isCustomShuku
       ? `${d.plainName}の対応宿（確定宿）は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。${d.shukuRegion.regionTheme}`
-      : `月の領域から求められる${d.plainName}の対応宿（月の領域から算出）は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。${d.shukuRegion.regionTheme}`,
+      : `${d.plainName}の対応宿（月の領域から算出）は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。${d.shukuRegion.regionTheme}`,
     { size: 22, lh: 36, after: 12 }
   );
   pdf.addCompassDiagram(d.shukuRegion.id, d.monthRegion.id);
@@ -8731,9 +8798,9 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
   );
   pdf.endStepFrame();
 
-  // STEP 2（囲い枠・拡大円環図とセット）
-  pdf.beginStepFrame(1120);
-  pdf.addStepBanner("STEP 2｜六魂のエネルギー出力診断", "生まれ持った才能と、その活かし方", 950);
+  // STEP 2（囲い枠・必要最小限の改ページ）
+  pdf.beginStepFrame(260);
+  pdf.addStepBanner("STEP 2｜六魂のエネルギー出力診断", "生まれ持った才能と、その活かし方", 140);
   pdf.addParagraph(
     d.timeReading
       ? "起点（中心軸）、主軸の器、副軸、対応宿、そして出生時刻（時間帯）の順に、魂の働きをカードでご覧ください。全体から個別へ読み進めていただけます。"
@@ -8756,9 +8823,9 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
   pdf.endStepFrame();
 
   // STEP 3（囲い枠）
-  pdf.beginStepFrame(480);
-  pdf.addStepBanner(d.step3Badge, d.hasSachi ? "内側に秘めた力と、再生の才能" : "内側に秘めた力と、時間帯の働き", 300);
-  pdf.addBarHeading("六魂のバランス（重なりスコア）", 220);
+  pdf.beginStepFrame(260);
+  pdf.addStepBanner(d.step3Badge, d.hasSachi ? "内側に秘めた力と、再生の才能" : "内側に秘めた力と、時間帯の働き", 140);
+  pdf.addBarHeading("六魂のバランス（重なりスコア）", 180);
   pdf.addParagraph("生まれ曜日（＋3点）・誕生月（＋3点／2魂の月は各＋2点）・28日周期（＋2点）・出生時刻（＋2点／境界2魂は各＋1点）の重なりを点数化した目安です。対応宿の魂は点数に含めません。", { size: 19, lh: 31, color: "#5d576b", after: 12 });
   pdf.addBalanceBars(d.sortedSoulEntries);
 
@@ -8766,12 +8833,12 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
   pdf.addBarHeading("隠魂・半魂と周数・時間帯の働き", hidEstH + 20);
   pdf.addBox("", d.hiddenAnalysisText, "#f1edf8", "#4a3a6b", "#4a3a6b", "#2c2740", { fontSize: 21, lineH: 35, padTop: 22, padBot: 18 });
 
-  pdf.addBarHeading("陽と陰の読み", 300);
+  pdf.addBarHeading("陽と陰の読み", 220);
   pdf.addParagraph("強く表れている魂（3点以上）が陽として活きる面と、偏り（陰）として表れやすい揺らぎをご確認ください。陰の読みは欠点の指摘ではなく、調律の手がかりとして受け取っていただければと思います。", { size: 20, lh: 33, after: 14 });
   pdf.addYangYinCards(d.yangLines, d.yinLines);
 
   if (d.hasSachi) {
-    pdf.addBarHeading("土の循環 ― 手放し、還し、芽吹く", 260);
+    pdf.addBarHeading("土の循環 ― 手放し、還し、芽吹く", 220);
     pdf.addParagraph("幸魂（土）は、物事を育てるだけでなく、役目を終えたものを土へ還して次の養分とする、二重の循環を担う魂です。育てることと還すことの両方が回ってこそ、再生の力が働きます。", { size: 20, lh: 33, after: 14 });
     pdf.addSoilCards();
     pdf.addParagraph(`${d.soilComment}これまでの経験を次の成長につなげることが、再生のテーマです。周囲を満たすだけでなくご自身も満たし、抱え込みすぎないことを意識していただくと、循環が整いやすくなります。`, { size: 22, lh: 36, after: 18 });
@@ -8790,17 +8857,17 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
   pdf.endStepFrame();
 
   // STEP 4（囲い枠）
-  pdf.beginStepFrame(480);
-  pdf.addStepBanner("STEP 4｜波と器の調律", "今の人生の流れと、これからの方向性", 320);
+  pdf.beginStepFrame(260);
+  pdf.addStepBanner("STEP 4｜波と器の調律", "今の人生の流れと、これからの方向性", 140);
   pdf.addParagraph("「波」は今巡っている外側のエネルギー、「器」はそのエネルギーを受け取るご自身として捉えることができます。", { size: 20, lh: 33, after: 14 });
   pdf.addBox("現在の時期への調律ポイント（今の波）", `${d.waveAdvice.p1}\n${d.waveAdvice.p2}\n${d.waveAdvice.p3}`, "#241847", "#c9a227", "#f2ecdd", "#eae2d0");
 
-  pdf.addBarHeading("強みとバランスを保つコツ", 260);
+  pdf.addBarHeading("強みとバランスを保つコツ", 220);
   const balRows = d.balanceTableRows.map(r => [r.aspect, r.tendency, r.tip]);
   pdf.addTable(["側面", "現れやすい傾向", "整えるコツ（調律）"], balRows, [200, 434, 434]);
 
-  pdf.addBarHeading("日常での整え方", 240);
-  pdf.addParagraph("配置を日常へ落とし込むための、具体的な整え方をご紹介いたします。すべてを一度に行う必要はございませんので、取り入れやすいものからお試しください。", { size: 20, lh: 33, after: 12 });
+  pdf.addBarHeading("日常での整え方", 180);
+  pdf.addParagraph("配置を日常へ落とし込むための、具体的な整え方をご紹介いたします。すべてを一度に行う必要はございませんので、取り入れやすいものからお試しください。", { size: 20, lh: 30, after: 8 });
   pdf.addRichBullets(d.dailyTuningItems, "#b83a2a");
 
   const summaryItems = [
@@ -8809,8 +8876,7 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
     { step: "STEP 3", cap: "再生", text: `強く表れる魂は${strongNames}であり、${d.cal.weekNum}周目の気配${d.hasSachi ? "・土（幸魂）の二重サイクル" : ""}${d.timeReading ? `・「${d.timeReading.bandShort}（${d.timeReading.polarity}）」` : ""}が内側の奥行きを添えています。` },
     { step: "STEP 4", cap: "今の波", text: `今はルビウス暦${d.today.lubius.month}月${d.today.lubius.day}日（${d.todayMonthInfo.soullabel}の月・${d.today.weekNum}周目${d.today.dayInWeek}日目＝${d.today.cycleSlot.weekday}・${SOULS[d.today.cycleSlot.soulId].name}）を巡っています。巡ってきた波に合わせて、日常のリズムを調律していきましょう。` }
   ];
-  const fullSummaryH = pdf.measureSummaryStepCards(summaryItems);
-  pdf.addBarHeading("今回のリーディングをまとめると", fullSummaryH + 16);
+  pdf.addBarHeading("今回のリーディングをまとめると", 150);
   pdf.addSummaryStepCards(summaryItems);
 
   pdf.addMessageBox("魂からのメッセージ", d.messageBody, d.catchphrase);
@@ -8919,9 +8985,9 @@ async function generateCompatPdfBlob(c) {
 
   // STEP 1（囲い枠・比較連動一覧表）
   pdf.newPage();
-  pdf.beginStepFrame(540);
-  pdf.addStepBanner("STEP 1｜お二人の器", "配置を並べる", 360);
-  pdf.addBarHeading("比較・連動一覧", 300);
+  pdf.beginStepFrame(260);
+  pdf.addStepBanner("STEP 1｜お二人の器", "配置を並べる", 140);
+  pdf.addBarHeading("比較・連動一覧", 220);
   pdf.addParagraph("お二人の曜日・ルビウス暦の月・対応宿・28日循環・出生時刻と、その響き合いを並べてご覧ください。", { size: 21, lh: 35, after: 12 });
   const cmpRows = c.comparisonRows.map(r => [r.label, r.p1Val, r.p2Val, r.resonance]);
   pdf.addTable(["項目", c.p1Short, c.p2Short, "響き合い・補完関係"], cmpRows, [135, 280, 280, 373], -1);
@@ -8929,9 +8995,9 @@ async function generateCompatPdfBlob(c) {
   pdf.endStepFrame();
 
   // STEP 2（囲い枠・歩数差バッジ強調・図解2種・13月範囲方式注記）
-  pdf.beginStepFrame(840);
-  pdf.addStepBanner("STEP 2｜対応宿・領域・歩幅", "関係を読む", 680);
-  pdf.addBarHeading("対応宿の歩数差", 580, `${c.dist}歩差・${c.relLabel}`, "shu");
+  pdf.beginStepFrame(420);
+  pdf.addStepBanner("STEP 2｜対応宿・領域・歩幅", "関係を読む", 280);
+  pdf.addBarHeading("対応宿の歩数差", 180, `${c.dist}歩差・${c.relLabel}`, "shu");
   pdf.addParagraph("お二人の対応宿の歩数差から、関係の距離と性質をご覧ください。", { size: 22, lh: 36, after: 10 });
   pdf.addCompatShukuRingDiagram(c);
   pdf.addParagraph(`${c.p1Short} ${c.p1.shuku.num}・${c.p1.shuku.name}（${c.p1.shukuRegion.name}） ― ${c.relLabel}（${c.dist}歩差） ― ${c.p2Short} ${c.p2.shuku.num}・${c.p2.shuku.name}（${c.p2.shukuRegion.name}）`, { mincho: true, bold: true, size: 22, lh: 36, align: "center", after: 12 });
@@ -8940,19 +9006,19 @@ async function generateCompatPdfBlob(c) {
     pdf.addParagraph("※13月生まれの方の宿は「13月の範囲方式」で算出しています。", { size: 17, lh: 28, color: "#6f6a7d", after: 14 });
   }
 
-  pdf.addBarHeading("対応宿の領域の関係", 480, c.regionRel.title, "gold");
+  pdf.addBarHeading("対応宿の領域の関係", 180, c.regionRel.title, "gold");
   pdf.addParagraph("対応宿の領域どうしの関係として、全体像をご覧ください。", { size: 21, lh: 35, after: 10 });
   pdf.addCompatCompassDiagram(c);
   pdf.addParagraph(c.regionRel.desc, { size: 22, lh: 36 });
 
-  pdf.addBarHeading("ルビウス暦の日数差と28日周期", 180, `28日周期 ${c.cycle28Diff}歩差（日数差 ${c.doyDiff}日）`, "shu");
+  pdf.addBarHeading("ルビウス暦の日数差と28日周期", 140, `28日周期 ${c.cycle28Diff}歩差（日数差 ${c.doyDiff}日）`, "shu");
   pdf.addParagraph(`ルビウス暦の年内日数の差は${c.doyDiff}日であり、28日周期に畳みますと${c.cycle28Diff}歩差になります。${c.paceText}ペースの違いは「遅い、早い」ではなく、役割の違いとして読むことが大切です。`, { size: 22, lh: 36 });
   pdf.endStepFrame();
 
   // STEP 3（囲い枠・リレー＋共通魂共鳴＋土の救い＋陰陽）
-  pdf.beginStepFrame(480);
-  pdf.addStepBanner("STEP 3｜魂のバトンと共鳴", "リレーと共鳴を辿る", 300);
-  pdf.addBarHeading("魂のリレー", 260);
+  pdf.beginStepFrame(260);
+  pdf.addStepBanner("STEP 3｜魂のバトンと共鳴", "リレーと共鳴を辿る", 140);
+  pdf.addBarHeading("魂のリレー", 220);
   pdf.addRelayLegend(c.p1Short, c.p2Short);
   pdf.addRelayChain(c.relayChain, c.p1Short);
   pdf.addParagraph(`お二人の起点と主軸の魂を七曜循環の順に並べますと、${relaySummaryStr} という連鎖になります。バトンがお二人の間を行き来する形ですので、一方の出力がもう一方の入力になるリレーが成立しやすくなります。${c.viaSouls.length ? `間に挟まる${c.viaSouls.map(r => r.soul.name).join("・")}は、どちらも起点や主軸には持っていない経由の魂です。ここを意識して通すことで、連鎖が滑らかになります。` : "経由の魂はなく、お二人の間で途切れずにバトンが渡る配置です。"}`, { size: 22, lh: 36 });
@@ -8972,13 +9038,13 @@ async function generateCompatPdfBlob(c) {
   pdf.endStepFrame();
 
   // STEP 4（囲い枠）
-  pdf.beginStepFrame(460);
-  pdf.addStepBanner("STEP 4｜すれ違いと鍵", "調和を整える", 280);
-  pdf.addBarHeading("すれ違いやすい点", 200);
+  pdf.beginStepFrame(260);
+  pdf.addStepBanner("STEP 4｜すれ違いと鍵", "調和を整える", 140);
+  pdf.addBarHeading("すれ違いやすい点", 160);
   pdf.addParagraph("以下は、お二人を断罪するためのものではございません。配置の偏りとして表れやすい揺らぎを、事前に知っておくための手がかりとしてご覧ください。", { size: 21, lh: 35, after: 12 });
   pdf.addBullets(c.frictionBullets, "#b83a2a");
 
-  pdf.addBarHeading("調和の鍵と日常での整え方", 200);
+  pdf.addBarHeading("調和の鍵と日常での整え方", 160);
   pdf.addParagraph("最後に、日常の中で取り入れていただける調和の鍵をご紹介いたします。", { size: 21, lh: 35, after: 12 });
   pdf.addBullets(c.harmonyBullets, "#1f6f6b");
 
@@ -9899,7 +9965,7 @@ function buildPersonalHtml(d, embedded) {
         <h3 class="section-bar-head">対応宿</h3>
         <p class="small">${linkTerms(d.isCustomShuku
           ? `${d.plainName}の対応宿（確定宿）は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。${d.shukuRegion.regionTheme}`
-          : `月の領域から求められる${d.plainName}の対応宿（月の領域から算出）は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。${d.shukuRegion.regionTheme}`)}</p>
+          : `${d.plainName}の対応宿（月の領域から算出）は${d.shuku.num}・${d.shuku.name}（${d.shukuRegion.name}）です。${d.shukuRegion.regionTheme}`)}</p>
 
         <div class="compass-wrap">${buildCompassSvg(d.shukuRegion.id, d.monthRegion.id)}</div>
 
@@ -10313,7 +10379,7 @@ function buildCompatHtml(c) {
 function buildResultTopBarHtml(result) {
   const showBackCompat = result.type === "personal" && !!state.returnCompatResult;
   return `<div class="result-top-bar no-print">
-    <button type="button" class="btn-secondary btn-back-title" id="btn-back-title-top">← タイトル（入力画面）に戻る</button>
+    <button type="button" class="btn-secondary btn-back-title" id="btn-back-title-top">← タイトルに戻る</button>
     ${showBackCompat ? `<button type="button" class="btn-secondary btn-back-compat" id="btn-back-compat-top">← 相性診断の結果に戻る</button>` : ""}
   </div>`;
 }
@@ -10325,12 +10391,49 @@ function buildActionsBarHtml(result, savedAlready) {
         ? `<span class="save-status">履歴に保存済みの結果を表示しています（「今の波」は本日の日付に更新済み）</span>`
         : `<button type="button" class="btn-secondary" id="btn-save-history">この診断を履歴に保存する</button>`}
     </div>
+    <p class="xs muted history-storage-note" style="margin:-0.2rem 0 0.25rem;text-align:center;line-height:1.55">※診断履歴は、このブラウザ内だけに保存されます。端末やブラウザを変えられますと、履歴は引き継がれませんのでご了承ください。</p>
     <a id="btn-pdf-download" class="btn-pdf" href="#" download="${esc(result.pdfFilename)}" aria-disabled="true">PDFを準備中…</a>
     <div id="pdf-error-box" class="pdf-error hidden"></div>
     <button type="button" class="print-fallback-link" id="btn-print-fallback">印刷画面からPDFとして保存する（予備）</button>
-    <button type="button" class="btn-secondary" id="btn-back-title-bottom" style="margin-top:0.2rem">タイトル（入力画面）に戻る</button>
+    <button type="button" class="btn-secondary" id="btn-back-title-bottom" style="margin-top:0.2rem">← タイトルに戻る</button>
     ${state.storageAvailable ? "" : `<p class="xs muted" style="margin:0">※この環境ではブラウザの保存機能が利用できないため、履歴は保存できません（診断自体は問題なくご利用いただけます）。</p>`}
   </div>`;
+}
+
+function equalizeRelayChips(root) {
+  const scope = root || document;
+  const rowsWrap = scope.querySelector ? scope.querySelector(".relay-rows") : null;
+  if (!rowsWrap) return;
+  const chips = Array.from(rowsWrap.querySelectorAll(".relay-chip"));
+  if (!chips.length) return;
+  chips.forEach(c => {
+    c.style.width = "";
+    c.style.flex = "";
+  });
+  const maxW = Math.ceil(Math.max(...chips.map(c => c.getBoundingClientRect().width)));
+  if (!maxW || maxW <= 0) return;
+  const wrapW = rowsWrap.clientWidth || 0;
+  let targetW = maxW;
+  if (wrapW > 0) {
+    if (window.innerWidth <= 560) {
+      targetW = Math.min(maxW, Math.max(88, wrapW - 28));
+    } else {
+      const rowEls = Array.from(rowsWrap.querySelectorAll(".relay-row"));
+      const maxPerRow = Math.min(...rowEls.map(row => {
+        const rChips = row.querySelectorAll(".relay-chip").length || 1;
+        const rArrows = row.querySelectorAll(".relay-arrow").length;
+        const hasLead = row.querySelector(".relay-row-lead") ? 1 : 0;
+        const itemCount = rChips + rArrows + hasLead;
+        const chromeW = rArrows * 24 + hasLead * 22 + Math.max(0, itemCount - 1) * 6;
+        return Math.floor((wrapW - chromeW) / rChips);
+      }));
+      if (maxPerRow > 60) targetW = Math.min(maxW, maxPerRow);
+    }
+  }
+  chips.forEach(c => {
+    c.style.width = targetW + "px";
+    c.style.flex = "0 0 auto";
+  });
 }
 
 async function renderResult(result, opts) {
@@ -10358,6 +10461,7 @@ async function renderResult(result, opts) {
     pResultEl.innerHTML = "";
     cResultEl.innerHTML = buildResultTopBarHtml(result) + buildCompatHtml(result) + buildActionsBarHtml(result, !!o.fromHistory);
     switchTab("compatibility");
+    requestAnimationFrame(() => equalizeRelayChips(cResultEl));
   }
   try { window.scrollTo(0, 0); } catch (e) { /* 無視 */ }
 
@@ -10870,9 +10974,16 @@ function initApp() {
 
   // Back buttons
   document.getElementById("glossary-back").addEventListener("click", closeSubpage);
+  document.getElementById("glossary-back-bottom").addEventListener("click", closeSubpage);
   document.getElementById("history-back").addEventListener("click", closeSubpage);
   document.getElementById("about-back").addEventListener("click", closeSubpage);
   document.getElementById("about-back-bottom").addEventListener("click", closeSubpage);
+
+  window.addEventListener("resize", () => {
+    if (state.currentResult && state.currentResult.type === "compatibility" && state.showingResult) {
+      equalizeRelayChips(document.getElementById("compat-result"));
+    }
+  });
 
   // About chapter jump chips
   document.querySelectorAll("[data-about-jump]").forEach(btn => {
