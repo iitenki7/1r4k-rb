@@ -628,7 +628,6 @@ body:not(.is-locked) #pass-gate {
 
 input[type="text"],
 input[type="number"],
-input[type="time"],
 input[type="search"],
 select {
   display: block;
@@ -646,11 +645,72 @@ select {
   transition: border-color 0.15s, box-shadow 0.15s;
 }
 
-input[type="time"] {
-  -webkit-appearance: none;
-  appearance: none;
-  min-height: 2.85rem;
+.time-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.time-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex: 1 1 5.5rem;
+  min-width: 0;
+  max-width: 8.5rem;
+}
+
+.time-cell input {
+  text-align: center;
   font-variant-numeric: tabular-nums;
+  padding: 0.68rem 0.35rem;
+}
+
+.time-clear-btn {
+  appearance: none;
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--purple);
+  border-radius: 10px;
+  padding: 0.56rem 0.85rem;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.time-clear-btn:hover {
+  background: var(--purple-soft);
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+.time-preview {
+  margin: 0.42rem 0 0;
+  padding: 0.38rem 0.65rem;
+  border-radius: 8px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.time-preview.is-partial {
+  background: var(--beige);
+  border: 1px solid var(--gold-line);
+  color: var(--accent-deep);
+}
+
+.time-preview.is-warn {
+  background: var(--shu-soft);
+  border: 1px solid var(--shu);
+  color: var(--shu);
 }
 
 input:focus, select:focus {
@@ -4042,9 +4102,20 @@ details.box[open] .embedded-personal {
         </div>
 
         <div class="field">
-          <label class="field-label" for="p-time">出生時刻 <span class="opt-tag">任意</span></label>
-          <input type="time" id="p-time" aria-label="出生時刻">
-          <p class="field-hint">入力すると、24時間の時間帯（早朝・午前・正午・午後・夕刻・夜・子の刻・深夜）に対応する六魂や陰陽・境界の働き（23時台は隠魂が強く作用）を読み解きます。</p>
+          <div class="field-label">出生時刻（24時間表記） <span class="opt-tag">任意</span></div>
+          <div class="time-row">
+            <div class="time-cell">
+              <input type="text" id="p-hour" inputmode="numeric" placeholder="0〜23" autocomplete="off" aria-label="出生時（0〜23時）">
+              <span class="date-unit">時</span>
+            </div>
+            <div class="time-cell">
+              <input type="text" id="p-minute" inputmode="numeric" placeholder="0〜59" autocomplete="off" aria-label="出生分（0〜59分）">
+              <span class="date-unit">分</span>
+            </div>
+            <button type="button" class="time-clear-btn hidden" id="p-time-clear" aria-label="出生時刻をクリア">クリア</button>
+          </div>
+          <p class="time-preview hidden" id="p-time-preview" aria-live="polite"></p>
+          <p class="field-hint">0〜23時・0〜59分で入力してください（例：午後5時5分 → 17時5分、深夜0時30分 → 0時30分）。入力すると、24時間の時間帯に対応する六魂や陰陽・境界の働き（23時台は隠魂が強く作用）を読み解きます。</p>
         </div>
 
         <details class="shuku-opt-details" id="p-shuku-details">
@@ -4103,8 +4174,20 @@ details.box[open] .embedded-personal {
             </div>
           </div>
           <div class="field">
-            <label class="field-label" for="c1-time">出生時刻 <span class="opt-tag">任意</span></label>
-            <input type="time" id="c1-time" aria-label="一人目の出生時刻">
+            <div class="field-label">出生時刻（24時間表記） <span class="opt-tag">任意</span></div>
+            <div class="time-row">
+              <div class="time-cell">
+                <input type="text" id="c1-hour" inputmode="numeric" placeholder="0〜23" autocomplete="off" aria-label="一人目の出生時（0〜23時）">
+                <span class="date-unit">時</span>
+              </div>
+              <div class="time-cell">
+                <input type="text" id="c1-minute" inputmode="numeric" placeholder="0〜59" autocomplete="off" aria-label="一人目の出生分（0〜59分）">
+                <span class="date-unit">分</span>
+              </div>
+              <button type="button" class="time-clear-btn hidden" id="c1-time-clear" aria-label="一人目の出生時刻をクリア">クリア</button>
+            </div>
+            <p class="time-preview hidden" id="c1-time-preview" aria-live="polite"></p>
+            <p class="field-hint">0〜23時・0〜59分で入力（例：午後5時5分 → 17時5分、深夜0時30分 → 0時30分）</p>
           </div>
           <details class="shuku-opt-details" id="c1-shuku-details">
             <summary>すでに確定している個人の宿番号がある場合はこちら</summary>
@@ -4147,9 +4230,20 @@ details.box[open] .embedded-personal {
             </div>
           </div>
           <div class="field">
-            <label class="field-label" for="c2-time">出生時刻 <span class="opt-tag">任意</span></label>
-            <input type="time" id="c2-time" aria-label="二人目の出生時刻">
-            <p class="field-hint">入力すると、24時間の時間帯（早朝・午前・正午・午後・夕刻・夜・子の刻・深夜）に対応する六魂や陰陽・境界の働き（23時台は隠魂が強く作用）を読み解きます。</p>
+            <div class="field-label">出生時刻（24時間表記） <span class="opt-tag">任意</span></div>
+            <div class="time-row">
+              <div class="time-cell">
+                <input type="text" id="c2-hour" inputmode="numeric" placeholder="0〜23" autocomplete="off" aria-label="二人目の出生時（0〜23時）">
+                <span class="date-unit">時</span>
+              </div>
+              <div class="time-cell">
+                <input type="text" id="c2-minute" inputmode="numeric" placeholder="0〜59" autocomplete="off" aria-label="二人目の出生分（0〜59分）">
+                <span class="date-unit">分</span>
+              </div>
+              <button type="button" class="time-clear-btn hidden" id="c2-time-clear" aria-label="二人目の出生時刻をクリア">クリア</button>
+            </div>
+            <p class="time-preview hidden" id="c2-time-preview" aria-live="polite"></p>
+            <p class="field-hint">0〜23時・0〜59分で入力（例：午後5時5分 → 17時5分、深夜0時30分 → 0時30分）。入力すると、24時間の時間帯に対応する六魂や陰陽・境界の働き（23時台は隠魂が強く作用）を読み解きます。</p>
           </div>
           <details class="shuku-opt-details" id="c2-shuku-details">
             <summary>すでに確定している個人の宿番号がある場合はこちら</summary>
@@ -4790,8 +4884,8 @@ const IMAGES_B64 = {"hero_five_gods": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ
 // 一霊六魂 × ルビウス占星術 マスタデータ
 // ================================================================
 
-const APP_VERSION_SHORT = "v01.35";
-const APP_VERSION = "v01.35 (2026年12月28日 23:23更新)";
+const APP_VERSION_SHORT = "v01.36";
+const APP_VERSION = "v01.36 (2026年12月29日 12:22更新)";
 
 const SOULS = {
   naohi: {
@@ -5524,6 +5618,46 @@ function parseBirthTime(rawTime) {
   const minute = Number(m[2]);
   if (hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
   return { hour, minute, raw: `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}` };
+}
+
+function normalizeHalfWidthDigits(str) {
+  return String(str ?? "")
+    .replace(/[０-９]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .replace(/：/g, ":")
+    .trim();
+}
+
+function validateBirthTimeInputs(rawH, rawM, labelPrefix) {
+  const p = labelPrefix ? labelPrefix + "の" : "";
+  const hs = normalizeHalfWidthDigits(rawH);
+  const ms = normalizeHalfWidthDigits(rawM);
+  if (!hs && !ms) {
+    return { ok: true, time: "" };
+  }
+  if (!hs && ms) {
+    return { ok: false, error: `${p}出生時刻の「時（0〜23）」も入力してください。` };
+  }
+  if (!/^\d+$/.test(hs)) {
+    return { ok: false, error: `${p}出生時刻の「時」は0〜23の整数で入力してください。` };
+  }
+  const h = Number(hs);
+  if (h === 24) {
+    return { ok: false, error: `${p}出生時刻の「24時」は「0時」としてご入力ください（0〜23時）。` };
+  }
+  if (h < 0 || h > 23) {
+    return { ok: false, error: `${p}出生時刻の「時」は0〜23の範囲で入力してください。` };
+  }
+  if (!ms) {
+    return { ok: false, error: `${p}出生時刻の「分（0〜59）」も入力してください（分からない場合は 0 とご入力ください）。` };
+  }
+  if (!/^\d+$/.test(ms)) {
+    return { ok: false, error: `${p}出生時刻の「分」は0〜59の整数で入力してください。` };
+  }
+  const m = Number(ms);
+  if (m < 0 || m > 59) {
+    return { ok: false, error: `${p}出生時刻の「分」は0〜59の範囲で入力してください。` };
+  }
+  return { ok: true, time: `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}` };
 }
 
 function parseCustomShuku(raw) {
@@ -9482,7 +9616,7 @@ function populatePersonalFormFromInput(inp) {
   setVal("p-year", inp.year || "");
   setVal("p-month", inp.month || "");
   setVal("p-day", inp.day || "");
-  setVal("p-time", inp.time || "");
+  setTimeInputs("p", inp.time || "");
   setVal("p-shuku", inp.customShuku || "");
   const det = document.getElementById("p-shuku-details");
   if (det) det.open = Boolean(inp.customShuku);
@@ -9655,7 +9789,7 @@ function applyHistoryToCompatForm(prefix, itemId) {
   document.getElementById(`${prefix}-year`).value = item.input.year;
   document.getElementById(`${prefix}-month`).value = item.input.month;
   document.getElementById(`${prefix}-day`).value = item.input.day;
-  document.getElementById(`${prefix}-time`).value = item.input.time || "";
+  setTimeInputs(prefix, item.input.time || "");
   const shukuEl = document.getElementById(`${prefix}-shuku`);
   if (shukuEl) shukuEl.value = item.input.customShuku || "";
   const det = document.getElementById(`${prefix}-shuku-details`);
@@ -9767,6 +9901,167 @@ function setupDateInputs(prefix) {
       } catch (err) { /* 同上 */ }
     });
   });
+}
+
+function formatAmPmLabel(hour, minute) {
+  const mm = minute === null ? "" : `${String(minute).padStart(2, "0")}分`;
+  if (hour === 0) return `午前 0時${mm}`;
+  if (hour <= 11) return `午前 ${hour}時${mm}`;
+  if (hour === 12) return `昼 12時${mm}`;
+  return `午後 ${hour - 12}時${mm}`;
+}
+
+function updateTimePreview(prefix) {
+  const hourEl = document.getElementById(`${prefix}-hour`);
+  const minEl = document.getElementById(`${prefix}-minute`);
+  const previewEl = document.getElementById(`${prefix}-time-preview`);
+  const clearBtn = document.getElementById(`${prefix}-time-clear`);
+  if (!hourEl || !minEl || !previewEl) return;
+
+  const hs = normalizeHalfWidthDigits(hourEl.value);
+  const ms = normalizeHalfWidthDigits(minEl.value);
+  const hasAny = hs !== "" || ms !== "";
+
+  if (clearBtn) clearBtn.classList.toggle("hidden", !hasAny);
+  previewEl.classList.remove("is-partial", "is-warn");
+
+  if (!hasAny) {
+    previewEl.textContent = "";
+    previewEl.classList.add("hidden");
+    return;
+  }
+
+  previewEl.classList.remove("hidden");
+
+  if (!hs && ms) {
+    previewEl.textContent = "※「時（0〜23）」も入力してください";
+    previewEl.classList.add("is-warn");
+    return;
+  }
+  if (!/^\d+$/.test(hs)) {
+    previewEl.textContent = "※「時」は0〜23の範囲で入力してください";
+    previewEl.classList.add("is-warn");
+    return;
+  }
+  const h = Number(hs);
+  if (h === 24) {
+    previewEl.textContent = "※24時は「0時」としてご入力ください（0〜23時）";
+    previewEl.classList.add("is-warn");
+    return;
+  }
+  if (h < 0 || h > 23) {
+    previewEl.textContent = "※「時」は0〜23の範囲で入力してください";
+    previewEl.classList.add("is-warn");
+    return;
+  }
+  if (ms !== "") {
+    if (!/^\d+$/.test(ms)) {
+      previewEl.textContent = "※「分」は0〜59の範囲で入力してください";
+      previewEl.classList.add("is-warn");
+      return;
+    }
+    const m = Number(ms);
+    if (m < 0 || m > 59) {
+      previewEl.textContent = "※「分」は0〜59の範囲で入力してください";
+      previewEl.classList.add("is-warn");
+      return;
+    }
+    const tb = getTimeReading({ hour: h, minute: m });
+    previewEl.textContent = `確認：${formatAmPmLabel(h, m)} ｜ ${tb ? tb.bandShort : ""}`;
+    return;
+  }
+
+  previewEl.textContent = `確認：${formatAmPmLabel(h, null)}（分も入力してください・分からない場合は 0）`;
+  previewEl.classList.add("is-partial");
+}
+
+function setTimeInputs(prefix, rawTime) {
+  const hourEl = document.getElementById(`${prefix}-hour`);
+  const minEl = document.getElementById(`${prefix}-minute`);
+  const parsed = parseBirthTime(rawTime);
+  if (hourEl) hourEl.value = parsed ? String(parsed.hour) : "";
+  if (minEl) minEl.value = parsed ? String(parsed.minute).padStart(2, "0") : "";
+  updateTimePreview(prefix);
+}
+
+function setupTimeInputs(prefix) {
+  const hourEl = document.getElementById(`${prefix}-hour`);
+  const minEl = document.getElementById(`${prefix}-minute`);
+  const clearBtn = document.getElementById(`${prefix}-time-clear`);
+  if (!hourEl || !minEl) return;
+
+  hourEl.addEventListener("input", () => {
+    try {
+      const raw = normalizeHalfWidthDigits(hourEl.value);
+      const sepMatch = raw.match(/^(\d{1,2})[:時\-\.\s]+(\d{1,2})/);
+      if (sepMatch) {
+        hourEl.value = sepMatch[1].slice(0, 2);
+        minEl.value = sepMatch[2].slice(0, 2);
+        updateTimePreview(prefix);
+        minEl.focus();
+        if (minEl.select) minEl.select();
+        return;
+      }
+      const digits = raw.replace(/[^0-9]/g, "");
+      if (digits.length >= 4) {
+        hourEl.value = digits.slice(0, 2);
+        minEl.value = digits.slice(2, 4);
+        updateTimePreview(prefix);
+        minEl.focus();
+        if (minEl.select) minEl.select();
+        return;
+      }
+      if (hourEl.value !== digits || digits.length > 2) {
+        hourEl.value = digits.slice(0, 2);
+      }
+      updateTimePreview(prefix);
+      const val = hourEl.value;
+      if ((val.length === 2 && Number(val) <= 23) || (val.length === 1 && Number(val) >= 3 && Number(val) <= 9)) {
+        minEl.focus();
+        if (minEl.select) minEl.select();
+      }
+    } catch (e) { /* 入力補助が効かなくても手入力はできる */ }
+  });
+
+  minEl.addEventListener("input", () => {
+    try {
+      const raw = normalizeHalfWidthDigits(minEl.value);
+      const digits = raw.replace(/[^0-9]/g, "");
+      if (minEl.value !== digits || digits.length > 2) {
+        minEl.value = digits.slice(0, 2);
+      }
+      updateTimePreview(prefix);
+    } catch (e) { /* 同上 */ }
+  });
+
+  minEl.addEventListener("blur", () => {
+    try {
+      const digits = normalizeHalfWidthDigits(minEl.value);
+      if (/^\d$/.test(digits)) {
+        minEl.value = digits.padStart(2, "0");
+        updateTimePreview(prefix);
+      }
+    } catch (e) { /* 同上 */ }
+  });
+
+  minEl.addEventListener("keydown", (e) => {
+    try {
+      if (e.key === "Backspace" && minEl.value === "") {
+        hourEl.focus();
+      }
+    } catch (err) { /* 同上 */ }
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      hourEl.value = "";
+      minEl.value = "";
+      updateTimePreview(prefix);
+      hourEl.focus();
+    });
+  }
+
+  updateTimePreview(prefix);
 }
 
 function closeSubpage() {
@@ -11666,10 +11961,13 @@ function initApp() {
     }
   });
 
-  // 生年月日入力の自動フォーカス移動＆8桁一括貼り付け補助
+  // 生年月日・出生時刻入力の自動フォーカス移動＆貼り付け補助
   setupDateInputs("p");
   setupDateInputs("c1");
   setupDateInputs("c2");
+  setupTimeInputs("p");
+  setupTimeInputs("c1");
+  setupTimeInputs("c2");
 
   // ブラウザ標準印刷時の自動仕上げ（details展開・タイトル一時切替）
   window.addEventListener("beforeprint", () => {
@@ -11705,7 +12003,8 @@ function initApp() {
     const y = document.getElementById("p-year").value;
     const m = document.getElementById("p-month").value;
     const d = document.getElementById("p-day").value;
-    const time = document.getElementById("p-time").value;
+    const hour = document.getElementById("p-hour").value;
+    const minute = document.getElementById("p-minute").value;
     const customShukuEl = document.getElementById("p-shuku");
     const customShuku = customShukuEl ? customShukuEl.value : "";
 
@@ -11716,7 +12015,14 @@ function initApp() {
       return;
     }
 
-    const result = diagnosePersonal({ name, year: v.year, month: v.month, day: v.day, time, customShuku });
+    const vt = validateBirthTimeInputs(hour, minute, "");
+    if (!vt.ok) {
+      errEl.textContent = vt.error;
+      errEl.classList.remove("hidden");
+      return;
+    }
+
+    const result = diagnosePersonal({ name, year: v.year, month: v.month, day: v.day, time: vt.time, customShuku });
     renderResult(result, { fromHistory: false });
   });
 
@@ -11738,6 +12044,17 @@ function initApp() {
       return;
     }
 
+    const vt1 = validateBirthTimeInputs(
+      document.getElementById("c1-hour").value,
+      document.getElementById("c1-minute").value,
+      "一人目"
+    );
+    if (!vt1.ok) {
+      errEl.textContent = vt1.error;
+      errEl.classList.remove("hidden");
+      return;
+    }
+
     const v2 = validateGregorianDate(
       document.getElementById("c2-year").value,
       document.getElementById("c2-month").value,
@@ -11750,16 +12067,27 @@ function initApp() {
       return;
     }
 
+    const vt2 = validateBirthTimeInputs(
+      document.getElementById("c2-hour").value,
+      document.getElementById("c2-minute").value,
+      "二人目"
+    );
+    if (!vt2.ok) {
+      errEl.textContent = vt2.error;
+      errEl.classList.remove("hidden");
+      return;
+    }
+
     const input1 = {
       name: document.getElementById("c1-name").value.trim(),
       year: v1.year, month: v1.month, day: v1.day,
-      time: document.getElementById("c1-time").value,
+      time: vt1.time,
       customShuku: (document.getElementById("c1-shuku") || {}).value || ""
     };
     const input2 = {
       name: document.getElementById("c2-name").value.trim(),
       year: v2.year, month: v2.month, day: v2.day,
-      time: document.getElementById("c2-time").value,
+      time: vt2.time,
       customShuku: (document.getElementById("c2-shuku") || {}).value || ""
     };
 
