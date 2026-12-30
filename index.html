@@ -281,15 +281,11 @@ button, a, input, select, summary {
 }
 
 .about-top-hint {
-  font-size: 0.78rem;
+  font-size: 0.7rem;
   color: var(--dim);
-  margin: 0 0 0.75rem;
-  padding: 0.45rem 0.7rem;
-  background: var(--bg);
-  border-radius: 8px;
-  border: 1px dashed var(--gold-line);
-  text-align: center;
-  line-height: 1.55;
+  margin: 0 0 0.55rem;
+  text-align: left;
+  line-height: 1.5;
 }
 
 /* Sticky Tabs Bar */
@@ -952,7 +948,6 @@ body.is-result-view .result-wrap {
   font-size: clamp(1.38rem, 4.8vw, 1.88rem);
   font-weight: 900;
   line-height: 1.42;
-  text-wrap: balance;
   margin: 0 0 0.6rem;
   color: var(--text);
 }
@@ -1951,6 +1946,19 @@ body.is-result-view .result-wrap {
   background: var(--purple-bg);
   white-space: nowrap;
 }
+
+.about-souls-table {
+  table-layout: fixed;
+}
+.about-souls-table th,
+.about-souls-table td {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.about-souls-table th:nth-child(1), .about-souls-table td:nth-child(1) { width: 23%; }
+.about-souls-table th:nth-child(2), .about-souls-table td:nth-child(2) { width: 21%; }
+.about-souls-table th:nth-child(3), .about-souls-table td:nth-child(3) { width: 28%; }
+.about-souls-table th:nth-child(4), .about-souls-table td:nth-child(4) { width: 28%; }
 
 .about-table tbody tr:nth-child(even) {
   background: var(--bg);
@@ -3375,6 +3383,35 @@ details.box[open] .embedded-personal {
   margin-bottom: 0.9rem;
 }
 
+.history-sort-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.38rem;
+  margin: -0.35rem 0 0.9rem;
+}
+
+.edit-history-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  background: var(--beige);
+  border: 1.5px solid var(--gold-line);
+  border-left: 5px solid var(--purple);
+  border-radius: 12px;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 0.8rem;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.edit-history-banner strong {
+  color: var(--purple);
+}
+
 .filter-pill {
   appearance: none;
   border: 1px solid var(--border);
@@ -3732,6 +3769,12 @@ details.box[open] .embedded-personal {
   .about-cards-4 { grid-template-columns: 1fr 1fr; }
   .about-months-strip { grid-template-columns: repeat(5, 1fr); }
   .about-5layer { grid-template-columns: repeat(3, 1fr); }
+  .about-souls-table { font-size: 0.72rem; }
+  .about-souls-table th, .about-souls-table td { padding: 0.36rem 0.25rem; white-space: normal; }
+  .about-souls-table th:nth-child(1), .about-souls-table td:nth-child(1) { width: 27%; }
+  .about-souls-table th:nth-child(2), .about-souls-table td:nth-child(2) { width: 21%; }
+  .about-souls-table th:nth-child(3), .about-souls-table td:nth-child(3) { width: 26%; }
+  .about-souls-table th:nth-child(4), .about-souls-table td:nth-child(4) { width: 26%; }
   .basic-data-table { font-size: 0.76rem; }
   .basic-data-table th, .basic-data-table td { padding: 0.42rem 0.36rem; }
   .basic-data-table th:nth-child(1), .basic-data-table td:nth-child(1) { width: 19%; }
@@ -4075,6 +4118,7 @@ details.box[open] .embedded-personal {
         </button>
       </div>
 
+      <div id="personal-edit-banner" class="edit-history-banner hidden" role="status"></div>
       <form id="personal-form" class="card form-card" novalidate>
         <div class="field">
           <label class="field-label" for="p-name">お名前 <span class="opt-tag">任意</span></label>
@@ -4143,6 +4187,7 @@ details.box[open] .embedded-personal {
         </button>
       </div>
 
+      <div id="compat-edit-banner" class="edit-history-banner hidden" role="status"></div>
       <form id="compat-form" class="card form-card" novalidate>
         <fieldset class="form-fieldset">
           <legend>一人目</legend>
@@ -4271,6 +4316,7 @@ details.box[open] .embedded-personal {
       <h2>用語集</h2>
       <button type="button" class="btn-secondary" id="glossary-back">← タイトルに戻る</button>
     </div>
+    <p class="about-top-hint">※点線の下線が付いた用語は、クリック（タップ）で用語集の説明が開きます。</p>
     <input type="search" id="glossary-search" placeholder="用語を検索（例：対応宿、觜宿、日宿、13月、幸魂）" aria-label="用語を検索">
     <div class="glossary-controls">
       <div class="filter-pills" role="group" aria-label="用語集の並び順">
@@ -4297,11 +4343,17 @@ details.box[open] .embedded-personal {
       <button type="button" class="filter-pill" data-hfilter="personal">個人診断</button>
       <button type="button" class="filter-pill" data-hfilter="compatibility">相性診断</button>
     </div>
+    <div class="history-sort-bar" role="group" aria-label="診断履歴の並び順">
+      <span class="xs muted">並び順：</span>
+      <button type="button" class="filter-pill active" data-hsort="saved">登録順</button>
+      <button type="button" class="filter-pill" data-hsort="birth">生年月日順</button>
+      <button type="button" class="filter-pill" data-hsort="name">名前順</button>
+    </div>
     <div id="history-list"></div>
     <details class="history-backup-box" id="history-backup-details">
       <summary>履歴のバックアップ・移行（エクスポート／インポート）</summary>
       <div class="history-backup-body">
-        <p class="xs muted backup-intro">別のブラウザ・端末への移行やバージョンアップ前の控えとして、保存済みの診断履歴をテキスト形式で書き出し・読み込みできます。</p>
+        <p class="xs muted backup-intro">別のブラウザ・端末への移行やバージョンアップ前の控えとして、保存済みの<strong>個人診断と相性診断の両方の履歴</strong>をまとめてテキスト形式で書き出し・読み込みできます。</p>
         <div class="backup-section">
           <p class="backup-subhead">書き出し（バックアップ）</p>
           <div class="backup-btn-row">
@@ -4391,7 +4443,7 @@ details.box[open] .embedded-personal {
         </div>
         <p>本体系ではここに潜在・深層の<button type="button" class="term-link" data-term-id="onimitama">隠魂</button>（オニミタマ）と中間・転換の<button type="button" class="term-link" data-term-id="hanmitama">半魂</button>（ハンミタマ）を加え、直霊の象徴に宇宙の根源<span class="nowrap">「<button type="button" class="term-link" data-term-id="an">アン</button>」</span>（「ア」から始まり「ン」で終わる本源）を組み込んだ<span class="nowrap">「<button type="button" class="term-link" data-term-id="ichirei-rokkon">一霊六魂</button>」</span>として読み解きます。</p>
         <div class="about-table-wrap">
-          <table class="about-table">
+          <table class="about-table about-souls-table">
             <thead>
               <tr><th>魂（読み・象徴）</th><th>キーワード</th><th>陽（調和・活性化）</th><th>陰（偏り・揺らぎ）</th></tr>
             </thead>
@@ -4558,38 +4610,41 @@ details.box[open] .embedded-personal {
         <p><button type="button" class="term-link" data-term-id="shichiyo">七曜循環</button>は、<strong>日（光・場／和魂）→ 火（熱・閃き／奇魂）→ 土（基盤・器／幸魂）→ 金（刃・突破／荒魂）→ 水（流・境界／半魂）→ 木（深根・影／隠魂）→ 月（統・円環／直霊・アン）</strong>の7段階で一巡する回路です。1か月28日はこの7日循環の4巡（<strong>第1週：立ち上げ／第2週：展開・定着／第3週：揺らぎ・深層掘り下げ／第4週：統合・橋渡し</strong>）と一致し、閏年12月・13月の29日目は次の月・新年へ渡す余白の日となります。</p>
         <div class="about-cycle-svg-wrap">
           <svg class="about-cycle-svg" viewBox="0 0 360 308" role="img" aria-label="七曜循環の7段階回路図">
-            <circle cx="180" cy="160" r="106" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 5"/>
+            <path d="M 180 52 A 108 108 0 1 1 86.5 106" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 5"/>
+            <line x1="115.1" y1="122.5" x2="142.8" y2="138.5" stroke="#b98a1e" stroke-width="2.2" stroke-dasharray="4 3.5"/>
+            <line x1="180" y1="117" x2="180" y2="85" stroke="#b98a1e" stroke-width="2.2" stroke-dasharray="4 3.5"/>
             <g fill="none" stroke="#b98a1e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M 226 65 L 236 69 L 228 76"/>
-              <path d="M 284 154 L 286 164 L 278 158"/>
-              <path d="M 239 246 L 230 252 L 231 241"/>
-              <path d="M 134 255 L 124 251 L 132 244"/>
-              <path d="M 76 166 L 74 156 L 82 162"/>
-              <path d="M 121 74 L 130 68 L 129 79"/>
+              <path d="M 227 62 L 237 66 L 229 73"/>
+              <path d="M 286 154 L 288 164 L 280 158"/>
+              <path d="M 240 248 L 231 254 L 232 243"/>
+              <path d="M 133 257 L 123 253 L 131 246"/>
+              <path d="M 74 166 L 72 156 L 80 162"/>
             </g>
+            <polygon points="-5,-4.5 5.5,0 -5,4.5" fill="#b98a1e" transform="translate(132.5,132.6) rotate(30)"/>
+            <polygon points="-5,-4.5 5.5,0 -5,4.5" fill="#b98a1e" transform="translate(180,98) rotate(-90)"/>
             <g text-anchor="middle" font-family="var(--font-gothic)">
-              <circle cx="180" cy="54" r="35" fill="#5d8a3c"/>
-              <text x="180" y="45" font-size="11" font-weight="700" fill="#f6efe0">日・光/場</text>
-              <text x="180" y="64" font-size="15" font-weight="900" font-family="var(--font-mincho)" fill="#fffaf0">和魂</text>
-              <circle cx="272" cy="107" r="35" fill="#2e5f8a"/>
-              <text x="272" y="98" font-size="11" font-weight="700" fill="#f6efe0">火・熱/閃き</text>
-              <text x="272" y="117" font-size="15" font-weight="900" font-family="var(--font-mincho)" fill="#fffaf0">奇魂</text>
-              <circle cx="272" cy="213" r="35" fill="#c78f1b"/>
-              <text x="272" y="204" font-size="11" font-weight="700" fill="#f6efe0">土・基盤/器</text>
-              <text x="272" y="223" font-size="15" font-weight="900" font-family="var(--font-mincho)" fill="#fffaf0">幸魂</text>
-              <circle cx="180" cy="266" r="35" fill="#b83a2a"/>
-              <text x="180" y="257" font-size="11" font-weight="700" fill="#f6efe0">金・刃/突破</text>
-              <text x="180" y="276" font-size="15" font-weight="900" font-family="var(--font-mincho)" fill="#fffaf0">荒魂</text>
-              <circle cx="88" cy="213" r="35" fill="#6b7f8e"/>
-              <text x="88" y="204" font-size="11" font-weight="700" fill="#f6efe0">水・流/境界</text>
-              <text x="88" y="223" font-size="15" font-weight="900" font-family="var(--font-mincho)" fill="#fffaf0">半魂</text>
-              <circle cx="88" cy="107" r="35" fill="#5b4a8a"/>
-              <text x="88" y="98" font-size="11" font-weight="700" fill="#f6efe0">木・深根/影</text>
-              <text x="88" y="117" font-size="15" font-weight="900" font-family="var(--font-mincho)" fill="#fffaf0">隠魂</text>
-              <circle cx="180" cy="160" r="46" fill="#f07c18"/>
-              <text x="180" y="143" font-size="11" font-weight="700" fill="#fffaf0">月・統/円環</text>
-              <text x="180" y="165" font-size="18" font-weight="900" font-family="var(--font-mincho)" fill="#fffaf0">直霊</text>
-              <text x="180" y="185" font-size="11" font-weight="700" fill="#fffaf0">アン</text>
+              <circle cx="180" cy="52" r="33" fill="#5d8a3c"/>
+              <text x="180" y="43" font-size="10.8" font-weight="700" fill="#f6efe0">日・光/場</text>
+              <text x="180" y="62" font-size="14.5" font-weight="900" font-family="var(--font-mincho)" fill="#fffaf0">和魂</text>
+              <circle cx="273.5" cy="106" r="33" fill="#2e5f8a"/>
+              <text x="273.5" y="97" font-size="10.8" font-weight="700" fill="#f6efe0">火・熱/閃き</text>
+              <text x="273.5" y="116" font-size="14.5" font-weight="900" font-family="var(--font-mincho)" fill="#fffaf0">奇魂</text>
+              <circle cx="273.5" cy="214" r="33" fill="#c78f1b"/>
+              <text x="273.5" y="205" font-size="10.8" font-weight="700" fill="#f6efe0">土・基盤/器</text>
+              <text x="273.5" y="224" font-size="14.5" font-weight="900" font-family="var(--font-mincho)" fill="#fffaf0">幸魂</text>
+              <circle cx="180" cy="268" r="33" fill="#b83a2a"/>
+              <text x="180" y="259" font-size="10.8" font-weight="700" fill="#f6efe0">金・刃/突破</text>
+              <text x="180" y="278" font-size="14.5" font-weight="900" font-family="var(--font-mincho)" fill="#fffaf0">荒魂</text>
+              <circle cx="86.5" cy="214" r="33" fill="#6b7f8e"/>
+              <text x="86.5" y="205" font-size="10.8" font-weight="700" fill="#f6efe0">水・流/境界</text>
+              <text x="86.5" y="224" font-size="14.5" font-weight="900" font-family="var(--font-mincho)" fill="#fffaf0">半魂</text>
+              <circle cx="86.5" cy="106" r="33" fill="#5b4a8a"/>
+              <text x="86.5" y="97" font-size="10.8" font-weight="700" fill="#f6efe0">木・深根/影</text>
+              <text x="86.5" y="116" font-size="14.5" font-weight="900" font-family="var(--font-mincho)" fill="#fffaf0">隠魂</text>
+              <circle cx="180" cy="160" r="43" fill="#f07c18"/>
+              <text x="180" y="144" font-size="10.8" font-weight="700" fill="#fffaf0">月・統/円環</text>
+              <text x="180" y="165" font-size="17.5" font-weight="900" font-family="var(--font-mincho)" fill="#fffaf0">直霊</text>
+              <text x="180" y="184" font-size="10.8" font-weight="700" fill="#fffaf0">アン</text>
             </g>
           </svg>
         </div>
@@ -4884,8 +4939,8 @@ const IMAGES_B64 = {"hero_five_gods": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ
 // 一霊六魂 × ルビウス占星術 マスタデータ
 // ================================================================
 
-const APP_VERSION_SHORT = "v01.36";
-const APP_VERSION = "v01.36 (2026年12月29日 12:22更新)";
+const APP_VERSION_SHORT = "v01.37";
+const APP_VERSION = "v01.37 (2026年12月31日 07:57更新)";
 
 const SOULS = {
   naohi: {
@@ -6631,35 +6686,35 @@ function diagnoseCompatibility(input1, input2) {
   const weekdayIdx2 = SEVEN_DAY_CYCLE.findIndex(s => s.soulId === d2.originSoulId);
   let originResonance;
   if (d1.originSoulId === d2.originSoulId) {
-    originResonance = `お二人とも「${p1Origin.displayName}」を起点に共有。感覚の原点が揃いやすい組み合わせです`;
+    originResonance = `お二人とも「${p1Origin.displayName}」を起点に共有。感覚の原点が揃いやすい組み合わせです。`;
   } else if ((weekdayIdx1 + 1) % 7 === weekdayIdx2) {
-    originResonance = `${p1Origin.name}（${SEVEN_DAY_CYCLE[weekdayIdx1].weekday}）→ ${p2Origin.name}（${SEVEN_DAY_CYCLE[weekdayIdx2].weekday}）の直結。${p1Short}の流れを${p2Short}が自然に受け継ぎます`;
+    originResonance = `${p1Origin.name}（${SEVEN_DAY_CYCLE[weekdayIdx1].weekday}）→ ${p2Origin.name}（${SEVEN_DAY_CYCLE[weekdayIdx2].weekday}）の直結。${p1Short}の流れを${p2Short}が自然に受け継ぎます。`;
   } else if ((weekdayIdx2 + 1) % 7 === weekdayIdx1) {
-    originResonance = `${p2Origin.name}（${SEVEN_DAY_CYCLE[weekdayIdx2].weekday}）→ ${p1Origin.name}（${SEVEN_DAY_CYCLE[weekdayIdx1].weekday}）の直結。${p2Short}の流れを${p1Short}が自然に受け継ぎます`;
+    originResonance = `${p2Origin.name}（${SEVEN_DAY_CYCLE[weekdayIdx2].weekday}）→ ${p1Origin.name}（${SEVEN_DAY_CYCLE[weekdayIdx1].weekday}）の直結。${p2Short}の流れを${p1Short}が自然に受け継ぎます。`;
   } else {
-    originResonance = `「${p1Origin.powerTitle}（${p1Origin.name}）」と「${p2Origin.powerTitle}（${p2Origin.name}）」の掛け合わせ`;
+    originResonance = `「${p1Origin.powerTitle}（${p1Origin.name}）」と「${p2Origin.powerTitle}（${p2Origin.name}）」の掛け合わせです。`;
   }
 
   let subResonance;
   if (d1.subSoulId === d2.subSoulId) {
-    subResonance = `お二人とも「${d1.cal.cycleSlot.weekday}＝${p1Sub.displayName}」を副軸に共有。言葉にしなくても深層で理解し合える縁です`;
+    subResonance = `お二人とも「${d1.cal.cycleSlot.weekday}＝${p1Sub.displayName}」を副軸に共有。言葉にしなくても深層で理解し合える縁です。`;
   } else {
-    subResonance = `「${d1.cal.weekInfo.short}（${p1Sub.name}）」と「${d2.cal.weekInfo.short}（${p2Sub.name}）」という異なる段階の歩幅を補い合います`;
+    subResonance = `「${d1.cal.weekInfo.short}（${p1Sub.name}）」と「${d2.cal.weekInfo.short}（${p2Sub.name}）」という異なる段階の歩幅を補い合います。`;
   }
 
   let timeResonance;
   if (d1.timeReading && d2.timeReading) {
     if (d1.timeReading.polarity === "陽" && d2.timeReading.polarity === "陽") {
-      timeResonance = "どちらも陽の時間帯。明るく前向きなリズムが合いやすい組み合わせです";
+      timeResonance = "どちらも陽の時間帯。明るく前向きなリズムが合いやすい組み合わせです。";
     } else if (d1.timeReading.polarity.includes("陰") && d2.timeReading.polarity.includes("陰")) {
-      timeResonance = "どちらも静かな陰寄りの時間帯。落ち着いたペースで深い安心感を育てやすい組み合わせです";
+      timeResonance = "どちらも静かな陰寄りの時間帯。落ち着いたペースで深い安心感を育てやすい組み合わせです。";
     } else if (d1.timeReading.polarity === "境界" && d2.timeReading.polarity === "境界") {
-      timeResonance = "どちらも切り替わりの境界の時間帯。柔軟な視点を共有しやすい組み合わせです";
+      timeResonance = "どちらも切り替わりの境界の時間帯。柔軟な視点を共有しやすい組み合わせです。";
     } else {
-      timeResonance = `「${d1.timeReading.bandShort}（${d1.timeReading.polarity}）」と「${d2.timeReading.bandShort}（${d2.timeReading.polarity}）」の陰陽補完。発する力と受け止める力が釣り合います`;
+      timeResonance = `「${d1.timeReading.bandShort}（${d1.timeReading.polarity}）」と「${d2.timeReading.bandShort}（${d2.timeReading.polarity}）」の陰陽補完。発する力と受け止める力が釣り合います。`;
     }
   } else {
-    timeResonance = "出生時刻を入力すると、陰陽・境界のリズムの重なりも比較できます";
+    timeResonance = "出生時刻を入力すると、陰陽・境界のリズムの重なりも比較できます。";
   }
 
   // ルビウス暦の月どうしの七曜直結を自動検出（例：土→金 等）
@@ -6672,11 +6727,11 @@ function diagnoseCompatibility(input1, input2) {
       const mi2 = SEVEN_DAY_CYCLE.findIndex(s => s.soulId === m2Id);
       if ((mi1 + 1) % 7 === mi2) {
         const s1 = SOULS[m1Id], s2 = SOULS[m2Id];
-        monthDirectText = `。さらに${s1.weekday}（${s1.name}）→ ${s2.weekday}（${s2.name}）の直結で、${p1Short}の流れを${p2Short}がスムーズに受け渡せます`;
+        monthDirectText = `。さらに${s1.weekday}（${s1.name}）→ ${s2.weekday}（${s2.name}）の直結で、${p1Short}の流れを${p2Short}がスムーズに受け渡せます。`;
         break;
       } else if ((mi2 + 1) % 7 === mi1) {
         const s2 = SOULS[m2Id], s1 = SOULS[m1Id];
-        monthDirectText = `。さらに${s2.weekday}（${s2.name}）→ ${s1.weekday}（${s1.name}）の直結で、${p2Short}の流れを${p1Short}がスムーズに受け渡せます`;
+        monthDirectText = `。さらに${s2.weekday}（${s2.name}）→ ${s1.weekday}（${s1.name}）の直結で、${p2Short}の流れを${p1Short}がスムーズに受け渡せます。`;
         break;
       }
     }
@@ -6805,6 +6860,7 @@ function diagnoseCompatibility(input1, input2) {
   } else {
     polarityText += `異なる性質が組み合わさるため、一方が外へ押し出した流れをもう一方が整えて受け止める循環が自然に生まれます。`;
   }
+  if (!/[。！？]$/.test(polarityText)) polarityText += "。";
 
   // すれ違いやすい点
   const frictionBullets = [];
@@ -8031,8 +8087,11 @@ class PdfDocBuilder {
     this.y += 10;
   }
 
-  addTable(headers, rows, colWidths, activeRowIdx) {
+  addTable(headers, rows, colWidths, activeRowIdx, styleMode) {
     const iw = this.innerW;
+    const mode = styleMode || "region";
+    const isCompare = mode === "compare";
+    const isRegion = mode === "region";
     // 指定された colWidths の合計を現在の innerW に比例スケール
     const rawSum = colWidths.reduce((s, w) => s + w, 0);
     const scaledCols = colWidths.map(w => (w / rawSum) * iw);
@@ -8056,21 +8115,36 @@ class PdfDocBuilder {
       const ctx = this.ctx;
       const lx = this.leftX;
       ctx.save();
-      ctx.fillStyle = "#4a3a6b";
+      ctx.fillStyle = isCompare ? "#efe9f7" : "#efe7f4";
       ctx.fillRect(lx, this.y, iw, rowHBase);
       let cx = lx;
       ctx.font = `700 21px ${PDF_FONT_MINCHO}`;
-      ctx.fillStyle = "#fffaf0";
+      ctx.fillStyle = "#4a3a6b";
       ctx.textBaseline = "alphabetic";
       ctx.textAlign = "left";
       headers.forEach((h, i) => {
         ctx.fillText(h, cx + 14, this.y + 34);
+        if (isCompare && i < headers.length - 1) {
+          ctx.strokeStyle = "#ddd2e4";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(cx + scaledCols[i], this.y);
+          ctx.lineTo(cx + scaledCols[i], this.y + rowHBase);
+          ctx.stroke();
+        }
         cx += scaledCols[i];
       });
+      ctx.strokeStyle = isCompare ? "#c9a227" : "#ddd2e4";
+      ctx.lineWidth = isCompare ? 2.2 : 1.5;
+      ctx.beginPath();
+      ctx.moveTo(lx, this.y + rowHBase);
+      ctx.lineTo(lx + iw, this.y + rowHBase);
+      ctx.stroke();
       ctx.restore();
       this.y += rowHBase;
     };
 
+    const tableTopY = this.y;
     drawHeader();
     measuredRows.forEach((mr, rIdx) => {
       if (this.y + mr.rh + 4 > this.maxContentY) {
@@ -8080,15 +8154,41 @@ class PdfDocBuilder {
       const ctx = this.ctx;
       const lx = this.leftX;
       ctx.save();
-      ctx.fillStyle = rIdx === activeRowIdx ? "#f7efdc" : (rIdx % 2 === 1 ? "#f8f4ec" : "#fffdf8");
-      ctx.fillRect(lx, this.y, iw, mr.rh);
       let cx = lx;
       ctx.textBaseline = "alphabetic";
       ctx.textAlign = "left";
       mr.cellLines.forEach((ls, i) => {
-        ctx.font = `${(rIdx === activeRowIdx && (i === 0 || i === mr.row.length - 1 || i === 2)) ? 700 : 400} 20px ${PDF_FONT_GOTHIC}`;
-        ctx.fillStyle = "#2c2740";
-        ls.forEach((ln, li) => ctx.fillText(ln, cx + 14, this.y + 32 + li * 32));
+        const isFirst = i === 0;
+        const isLast = i === mr.cellLines.length - 1;
+        if (isCompare) {
+          ctx.fillStyle = isFirst ? "#f6f1e7" : (isLast ? "#fbf8f1" : "#fffdf8");
+        } else {
+          ctx.fillStyle = (rIdx === activeRowIdx) ? "#f7efdc" : "#fffdf8";
+        }
+        ctx.fillRect(cx, this.y, scaledCols[i], mr.rh);
+
+        ls.forEach((ln, li) => {
+          if (isCompare) {
+            ctx.font = `${isFirst ? 700 : 400} 20px ${PDF_FONT_GOTHIC}`;
+            ctx.fillStyle = isLast ? "#8f6a12" : "#2c2740";
+          } else if (isRegion && isFirst && li > 0) {
+            ctx.font = `600 17px ${PDF_FONT_GOTHIC}`;
+            ctx.fillStyle = "#8f6a12";
+          } else {
+            ctx.font = `${(rIdx === activeRowIdx || (isRegion && isFirst && li === 0)) ? 700 : 400} 20px ${PDF_FONT_GOTHIC}`;
+            ctx.fillStyle = "#2c2740";
+          }
+          ctx.fillText(ln, cx + 14, this.y + 32 + li * 32);
+        });
+
+        if (isCompare && i < mr.cellLines.length - 1) {
+          ctx.strokeStyle = "#ddd2e4";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(cx + scaledCols[i], this.y);
+          ctx.lineTo(cx + scaledCols[i], this.y + mr.rh);
+          ctx.stroke();
+        }
         cx += scaledCols[i];
       });
       ctx.strokeStyle = "#ddd2e4";
@@ -8100,6 +8200,14 @@ class PdfDocBuilder {
       ctx.restore();
       this.y += mr.rh;
     });
+    if (isCompare && this.y > tableTopY) {
+      const ctx = this.ctx;
+      ctx.save();
+      ctx.strokeStyle = "#ddd2e4";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(this.leftX, tableTopY, iw, this.y - tableTopY);
+      ctx.restore();
+    }
     this.y += 18;
   }
 
@@ -8270,18 +8378,18 @@ class PdfDocBuilder {
     const ringR = 226;
 
     ctx.save();
-    // 破線の円環
+    // 破線の円弧（日 -90° → 火 → 土 → 金 → 水 → 木 210°、左上 木→日 は削除）
     ctx.save();
     ctx.setLineDash([10, 8]);
     ctx.strokeStyle = "#cfc4d8";
     ctx.lineWidth = 3.2;
     ctx.beginPath();
-    ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+    ctx.arc(cx, cy, ringR, -Math.PI / 2, (210 * Math.PI) / 180, false);
     ctx.stroke();
     ctx.restore();
 
-    // 時計回りの流れ矢印
-    for (let i = 0; i < 6; i++) {
+    // 時計回りの流れ矢印（日→火→土→金→水→木）
+    for (let i = 0; i < 5; i++) {
       const midDeg = -90 + i * 60 + 30;
       const rad = midDeg * Math.PI / 180;
       const ax = cx + ringR * Math.cos(rad);
@@ -8298,6 +8406,50 @@ class PdfDocBuilder {
       ctx.fill();
       ctx.restore();
     }
+
+    // 内側矢印：木(210°) → 月(中心) → 日(-90°) で7段階一巡
+    const kiRad = (210 * Math.PI) / 180;
+    const kiX = cx + ringR * Math.cos(kiRad);
+    const kiY = cy + ringR * Math.sin(kiRad);
+    const vx = Math.cos((30 * Math.PI) / 180);
+    const vy = Math.sin((30 * Math.PI) / 180);
+    ctx.save();
+    ctx.setLineDash([8, 7]);
+    ctx.strokeStyle = "#b98a1e";
+    ctx.lineWidth = 3.6;
+    ctx.beginPath();
+    ctx.moveTo(kiX + 68 * vx, kiY + 68 * vy);
+    ctx.lineTo(cx - 82 * vx, cy - 82 * vy);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 82);
+    ctx.lineTo(cx, cy - ringR + 68);
+    ctx.stroke();
+    ctx.restore();
+    // 木 → 月 矢じり
+    ctx.save();
+    ctx.translate(cx - 98 * vx, cy - 98 * vy);
+    ctx.rotate((30 * Math.PI) / 180);
+    ctx.fillStyle = "rgba(185, 138, 30, 0.92)";
+    ctx.beginPath();
+    ctx.moveTo(-10, -10);
+    ctx.lineTo(14, 0);
+    ctx.lineTo(-10, 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+    // 月 → 日 矢じり
+    ctx.save();
+    ctx.translate(cx, cy - ringR + 90);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = "rgba(185, 138, 30, 0.92)";
+    ctx.beginPath();
+    ctx.moveTo(-10, -10);
+    ctx.lineTo(14, 0);
+    ctx.lineTo(-10, 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
 
     const outerSlots = SEVEN_DAY_CYCLE.slice(0, 6);
     outerSlots.forEach((slot, idx) => {
@@ -8326,11 +8478,11 @@ class PdfDocBuilder {
       drawPdfSoulNode(ctx, nx, ny, 66, SOULS[slot.soulId].color, entry.level, SOULS[slot.soulId].name, SOULS[slot.soulId].reading, false, !!entry.isTimeSoul);
     });
 
-    // 中心の直霊
+    // 中心の直霊（月バッジは矢印と重ならないよう右上へ配置）
     const naohiEntry = diag.soulEntries.find(e => e.id === "naohi");
     ctx.save();
     ctx.beginPath();
-    ctx.arc(cx, cy - 108, 22, 0, Math.PI * 2);
+    ctx.arc(cx + 50, cy - 100, 22, 0, Math.PI * 2);
     ctx.fillStyle = "#efe9f7";
     ctx.fill();
     ctx.strokeStyle = "#cfc2e2";
@@ -8340,7 +8492,7 @@ class PdfDocBuilder {
     ctx.fillStyle = "#4a3a6b";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("月", cx, cy - 107);
+    ctx.fillText("月", cx + 50, cy - 99);
     ctx.restore();
     drawPdfSoulNode(ctx, cx, cy, 80, SOULS.naohi.color, naohiEntry.level, "直霊", "なおひ", naohiEntry.level === "strong");
 
@@ -9179,7 +9331,7 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
 
   const basicRows = d.basicDataRows.map(r => [r.label, r.val, r.nature]);
   pdf.addBarHeading("基本データ一覧", 540);
-  pdf.addTable(["項目", "算出結果", "対応するエネルギー・性質"], basicRows, [168, 290, 610]);
+  pdf.addTable(["項目", "算出結果", "対応するエネルギー・性質"], basicRows, [168, 290, 610], -1, "compare");
   pdf.addParagraph(
     `グレゴリオ暦${d.cal.greg.year}年${d.cal.greg.month}月${d.cal.greg.day}日＝ユリウス暦${d.cal.julian.year}年${d.cal.julian.month}月${d.cal.julian.day}日（ユリウス通日 ${d.cal.jdn}）。ルビウス暦の元日はユリウス暦11月11日です。`,
     { size: 17, lh: 28, color: "#6f6a7d", after: 18 }
@@ -9206,7 +9358,7 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
     return [r.name + (tag ? "\n" + tag : ""), r.season, r.shuku, r.soul];
   });
   const activeIdx = ["seiryu", "suzaku", "byakko", "genbu", "houou"].indexOf(d.shukuRegion.id);
-  pdf.addTable(["領域", "季節・月", "宿の範囲", "月ごとの魂"], regionRows, [204, 180, 162, 522], activeIdx);
+  pdf.addTable(["領域", "季節・月", "宿の範囲", "月ごとの魂"], regionRows, [204, 180, 162, 522], activeIdx, "region");
   pdf.addParagraph(
     "対応宿は、誕生月の四神・鳳凰の領域と巡る魂に合う候補から算出しています（13月生まれは範囲方式：1〜6日＝28・還宿〜25〜29日＝32・円宿）。確定している個人の宿番号（1〜32）がある場合は、入力フォームから直接ご指定いただけます。",
     { size: 17, lh: 28, color: "#5d576b", after: 6 }
@@ -9279,7 +9431,7 @@ function appendPersonalBodyPages(pdf, d, isAppendix) {
 
   pdf.addBarHeading("強みとバランスを保つコツ", 220);
   const balRows = d.balanceTableRows.map(r => [r.aspect, r.tendency, r.tip]);
-  pdf.addTable(["側面", "現れやすい傾向", "整えるコツ（調律）"], balRows, [200, 434, 434]);
+  pdf.addTable(["側面", "現れやすい傾向", "整えるコツ（調律）"], balRows, [200, 434, 434], -1, "compare");
 
   pdf.addBarHeading("日常での整え方", 180);
   pdf.addParagraph("配置を日常へ落とし込むための、具体的な整え方をご紹介いたします。すべてを一度に行う必要はございませんので、取り入れやすいものからお試しください。", { size: 20, lh: 30, after: 8 });
@@ -9371,16 +9523,11 @@ async function generateCompatPdfBlob(c) {
   ctx.textAlign = "left";
 
   const imgY = 260;
-  if (c.sameRegion) {
-    drawImageCoverWithCap(ctx, img1, PDF_M, imgY, PDF_CONTENT_W, 470, 22, `${c.p1Short}・${c.p2Short}（同じ${c.p1.shukuRegion.name}）`);
-    pdf.y = imgY + 514;
-  } else {
-    const hw = (PDF_CONTENT_W - 22) / 2;
-    const imgH = Math.round(hw * 571 / 1000);
-    drawImageCoverWithCap(ctx, img1, PDF_M, imgY, hw, imgH, 18, `${c.p1Short}　${c.p1.shuku.num}・${c.p1.shuku.name}・${c.p1.shukuRegion.shortName}`);
-    drawImageCoverWithCap(ctx, img2, PDF_M + hw + 22, imgY, hw, imgH, 18, `${c.p2Short}　${c.p2.shuku.num}・${c.p2.shuku.name}・${c.p2.shukuRegion.shortName}`);
-    pdf.y = imgY + imgH + 44;
-  }
+  const hw = (PDF_CONTENT_W - 22) / 2;
+  const imgH = Math.round(hw * 571 / 1000);
+  drawImageCoverWithCap(ctx, img1, PDF_M, imgY, hw, imgH, 18, `${c.p1Short}　${c.p1.shuku.num}・${c.p1.shuku.name}・${c.p1.shukuRegion.shortName}`);
+  drawImageCoverWithCap(ctx, img2, PDF_M + hw + 22, imgY, hw, imgH, 18, `${c.p2Short}　${c.p2.shuku.num}・${c.p2.shuku.name}・${c.p2.shukuRegion.shortName}`);
+  pdf.y = imgY + imgH + 44;
 
   const compatTitleDisplay = c.title.includes(" × ") ? c.title.replace(" × ", "\n× ") : c.title;
   pdf.addParagraph(compatTitleDisplay, { mincho: true, bold: true, size: 27, lh: 40, align: "center", after: 14 });
@@ -9405,7 +9552,7 @@ async function generateCompatPdfBlob(c) {
   pdf.addBarHeading("比較・連動一覧", 220);
   pdf.addParagraph("お二人の曜日・ルビウス暦の月・対応宿・28日循環・出生時刻と、その響き合いを並べてご覧ください。", { size: 21, lh: 35, after: 12 });
   const cmpRows = c.comparisonRows.map(r => [r.label, r.p1Val, r.p2Val, r.resonance]);
-  pdf.addTable(["項目", c.p1Short, c.p2Short, "響き合い・補完関係"], cmpRows, [135, 280, 280, 373], -1);
+  pdf.addTable(["項目", c.p1Short, c.p2Short, "響き合い・補完関係"], cmpRows, [135, 280, 280, 373], -1, "compare");
   pdf.addCompatPersonCards(c);
   pdf.endStepFrame();
 
@@ -9464,7 +9611,7 @@ async function generateCompatPdfBlob(c) {
 
   pdf.addBarHeading("調和の鍵と日常での整え方", 160);
   pdf.addParagraph("最後に、日常の中で取り入れていただける調和の鍵をご紹介いたします。", { size: 21, lh: 35, after: 12 });
-  pdf.addBullets(c.harmonyBullets, "#1f6f6b");
+  pdf.addBullets(c.harmonyBullets, "#b83a2a");
 
   pdf.addMessageBox("二人の魂からのメッセージ", c.compatMessage, `「${c.p1.catchphrase.replace(/[「」]/g, "")} × ${c.p2.catchphrase.replace(/[「」]/g, "")}」`);
   pdf.addBox(
@@ -9573,7 +9720,10 @@ const state = {
   activeTab: "personal",       // "personal" | "compatibility"
   view: "main",                // "main" | "glossary" | "history" | "about"
   historyFilter: "all",        // "all" | "personal" | "compatibility"
+  historySort: "saved",        // "saved" | "birth" | "name"
   glossarySort: "category",    // "category" | "kana"
+  editingHistoryId: null,
+  editingHistoryType: null,
   currentResult: null,         // last diagnosed result object
   currentPdfUrl: null,         // active ObjectURL for PDF download
   currentPdfToken: 0,
@@ -9620,6 +9770,79 @@ function populatePersonalFormFromInput(inp) {
   setVal("p-shuku", inp.customShuku || "");
   const det = document.getElementById("p-shuku-details");
   if (det) det.open = Boolean(inp.customShuku);
+}
+
+function populateCompatFormFromInput(inp) {
+  if (!inp || !inp.p1 || !inp.p2) return;
+  const fill = (prefix, p) => {
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ""; };
+    setVal(`${prefix}-select`, "");
+    setVal(`${prefix}-name`, p.name || "");
+    setVal(`${prefix}-year`, p.year || "");
+    setVal(`${prefix}-month`, p.month || "");
+    setVal(`${prefix}-day`, p.day || "");
+    setTimeInputs(prefix, p.time || "");
+    setVal(`${prefix}-shuku`, p.customShuku || "");
+    const det = document.getElementById(`${prefix}-shuku-details`);
+    if (det) det.open = Boolean(p.customShuku);
+  };
+  fill("c1", inp.p1);
+  fill("c2", inp.p2);
+}
+
+function updateEditBanners() {
+  const pBanner = document.getElementById("personal-edit-banner");
+  const cBanner = document.getElementById("compat-edit-banner");
+  const isP = state.editingHistoryId && state.editingHistoryType === "personal";
+  const isC = state.editingHistoryId && state.editingHistoryType === "compatibility";
+  if (pBanner) {
+    if (isP) {
+      pBanner.innerHTML = `<span><strong>履歴を修正中：</strong>内容を変更して「診断する」を押すと、同じ履歴へ上書き保存できます。</span><button type="button" class="btn-xs" data-cancel-edit="1">修正をやめる</button>`;
+      pBanner.classList.remove("hidden");
+    } else {
+      pBanner.innerHTML = "";
+      pBanner.classList.add("hidden");
+    }
+  }
+  if (cBanner) {
+    if (isC) {
+      cBanner.innerHTML = `<span><strong>履歴を修正中：</strong>内容を変更して「相性を診断する」を押すと、同じ履歴へ上書き保存できます。</span><button type="button" class="btn-xs" data-cancel-edit="1">修正をやめる</button>`;
+      cBanner.classList.remove("hidden");
+    } else {
+      cBanner.innerHTML = "";
+      cBanner.classList.add("hidden");
+    }
+  }
+  document.querySelectorAll("[data-cancel-edit]").forEach(btn => {
+    btn.addEventListener("click", cancelEditHistory);
+  });
+}
+
+function startEditHistoryItem(id) {
+  const item = loadHistory().find(i => i.id === id);
+  if (!item) return;
+  state.editingHistoryId = item.id;
+  state.editingHistoryType = item.type;
+  if (item.type === "personal") {
+    populatePersonalFormFromInput(item.input);
+  } else {
+    populateCompatFormFromInput(item.input);
+  }
+  updateEditBanners();
+  closeSubpage();
+  setResultView(false);
+  const pResultEl = document.getElementById("personal-result");
+  const cResultEl = document.getElementById("compat-result");
+  if (pResultEl) pResultEl.innerHTML = "";
+  if (cResultEl) cResultEl.innerHTML = "";
+  switchTab(item.type);
+  try { window.scrollTo(0, 0); } catch (e) { /* 無視 */ }
+}
+
+function cancelEditHistory() {
+  state.editingHistoryId = null;
+  state.editingHistoryType = null;
+  updateEditBanners();
 }
 
 function populateShukuSelectors() {
@@ -9737,12 +9960,70 @@ function addHistoryItem(result) {
   return ok;
 }
 
+function updateHistoryItem(id, result) {
+  const list = loadHistory();
+  const idx = list.findIndex(item => item.id === id);
+  if (idx === -1) return addHistoryItem(result);
+  list[idx] = {
+    ...list[idx],
+    type: result.type,
+    savedAt: new Date().toISOString(),
+    title: result.title,
+    summary: result.oneLineSummary,
+    input: result.type === "personal" ? result.input : { p1: result.p1.input, p2: result.p2.input }
+  };
+  const ok = saveHistoryList(list);
+  updateHistoryCounts();
+  populateCompatSelectors();
+  return ok;
+}
+
 function deleteHistoryItem(id) {
   const list = loadHistory().filter(item => item.id !== id);
   saveHistoryList(list);
   updateHistoryCounts();
   populateCompatSelectors();
   renderHistoryList();
+}
+
+function toCompactHalfWidth(str) {
+  return String(str ?? "")
+    .replace(/　/g, " ")
+    .replace(/（/g, "(")
+    .replace(/）/g, ")")
+    .replace(/｜/g, "|")
+    .replace(/：/g, ":")
+    .replace(/／/g, "/")
+    .replace(/・/g, "･")
+    .replace(/[！-～]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+    .replace(/\s*\|\s*/g, " | ")
+    .trim();
+}
+
+function formatCompactPersonLabel(inp) {
+  if (!inp) return "";
+  const yyyy = String(inp.year).padStart(4, "0");
+  const mm = String(inp.month).padStart(2, "0");
+  const dd = String(inp.day).padStart(2, "0");
+  const parsedTime = parseBirthTime(inp.time);
+  const datePart = parsedTime
+    ? `(${yyyy}/${mm}/${dd} ${parsedTime.raw}生れ)`
+    : `(${yyyy}/${mm}/${dd}生れ)`;
+  const name = String(inp.name || "").trim();
+  return name ? `${formatNameHonorific(name)}${datePart}` : datePart;
+}
+
+function formatHistoryCardTitle(item) {
+  if (!item || !item.input) return toCompactHalfWidth(item && item.title || "").replace(/の魂の設計図$/, "");
+  if (item.type === "personal") return formatCompactPersonLabel(item.input);
+  if (item.type === "compatibility" && item.input.p1 && item.input.p2) {
+    return `${formatCompactPersonLabel(item.input.p1)} × ${formatCompactPersonLabel(item.input.p2)}`;
+  }
+  return toCompactHalfWidth(item.title || "");
+}
+
+function formatHistoryCardSummary(item) {
+  return toCompactHalfWidth(item && item.summary || "");
 }
 
 function formatSavedDate(iso) {
@@ -9774,8 +10055,7 @@ function populateCompatSelectors() {
       const opt = document.createElement("option");
       opt.value = item.id;
       const inp = item.input;
-      const labelName = inp.name ? formatNameHonorific(inp.name) : "名前なし";
-      opt.textContent = `${labelName}（${inp.year}/${inp.month}/${inp.day}${inp.time ? " " + inp.time : ""}）`;
+      opt.textContent = inp.name ? formatCompactPersonLabel(inp) : `名前なし${formatCompactPersonLabel(inp)}`;
       sel.appendChild(opt);
     });
   });
@@ -9818,7 +10098,9 @@ function switchTab(tab) {
 }
 
 function openSubpage(name, jumpTermId) {
-  state.returnScrollY = window.scrollY;
+  if (state.view === "main") {
+    state.returnScrollY = window.scrollY;
+  }
   state.view = name;
   document.body.classList.add("is-subpage-view");
   document.getElementById("main-panels").classList.add("hidden");
@@ -9827,8 +10109,13 @@ function openSubpage(name, jumpTermId) {
   document.getElementById("subpage-about").classList.toggle("hidden", name !== "about");
 
   if (name === "glossary") {
-    renderGlossary(document.getElementById("glossary-search").value || "");
+    const searchEl = document.getElementById("glossary-search");
+    renderGlossary(searchEl ? searchEl.value : "");
     if (jumpTermId) {
+      if (!document.getElementById("gloss-" + jumpTermId) && searchEl && searchEl.value) {
+        searchEl.value = "";
+        renderGlossary("");
+      }
       setTimeout(() => {
         const el = document.getElementById("gloss-" + jumpTermId);
         if (el) {
@@ -10084,8 +10371,8 @@ function buildSevenCycleSvg(diag) {
   let arrows = "";
   let nodes = "";
 
-  // 時計回りの流れ矢印（日→火→土→金→水→木→日）
-  for (let i = 0; i < 6; i++) {
+  // 時計回りの流れ矢印（日→火→土→金→水→木、木→月→日で7段階一巡）
+  for (let i = 0; i < 5; i++) {
     const midDeg = -90 + i * 60 + 30;
     const rad = midDeg * Math.PI / 180;
     const ax = cx + ringR * Math.cos(rad);
@@ -10093,6 +10380,19 @@ function buildSevenCycleSvg(diag) {
     const rot = midDeg + 90;
     arrows += `<polygon points="-4.5,-4.5 5.5,0 -4.5,4.5" fill="var(--accent)" opacity="0.72" transform="translate(${ax.toFixed(1)},${ay.toFixed(1)}) rotate(${rot})"/>`;
   }
+  // 内側矢印：木(210°) → 月(中心) → 日(-90°)
+  const kiRad = 210 * Math.PI / 180;
+  const kiX = cx + ringR * Math.cos(kiRad);
+  const kiY = cy + ringR * Math.sin(kiRad);
+  const vx = Math.cos(30 * Math.PI / 180);
+  const vy = Math.sin(30 * Math.PI / 180);
+  const kiStartX = kiX + 34 * vx, kiStartY = kiY + 34 * vy;
+  const kiEndX = cx - 40 * vx, kiEndY = cy - 40 * vy;
+  const kiArrowX = cx - 47 * vx, kiArrowY = cy - 47 * vy;
+  arrows += `<line x1="${kiStartX.toFixed(1)}" y1="${kiStartY.toFixed(1)}" x2="${kiEndX.toFixed(1)}" y2="${kiEndY.toFixed(1)}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3.5"/>`;
+  arrows += `<polygon points="-4.5,-4.5 5.5,0 -4.5,4.5" fill="var(--accent)" opacity="0.88" transform="translate(${kiArrowX.toFixed(1)},${kiArrowY.toFixed(1)}) rotate(30)"/>`;
+  arrows += `<line x1="${cx}" y1="${cy - 40}" x2="${cx}" y2="${cy - ringR + 34}" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3.5"/>`;
+  arrows += `<polygon points="-4.5,-4.5 5.5,0 -4.5,4.5" fill="var(--accent)" opacity="0.88" transform="translate(${cx},${cy - ringR + 46}) rotate(-90)"/>`;
 
   outer.forEach((slot, idx) => {
     const angle = (-90 + idx * 60) * Math.PI / 180;
@@ -10150,8 +10450,8 @@ function buildSevenCycleSvg(diag) {
 
   nodes += `<g${nOpacity}>
     ${nBase}
-    <circle cx="${cx}" cy="${cy - 54}" r="11" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
-    <text x="${cx}" y="${cy - 50.2}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--purple)">月</text>
+    <circle cx="${cx + 25}" cy="${cy - 50}" r="11" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1"/>
+    <text x="${cx + 25}" y="${cy - 46.2}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--purple)">月</text>
     <circle cx="${cx}" cy="${cy}" r="39" fill="${nFill}" ${nStrokeAttr}/>
     <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="17" font-weight="900" font-family="var(--font-mincho)" fill="${nTextCol}">直霊</text>
     <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="9.5" fill="${nSubCol}">なおひ</text>
@@ -10159,7 +10459,7 @@ function buildSevenCycleSvg(diag) {
   </g>`;
 
   return `<svg class="diagram" viewBox="0 0 360 360" role="img" aria-label="七曜循環図：中心に直霊、周囲に六魂">
-    <circle cx="${cx}" cy="${cy}" r="${ringR}" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 5"/>
+    <path d="M ${cx} ${cy - ringR} A ${ringR} ${ringR} 0 1 1 ${kiX.toFixed(1)} ${kiY.toFixed(1)}" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 5"/>
     ${arrows}
     ${nodes}
   </svg>`;
@@ -10732,21 +11032,16 @@ function buildPersonalHtml(d, embedded) {
 // ================================================================
 
 function buildCompatHtml(c) {
-  const coverHtml = c.sameRegion
-    ? `<div class="cover-img">
+  const coverHtml = `<div class="cover-duo">
+      <div class="cover-duo-item">
         <img src="${IMAGES_B64[c.p1.shukuRegion.imageKey]}" alt="${esc(c.p1.shukuRegion.name)}の象徴イラスト">
-        <span class="cover-cap">${esc(c.p1Short)}・${esc(c.p2Short)}（同じ${esc(c.p1.shukuRegion.name)}）</span>
-      </div>`
-    : `<div class="cover-duo">
-        <div class="cover-duo-item">
-          <img src="${IMAGES_B64[c.p1.shukuRegion.imageKey]}" alt="${esc(c.p1.shukuRegion.name)}の象徴イラスト">
-          <span class="cover-duo-cap">${esc(c.p1Short)}　${c.p1.shuku.num}・${c.p1.shuku.name}・${c.p1.shukuRegion.name}</span>
-        </div>
-        <div class="cover-duo-item">
-          <img src="${IMAGES_B64[c.p2.shukuRegion.imageKey]}" alt="${esc(c.p2.shukuRegion.name)}の象徴イラスト">
-          <span class="cover-duo-cap">${esc(c.p2Short)}　${c.p2.shuku.num}・${c.p2.shuku.name}・${c.p2.shukuRegion.name}</span>
-        </div>
-      </div>`;
+        <span class="cover-duo-cap">${esc(c.p1Short)}　${c.p1.shuku.num}・${c.p1.shuku.name}・${c.p1.shukuRegion.name}</span>
+      </div>
+      <div class="cover-duo-item">
+        <img src="${IMAGES_B64[c.p2.shukuRegion.imageKey]}" alt="${esc(c.p2.shukuRegion.name)}の象徴イラスト">
+        <span class="cover-duo-cap">${esc(c.p2Short)}　${c.p2.shuku.num}・${c.p2.shuku.name}・${c.p2.shukuRegion.name}</span>
+      </div>
+    </div>`;
 
   const perRow = c.relayChain.length <= 4 ? c.relayChain.length : Math.ceil(c.relayChain.length / 2);
   const relayRowsArr = [];
@@ -10966,12 +11261,19 @@ function buildResultTopBarHtml(result) {
   </div>`;
 }
 
-function buildActionsBarHtml(result, savedAlready) {
+function buildActionsBarHtml(result, savedAlready, editingId) {
+  let historyControls;
+  if (editingId) {
+    historyControls = `<button type="button" class="btn-secondary" id="btn-overwrite-history" style="background:var(--purple-soft);border-color:var(--purple)">この内容で履歴を上書き保存する</button>
+      <button type="button" class="btn-xs" id="btn-save-history" style="margin-top:0.35rem">別の履歴として新規保存</button>`;
+  } else if (savedAlready) {
+    historyControls = `<span class="save-status">履歴に保存済みの結果を表示しています（「今の波」は本日の日付に更新済み）</span>`;
+  } else {
+    historyControls = `<button type="button" class="btn-secondary" id="btn-save-history">この診断を履歴に保存する</button>`;
+  }
   return `<div class="result-actions no-print" id="active-result-actions">
     <div id="save-history-slot">
-      ${savedAlready
-        ? `<span class="save-status">履歴に保存済みの結果を表示しています（「今の波」は本日の日付に更新済み）</span>`
-        : `<button type="button" class="btn-secondary" id="btn-save-history">この診断を履歴に保存する</button>`}
+      ${historyControls}
     </div>
     <p class="xs muted history-storage-note" style="margin:-0.2rem 0 0.25rem;text-align:center;line-height:1.55">※診断履歴は、このブラウザ内だけに保存されます。端末やブラウザを変えられますと、履歴は引き継がれませんのでご了承ください。</p>
     <a id="btn-pdf-download" class="btn-pdf" href="#" download="${esc(result.pdfFilename)}" aria-disabled="true">PDFを準備中…</a>
@@ -11035,13 +11337,14 @@ async function renderResult(result, opts) {
 
   setResultView(true);
 
+  const editingId = o.editingHistoryId || null;
   if (result.type === "personal") {
     cResultEl.innerHTML = "";
-    pResultEl.innerHTML = buildResultTopBarHtml(result) + buildPersonalHtml(result, false) + buildActionsBarHtml(result, !!o.fromHistory);
+    pResultEl.innerHTML = buildResultTopBarHtml(result) + buildPersonalHtml(result, false) + buildActionsBarHtml(result, !!o.fromHistory, editingId);
     switchTab("personal");
   } else {
     pResultEl.innerHTML = "";
-    cResultEl.innerHTML = buildResultTopBarHtml(result) + buildCompatHtml(result) + buildActionsBarHtml(result, !!o.fromHistory);
+    cResultEl.innerHTML = buildResultTopBarHtml(result) + buildCompatHtml(result) + buildActionsBarHtml(result, !!o.fromHistory, editingId);
     switchTab("compatibility");
     requestAnimationFrame(() => equalizeRelayChips(cResultEl));
   }
@@ -11080,11 +11383,30 @@ async function renderResult(result, opts) {
     }
   }
 
+  // Overwrite History button (when editing an existing history entry)
+  const overwriteBtn = document.getElementById("btn-overwrite-history");
+  if (overwriteBtn && editingId) {
+    overwriteBtn.addEventListener("click", () => {
+      const ok = updateHistoryItem(editingId, result);
+      cancelEditHistory();
+      const slot = document.getElementById("save-history-slot");
+      if (slot) {
+        if (ok) {
+          slot.innerHTML = `<span class="save-status">履歴を上書き保存しました。</span> <button type="button" class="btn-xs" id="btn-jump-history">履歴で見る</button>`;
+        } else {
+          slot.innerHTML = `<span class="save-status" style="color:var(--accent-deep)">この環境ではブラウザへの永続保存ができないため、ページを閉じるまでの間のみ履歴を保持します。</span> <button type="button" class="btn-xs" id="btn-jump-history">履歴で見る</button>`;
+        }
+        document.getElementById("btn-jump-history").addEventListener("click", () => openSubpage("history"));
+      }
+    });
+  }
+
   // Save History button
   const saveBtn = document.getElementById("btn-save-history");
   if (saveBtn) {
     saveBtn.addEventListener("click", () => {
       const ok = addHistoryItem(result);
+      if (editingId) cancelEditHistory();
       const slot = document.getElementById("save-history-slot");
       if (slot) {
         if (ok) {
@@ -11278,7 +11600,7 @@ function renderGlossary(query) {
       <div class="glossary-entry" id="gloss-${g.id}">
         <h4><span>${esc(g.term)}</span>${gr.showCat ? `<span class="g-cat-badge">${esc(g.cat)}</span>` : ""}</h4>
         <p class="g-read">${esc(g.reading)}</p>
-        <p>${esc(g.body)}</p>
+        <p>${linkTerms(g.body, g.id)}</p>
       </div>`).join("");
     return `<h3 class="glossary-cat-title" id="${gr.id}">${esc(gr.title)}</h3>${entriesHtml}`;
   }).join("");
@@ -11288,13 +11610,73 @@ function renderGlossary(query) {
 // 履歴ページ
 // ================================================================
 
+function birthSortKey(p) {
+  if (!p) return 999999999999;
+  const y = Number(p.year) || 0;
+  const m = Number(p.month) || 0;
+  const d = Number(p.day) || 0;
+  const pt = parseBirthTime(p.time);
+  const hm = pt ? pt.hour * 60 + pt.minute : 9999;
+  return (y * 10000 + m * 100 + d) * 10000 + hm;
+}
+
+function historyNameSortKey(item) {
+  if (item.type === "personal") {
+    return String(item.input && item.input.name || "").trim();
+  }
+  const n1 = String(item.input && item.input.p1 && item.input.p1.name || "").trim();
+  const n2 = String(item.input && item.input.p2 && item.input.p2.name || "").trim();
+  if (!n1 && !n2) return "";
+  return `${n1}\u0000${n2}`;
+}
+
+function sortHistoryItems(items, sortMode) {
+  const arr = items.slice();
+  if (sortMode === "birth") {
+    arr.sort((a, b) => {
+      const ba1 = birthSortKey(a.type === "personal" ? a.input : a.input.p1);
+      const bb1 = birthSortKey(b.type === "personal" ? b.input : b.input.p1);
+      if (ba1 !== bb1) return ba1 - bb1;
+      const ba2 = a.type === "compatibility" ? birthSortKey(a.input.p2) : -1;
+      const bb2 = b.type === "compatibility" ? birthSortKey(b.input.p2) : -1;
+      if (ba2 !== bb2) return ba2 - bb2;
+      return (new Date(b.savedAt).getTime() || 0) - (new Date(a.savedAt).getTime() || 0);
+    });
+    return arr;
+  }
+  if (sortMode === "name") {
+    arr.sort((a, b) => {
+      const na = historyNameSortKey(a);
+      const nb = historyNameSortKey(b);
+      if (!na && nb) return 1;
+      if (na && !nb) return -1;
+      if (na && nb) {
+        const cmp = na.localeCompare(nb, "ja");
+        if (cmp !== 0) return cmp;
+      }
+      const ba = birthSortKey(a.type === "personal" ? a.input : a.input.p1);
+      const bb = birthSortKey(b.type === "personal" ? b.input : b.input.p1);
+      if (ba !== bb) return ba - bb;
+      return (new Date(b.savedAt).getTime() || 0) - (new Date(a.savedAt).getTime() || 0);
+    });
+    return arr;
+  }
+  arr.sort((a, b) => (new Date(b.savedAt).getTime() || 0) - (new Date(a.savedAt).getTime() || 0));
+  return arr;
+}
+
 function renderHistoryList() {
   const listEl = document.getElementById("history-list");
   const all = loadHistory();
-  const items = state.historyFilter === "all" ? all : all.filter(i => i.type === state.historyFilter);
+  const filtered = state.historyFilter === "all" ? all : all.filter(i => i.type === state.historyFilter);
+  const sortMode = state.historySort || "saved";
+  const items = sortHistoryItems(filtered, sortMode);
 
   document.querySelectorAll("[data-hfilter]").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.hfilter === state.historyFilter);
+  });
+  document.querySelectorAll("[data-hsort]").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.hsort === sortMode);
   });
 
   const storageNotice = state.storageAvailable
@@ -11312,10 +11694,11 @@ function renderHistoryList() {
         <span class="h-type ${item.type}">${item.type === "personal" ? "個人診断" : "相性診断"}</span>
         <span class="h-date">${esc(formatSavedDate(item.savedAt))}</span>
       </div>
-      <p class="h-title">${esc(item.title)}</p>
-      <p class="h-summary">${esc(item.summary || "")}</p>
+      <p class="h-title">${esc(formatHistoryCardTitle(item))}</p>
+      <p class="h-summary">${esc(formatHistoryCardSummary(item))}</p>
       <div class="h-actions">
         <button type="button" class="btn-xs primary" data-reopen="${esc(item.id)}">再表示する</button>
+        <button type="button" class="btn-xs" data-edit="${esc(item.id)}">修正する</button>
         <button type="button" class="btn-xs danger" data-del-ask="${esc(item.id)}">削除</button>
         <span class="hidden" data-del-confirm-wrap="${esc(item.id)}">
           <span class="xs muted">削除しますか？</span>
@@ -11324,6 +11707,10 @@ function renderHistoryList() {
         </span>
       </div>
     </div>`).join("");
+
+  listEl.querySelectorAll("[data-edit]").forEach(btn => {
+    btn.addEventListener("click", () => startEditHistoryItem(btn.dataset.edit));
+  });
 
   listEl.querySelectorAll("[data-reopen]").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -11871,10 +12258,16 @@ function initApp() {
   document.getElementById("c1-select").addEventListener("change", (e) => applyHistoryToCompatForm("c1", e.target.value));
   document.getElementById("c2-select").addEventListener("change", (e) => applyHistoryToCompatForm("c2", e.target.value));
 
-  // History filter pills
+  // History filter pills & sort pills
   document.querySelectorAll("[data-hfilter]").forEach(btn => {
     btn.addEventListener("click", () => {
       state.historyFilter = btn.dataset.hfilter;
+      renderHistoryList();
+    });
+  });
+  document.querySelectorAll("[data-hsort]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.historySort = btn.dataset.hsort;
       renderHistoryList();
     });
   });
@@ -12022,8 +12415,9 @@ function initApp() {
       return;
     }
 
+    const editingId = (state.editingHistoryId && state.editingHistoryType === "personal") ? state.editingHistoryId : null;
     const result = diagnosePersonal({ name, year: v.year, month: v.month, day: v.day, time: vt.time, customShuku });
-    renderResult(result, { fromHistory: false });
+    renderResult(result, { fromHistory: false, editingHistoryId: editingId });
   });
 
   // Compatibility form submit
@@ -12091,8 +12485,9 @@ function initApp() {
       customShuku: (document.getElementById("c2-shuku") || {}).value || ""
     };
 
+    const editingId = (state.editingHistoryId && state.editingHistoryType === "compatibility") ? state.editingHistoryId : null;
     const result = diagnoseCompatibility(input1, input2);
-    renderResult(result, { fromHistory: false });
+    renderResult(result, { fromHistory: false, editingHistoryId: editingId });
   });
 
   // Test localStorage availability gracefully
